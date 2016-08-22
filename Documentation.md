@@ -33,7 +33,7 @@ Because the installation requires integration with the authentication resources 
 
 If the api isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
 
-The installation procedure is described [here](../Installation). As stated, installing the api would probably not be enough to have a fully functional api to the repository.
+The installation procedure is described [here](../wiki/Installation). As stated, installing the api would probably not be enough to have a fully functional api to the repository.
 
 ## Authentication
 
