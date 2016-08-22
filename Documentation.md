@@ -72,7 +72,7 @@ Optional authentication:
 
 ### Object
 
-You can create an object in more than one way, see [Cookbook](../Cookbook). Depending on the way you choose you might need to call one or more of the methods.
+You can create an object in more than one way, see [Cookbook](../wiki/Cookbook). Depending on the way you choose you might need to call one or more of the methods.
 
 No authentication:
 * [Get metadata](#get-metadata) (get) object/:pid/metadata
