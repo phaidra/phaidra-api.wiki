@@ -261,3 +261,39 @@ Response
   "XSRF-TOKEN":"944afd4c0b303b482e3a9cb5e31a061e76f350f3"
 }
 ```
+
+### Keepalive
+
+GET keepalive
+
+Example
+```bash
+curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/keepalive"
+
+```
+
+Response contains the new 'expires' date
+```json
+{
+  "sid":"944afd4c0b303b482e3a9cb5e31a061e76f350f3"
+  "expires":1471873213
+}
+```
+
+### Singout
+
+GET signout
+
+Example
+```bash
+curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/signout"
+
+```
+
+Response (if there was no session, 'No session found' message would be returned)
+```json
+{
+  "sid": "944afd4c0b303b482e3a9cb5e31a061e76f350f3"
+  "alerts":[{"msg":"You have been signed out","type":"success"}]
+}
+```
