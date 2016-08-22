@@ -275,7 +275,7 @@ curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https:/
 Response contains the new 'expires' date
 ```json
 {
-  "sid":"944afd4c0b303b482e3a9cb5e31a061e76f350f3"
+  "sid":"944afd4c0b303b482e3a9cb5e31a061e76f350f3",
   "expires":1471873213
 }
 ```
@@ -293,7 +293,7 @@ curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https:/
 Response (if there was no session, 'No session found' message would be returned)
 ```json
 {
-  "sid": "944afd4c0b303b482e3a9cb5e31a061e76f350f3"
+  "sid": "944afd4c0b303b482e3a9cb5e31a061e76f350f3",
   "alerts":[{"msg":"You have been signed out","type":"success"}]
 }
 ```
