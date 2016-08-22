@@ -266,6 +266,8 @@ Response
 
 GET keepalive
 
+This method can be used to extend the 'expires' date for the session (session is identified by the token). Typically, if you'd implement a frontend, you'd want the api session to last as long as a session on your frontend. The api automatically extends the session on any operation, but your frontend does not necessarily contact the api when the user interacts with it. The keepalive can be used to keep the api session alive upon any user interaction, so that the api session is kept alive if user interacts with the frontend.
+
 Example
 ```bash
 curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/keepalive"
@@ -297,3 +299,5 @@ Response (if there was no session, 'No session found' message would be returned)
   "alerts":[{"msg":"You have been signed out","type":"success"}]
 }
 ```
+
+### Check authorization
