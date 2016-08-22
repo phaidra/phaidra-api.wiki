@@ -1,0 +1,263 @@
+#phaidra-api
+
+is a web API to the Phaidra repository. It can be used for CRUD operations on digital objects or other resources (like groups). It also implements some workflow steps like creating an index database or an update request for the imageserver.
+
+The api supports CORS, so it could be called from a client's javascript without the need for a proxy.
+
+Most of the methods take and return json formatted data. The response is usually a json document with a following structure:
+
+```json
+{
+    "alerts": [
+        {
+            "msg": "it works!",
+            "type": "success"
+        }
+    ],
+    "status": 200,
+    "method_specific_data": "some datastructure",
+}
+```
+
+where the 'type' of message are the types of bootstrap alerts (success, info, warning and danger).
+
+Continue reading:
+* [Installation](#installation)
+* [Authentication](#authentication)
+* [Methods](#methods)
+* [Cookbook](../Cookbook)
+
+## Installation
+
+Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by Phaidra team. 
+
+If the api isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
+
+The installation procedure is described [here](../Installation). As stated, installing the api would probably not be enough to have a fully functional api to the repository.
+
+## Authentication
+
+Methods which needs authentication can be accessed: 
+
+* using [Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication), eg
+
+`https://username:password@apiurl/method`
+
+* using a token
+
+If you want to use the token, you have to call the login method using Basic Authentication. The response is a json document containing the token, eg
+
+```json
+{
+  "alerts": [],
+  "XSRF-TOKEN": "4f7d406dab571e601eb52d7383fe5b6602d9d697"
+}
+```
+
+You'll get a cookie called XSRF-TOKEN set with the token value.
+You then have to send this token back in an X-XSRF-TOKEN header for each authenticated call.
+See 'Cross Site Request Forgery (XSRF) Protection' at [AngularJS](https://docs.angularjs.org/api/ng/service/$http) page).
+
+## Methods overview
+
+### Authentication
+
+Authentication only:
+* [Signin](#signin) (get) signin
+* [Keepalive](#keepalive) (get) keepalive
+* [Signout](#signout) (get) signout
+
+Optional authentication:
+* [Check authorization](#check-authorization) (get) authz/check/:pid/:op
+
+### Object
+
+You can create an object in more than one way, see [Cookbook](../Creating-a-simple-object). Depending on the way you choose you might need to call one or more of the methods.
+
+No authentication:
+* [Get metadata](#get-metadata) (get) object/:pid/metadata
+* [Get uwmetadata](#get-uwmetadata) (get) object/:pid/uwmetadata
+* [Get mods](#get-mods) (get) object/:pid/mods
+* [Get geo](#get-geo) (get) object/:pid/geo
+* [Get techinfo](#get-techinfo) (get) object/:pid/techinfo
+* [Get dc](#get-dc) (get) object/:pid/dc
+* [Get oai_dc](#get-oai-dc) (get) object/:pid/oai_dc
+* [Get index](#get-index) (get) object/:pid/index
+* [Get identifiers](#get-identifiers) (get) object/:pid/id
+* [Get related-objects](#get-related-objects) (get) object/:pid/related
+
+Optional authentication:
+* [Get object's data](#get-objects-data) (get) object/:pid/octets
+
+Authentication only:
+* [Create simple object](#create-object) (post) picture/create, document/create, video/create, audio/create
+* [Create empty object](#create-empty-object) (post) object/create
+* [Modify object properties](#modify-object-properties) (post) object/:pid/modify
+* [Delete object](#delete-object) (delete) object/:pid
+* [Save metadata](#save-metadata) (post) object/:pid/metadata
+* [Add data](#add-data) (post) object/:pid/data
+* [Add or modify datastream](#add-or-modify-datastream) (post) object/:pid/datastream/:dsid
+* [Get rights](#get-rights) (get) object/:pid/rights
+* [Save rights](#save-rights) (post) object/:pid/rights
+* [Save geo](#save-geo) (post) object/:pid/geo
+* [Save uwmetadata](#save-uwmetadata) (post) object/:pid/uwmetadata
+* [Save mods](#save-mods) (post) object/:pid/mods
+* [Add identifier](#add-identifier) (post) object/:pid/id/add
+* [Remove identifier](#remove-identifier) (post) object/:pid/id/remove
+* [Add relationship](#add-relationship) (post) object/:pid/relationship/add
+* [Remove relationship](#remove-relationship) (post) object/:pid/relationship/remove
+
+### UWMetadata
+
+No authentication:
+* [Get the uwmetadata tree](#get-the-uwmetadata-tree) (get) uwmetadata/tree
+* [Uwmetadata json to xml](#uwmetadata-json-to-xml) (post) uwmetadata/json2xml
+* [Uwmetadata xml to json](#uwmetadata-xml-to-json) (post) uwmetadata/xml2json
+* [Validate uwmetadata](#validate-uwmetadata) (post) uwmetadata/validate
+* [Uwmetadata json to xml and validate](#uwmetadata-json-to-xml-and-validate) (post) uwmetadata/json2xml_validate.
+* [Compress uwmetadata](#compress-uwmetadata) (post) uwmetadata/compress
+* [Decompress uwmetadata](#decompress-uwmetadata) (post) uwmetadata/decompress
+
+### Mods
+
+No authentication:
+* [Get the mods tree](#get-the-mods-tree) (get) mods/tree
+* [Mods json to xml](#mods-json-to-xml) (post) mods/json2xml
+* [Mods xml to json](#mods-xml-to-json) (post) mods/xml2json
+* [Validate uwmetadata](#validate-mods) (post) mods/validate
+* [Mods json to xml and validate](#mods-json-to-xml-and-validate) (post) mods/json2xml_validate
+* Mods is always saved as compressed
+
+### Rights
+
+No authentication:
+* [Rights json to xml](#rights-json-to-xml) (post) rights/json2xml
+* [Rights xml to json](#rights-xml-to-json) (post) rights/xml2json
+* [Validate rights](#validate-rights) (post) rights/validate
+* [Rights json to xml and validate](#rights-json-to-xml-and-validate) (post) rights/json2xml_validate
+
+### Geo
+
+No authentication:
+* [Geo json to xml](#geo-json-to-xml) (post) geo/json2xml
+* [Geo xml to json](#geo-xml-to-json) (post) geo/xml2json
+* [Validate geo](#validate-geo) (post) geo/validate
+* [Geo json to xml and validate](#geo-json-to-xml-and-validate) (post) geo/json2xml_validate
+
+### Languages
+
+No authentication:
+* [Get languages](#get-languages) (get) languages
+
+### Licenses
+
+No authentication:
+* [Get licenses](#get-licenses) (get) licenses
+
+### Help
+
+No authentication:
+* [Get help text](#get-help-text) (get) help/tooltip
+
+### Directory
+
+No authentication:
+* [Get organisational units](#get-organisational-units) (get) directory/get_org_units
+* [Get parent of a unit](#get-parent-of-a-unit) (get) directory/get_parent_org_unit_id
+* [Get study](#get-study) (get) directory/get_study
+* [Get study name](#get-study-name) (get) directory/get_study_name
+
+Authentication only:
+* [Get user data](#get-user-data) (get) directory/user/:username/data
+* [Get name of a user](#get-name-of-a-user) (get) directory/user/:username/name
+* [Get email of a user](#get-email-of-a-user) (get) directory/user/:username/email
+* [Search users](#search-users) (get) directory/user/search
+
+### Search
+
+These methods (except for 'search/triples') use gSearch, Fedora's search engine. If your instance is using Solr query your Solr endpoint instead.
+
+No Authentication:
+* [Search for user's objects](#search-for-users-objects) (get) search/owner/:username
+* [Search for user's collections](#search-for-users-collections) (get) search/collections/owner/:username
+* [Simple search](#simple-search) (get) search
+* [Lucene search](#lucene-search) (get) search/lucene
+* [Search for triples](#search-for-triples) (get) search/triples
+
+### Terms
+
+No authentication:
+* [Get term's labels](#get-terms-labels) (get) terms/label
+* [Get term's children](#get-terms-children) (get) terms/children
+* [Get term's parent](#get-terms-parent) (get) terms/parent
+* [Get all term's parents recursively](#get-all-terms-parents-recursively) (get) terms/taxonpath
+* [Search for a term](#search-for-a-term) (get) terms/search
+
+### Collection
+
+No authentication:
+* [Get collection members](#get-collection-members) (get) collection/:pid/members
+
+Authentication only:
+* [Create a collection object](#create-a-collection-object) (post) collection/create
+* [Add collection members](#add-collection-members) (post) collection/:pid/members/add
+* [Remove collection members](#remove-collection-members) (post) collection/:pid/members/remove
+* [Order collection members](#order-collection-members) (post) collection/:pid/members/order
+* [Change collection member position](#change-collection-member-position) (post) collection/:pid/members/:itempid/order/:position
+
+### Stats
+
+No authentication:
+* [Get object's usage statistics](#get-objects-usage-statistics) (get) stats/:pid
+* [Get object's downloads count](#get-objects-downloads-count) (get) stats/:pid/downloads
+* [Get object's detail page views count](#get-objects-detail-page-views-count) (get) stats/:pid/detail_page
+
+### Utils
+
+No authentication:
+* [Get all pids](#get-all-pids) (get) utils/get_all_pids
+
+Admin authentication:
+* [Update DC of one object](#update-dc-of-one-object) (post) utils/:pid/update_dc
+* [Update DC for provided pids](#update-dc-for-provided-pids) (post) utils/update_dc
+* [Update index of one object](#update-index-of-one-object) (post) utils/:pid/update_index
+* [Update index for provided pids](#update-index-for-provided-pids) (post) utils/update_index
+
+### Imageserver
+
+Admin authentication:
+* [Create imageserver job for one pid](#create-imageserver-job-for-one-pid) (post) imageserver/:pid/process
+* [Create imageserver job for provided pids](#create-imageserver-job-for-provided-pids) (post) imageserver/process
+* [Get imageserver job status](#get-imageserver-job-status) (get) imageserver/:pid/status
+
+Optional authentication:
+* [Imageserver api](#imageserver-api) (get) imageserver
+
+### Groups
+
+Authentication only:
+* [Get user's groups](#get-users-groups) (get) groups
+* [Get group](#get-group) (get) group/:gid
+* [Add group](#add-group) (post) group/add
+* [Remove group](#remove-group) (post) group/:gid/remove
+* [Add group members](#add-group-members) (post) group/:gid/members/add
+* [Remove group members](#remove-group-members) (post) group/:gid/members/remove
+
+## Methods
+
+### Signin
+
+GET signin
+
+Example
+```bash
+curl -X GET --user username:password "https://services.phaidra-sandbox.univie.ac.at/api/signin"
+```
+
+Response
+```json
+{
+  "alerts":[],
+  "XSRF-TOKEN":"944afd4c0b303b482e3a9cb5e31a061e76f350f3"
+}
+```
