@@ -12,4 +12,4 @@
 * [DC of a map in index format](../wiki/DC-example-in-index-format)
 * [Geo](../wiki/GEO-datastream-of-a-map-object)
 * [Rights](../wiki/Example-of-rights)
-* [Techinfo](../wiki/Example-of-techinfo)
+* [Techinfo in XML format](../wiki/Example-of-techinfo-in-xml)
