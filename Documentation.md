@@ -301,3 +301,32 @@ Response (if there was no session, 'No session found' message would be returned)
 ```
 
 ### Check authorization
+
+GET authz/check/:pid/:op
+
+This method can be used to check if an object is readable/writable. The ':op' parameter can be 'ro' or 'rw'. The authentication is optional, as you might want to know if an object is readable for an unauthenticated user. An object is never writable for an unauthenticated user, so checking 'rw' only makes sense with authentication. Typically, an object is only writable for it's owner.
+
+Example 1
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/authz/check/o:16055/ro"
+```
+
+Response 1
+```json
+{
+  "status":"200"
+}
+```
+
+Example 2
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/authz/check/o:16055/rw"
+```
+
+Response 2
+```json
+{
+  "alerts":[{"msg":"Unauthorized","type":"danger"}],
+  "status":"403"
+}
+```
