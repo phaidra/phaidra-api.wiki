@@ -346,9 +346,9 @@ Response
 ```json
 {
   "metadata": {
-    "uwmetadata":["...":"..."],
-    "rights":["...":"..."],
-    "geo":["...":"..."],
+    "uwmetadata":["..."],
+    "rights":["..."],
+    "geo":["..."],
   }
 }
 ```
