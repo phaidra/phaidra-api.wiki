@@ -11,5 +11,5 @@
 * [OAI_DC of a map](../wiki/OAI-DC-example)
 * [DC of a map in index format](../wiki/DC-example-in-index-format)
 * [Geo](../wiki/GEO-datastream-of-a-map-object)
-* [Rights](#rights)
-* [Techinfo](#techinfo)
+* [Rights](../wiki/Example-of-rights)
+* [Techinfo](../wiki/Example-of-techinfo)
