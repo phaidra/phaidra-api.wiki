@@ -1,3 +1,16 @@
+* [UWMetadata](#uwmetadata)
+* [Mods](#mods)
+* [Dc](#dc)
+* [Oai-dc](#oai-dc)
+* [Geo](#geo)
+* [Rights](#rights)
+* [Techinfo](#techinfo)
+
+
+## Uwmetadata
+
+See the [tree json](https://github.com/phaidra/phaidra-api/blob/master/public/uwmetadata/tree.json) for the full tree.
+
 ```json
 {
   "metadata": {
