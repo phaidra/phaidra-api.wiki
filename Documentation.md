@@ -330,3 +330,25 @@ Response 2
   "status":"403"
 }
 ```
+
+### Get metadata
+
+GET object/:pid/metadata
+
+Use this method to get object's primary metadata datastreams. These are UWMETADATA or MODS, RIGHTS and GEO.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:16055/metadata"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "uwmetadata":"[...]",
+    "rights":"[...]",
+    "geo":"[...]",
+  }
+}
+```
