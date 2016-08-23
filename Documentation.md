@@ -364,9 +364,13 @@ Name | Possible values
 format | xml
 mode | full, basic, resolved
 
-If the format param is set to xml, the datastream would be returned as it is saved in Fedora
+If the format param is set to xml, the datastream would be returned as it is saved in Fedora.
 
-If the mode is full, the whole tree with filled-in values will be returned. If the mode is basic (default) only the filled-in nodes are returned. if the mode is 'resolved', the same json as in 'basic' mode will be returned, but all id's will be resolved to labels.
+If the mode is 'full', the whole tree with filled-in values will be returned. 
+
+If the mode is 'basic' (default), only the filled-in nodes are returned. 
+
+If the mode is 'resolved', the same json as in 'basic' mode will be returned, but all id's will be resolved to labels.
 
 Example
 ```bash
@@ -378,6 +382,57 @@ Response
 {
   "metadata": {
     "uwmetadata":["..."]
+  }
+}
+```
+
+### Get mods
+
+GET object/:pid/mods
+
+Use this method to get object's mods datastream. See [datastream examples](../wiki/Datastream-examples).
+
+Name | Possible values
+------------ | -------------
+format | xml
+mode | full, basic
+
+If the format param is set to xml, the datastream would be returned as it is saved in Fedora.
+
+If the mode is 'full', the whole tree with filled-in values will be returned. 
+
+If the mode is 'basic' (default), only the filled-in nodes are returned.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/mods"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "mods":["..."]
+  }
+}
+```
+
+### Get geo
+
+GET object/:pid/geo
+
+Use this method to get object's geo datastream. The datastreams is saved as OGC-KML XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/geo"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "geo":["..."]
   }
 }
 ```
