@@ -696,13 +696,48 @@ The response contains data.
 
 POST picture/create, document/create, video/create, audio/create
 
-See [Cookbook](../wiki/Creating-a-simple-object)
+See also [Cookbook](../wiki/Creating-a-simple-object).
+
+| Param | Value |
+| ----- | ----- |
+| file | [upload file via "multipart/form-data"] |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the uwmetadata.json structure |
+
+Optional parameter: mimetype (if not provided, heuristics is used on server side).
+
+Request example:
+```bash
+curl -X POST -u username:password -F "file=@picture.jpg" -F "metadata=@metadata.json" https://services.phaidra-sandbox.univie.ac.at/api/picture/create
+```
+
+Response example:
+```json
+{
+  "alerts":[],
+  "pid":"o:1",
+  "status":200
+}
+```
 
 ### Create empty object
 
 POST object/create
 
-See [Cookbook](../wiki/Creating-a-simple-object)
+See also [Cookbook](../wiki/Creating-a-simple-object).
+
+Example:
+```bash
+ curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/create
+```
+
+Response:
+```json
+{
+  "alerts":[],
+  "pid":"o:1",
+  "status":200
+}
+```
 
 ### Modify object properties
 
