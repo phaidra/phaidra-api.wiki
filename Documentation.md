@@ -827,3 +827,29 @@ Response
   "status": 200
 }
 ```
+
+### Add data 
+
+POST object/:pid/data
+
+This method can be used to add actual data (OCTETS datastream) to the object (eg a jpeg, a video or a PDF). Data can be added only once. The data are sent as a file parameter (named 'file'). 
+
+It is recommended to send the mimetype parameter. If not sent, a heuristics will be used to infer the mimetype.
+
+| Param | Note |
+| ----- | ----- |
+| file | the file containing the data |
+| mimetype | eg 'image/tif' (optional) |
+
+Example
+```bash
+curl -X POST -u username:password -F "mimetype=image/tif" -F "file=@data.tif" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
+```
+
+Response
+```json
+{
+  "alerts":[],
+  "status":200
+}
+```
