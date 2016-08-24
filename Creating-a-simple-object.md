@@ -80,7 +80,7 @@ Response example:
 
 #### 4) Activate object
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
 
 | Param | Value |
 | ----- | ----- |
@@ -88,7 +88,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
 
 Request example:
 ```bash
-curl -X PUT -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
 ```
 
 ## In 7 steps (not recommended)
@@ -109,7 +109,7 @@ Response example:
 
 #### 2) Define content model
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 | Param | Value |
 | ---------- | ----- |
@@ -119,7 +119,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 Request example:
 ```bash
-curl -X PUT -u username:password -F "predicate=info:fedora/fedora-system:def/model#hasModel" -F "object=info:fedora/cmodel:Picture" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+curl -X POST -u username:password -F "predicate=info:fedora/fedora-system:def/model#hasModel" -F "object=info:fedora/cmodel:Picture" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 ```
 
 Response example:
@@ -148,7 +148,7 @@ Response example:
 
 #### 4) Add THUMBNAIL datastream
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/THUMBNAIL
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/THUMBNAIL
 
 | Param | Value |
 | ----- | ----- |
@@ -158,7 +158,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/THUM
 
 Request example:
 ```bash
-curl -X PUT -u username:password -F "mimetype=image/png" -F "location=http://phaidra-sandbox.univie.ac.at/preview/o:1" -F "controlgroup=E" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/THUMBNAIL
+curl -X POST -u username:password -F "mimetype=image/png" -F "location=http://phaidra-sandbox.univie.ac.at/preview/o:1" -F "controlgroup=E" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/THUMBNAIL
 ```
 
 Response example:
@@ -168,7 +168,7 @@ Response example:
 
 #### 4) Add STYLESHEET datastream
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/STYLESHEET
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/STYLESHEET
 
 | Param | Value |
 | ----- | ----- |
@@ -178,7 +178,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/STYL
 
 Request example:
 ```bash
-curl -X PUT -u username:password -F "mimetype=text/xml" -F "location=http://static.phaidra-sandbox.univie.ac.at/stylesheets/externalview.xsl" -F "controlgroup=E" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/STYLESHEET
+curl -X POST -u username:password -F "mimetype=text/xml" -F "location=http://static.phaidra-sandbox.univie.ac.at/stylesheets/externalview.xsl" -F "controlgroup=E" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/STYLESHEET
 ```
 
 Response example:
@@ -188,7 +188,7 @@ Response example:
 
 #### 5) Add data (OCTETS datastream)
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 
 | Param | Value |
 | ----- | ----- |
@@ -196,7 +196,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 | file | [upload file via "multipart/form-data"] |
 
 ```bash
-curl -X PUT -u username:password -F "mimetype=image/tif" -F "file=@data.tif" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
+curl -X POST -u username:password -F "mimetype=image/tif" -F "file=@data.tif" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 ```
 Response example:
 ```json
@@ -220,7 +220,7 @@ Response example:
 ```
 #### 7) Activate object
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
 
 | Param | Value |
 | ----- | ----- |
@@ -228,7 +228,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify
 
 Request example:
 ```bash
-curl -X PUT -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
 ```
 
 Response example:
