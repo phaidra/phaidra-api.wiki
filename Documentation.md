@@ -81,7 +81,7 @@ No authentication:
 * [Get geo](#get-geo) (get) object/:pid/geo
 * [Get techinfo](#get-techinfo) (get) object/:pid/techinfo
 * [Get dc](#get-dc) (get) object/:pid/dc
-* [Get oai_dc](#get-oai-dc) (get) object/:pid/oai_dc
+* [Get oai_dc](#get-oai_dc) (get) object/:pid/oai_dc
 * [Get index](#get-index) (get) object/:pid/index
 * [Get identifiers](#get-identifiers) (get) object/:pid/id
 * [Get related-objects](#get-related-objects) (get) object/:pid/related
@@ -359,7 +359,7 @@ GET object/:pid/uwmetadata
 
 Use this method to get object's uwmetadata datastream. See [datastream examples](../wiki/Datastream-examples).
 
-Name | Possible values
+Param name | Possible values
 ------------ | -------------
 format | xml
 mode | full, basic, resolved
@@ -392,12 +392,12 @@ GET object/:pid/mods
 
 Use this method to get object's mods datastream. See [datastream examples](../wiki/Datastream-examples).
 
-Name | Possible values
+Param name | Possible values
 ------------ | -------------
 format | xml
 mode | full, basic
 
-If the format param is set to xml, the datastream would be returned as it is saved in Fedora.
+If the format param is set to 'xml', the datastream would be returned as it is saved in Fedora.
 
 If the mode is 'full', the whole tree with filled-in values will be returned. 
 
@@ -434,5 +434,179 @@ Response
   "metadata": {
     "geo":["..."]
   }
+}
+```
+
+### Get techinfo
+
+GET object/:pid/techinfo
+
+Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with &fomrat=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+
+Param name | Possible values
+------------ | -------------
+format | xml
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/techinfo"
+```
+
+### Get dc
+
+GET object/:pid/dc
+
+Use this method to get object's DublinCore datastream. See [datastream examples](../wiki/Datastream-examples).
+
+Param name | Possible values
+------------ | -------------
+format | xml, index
+
+If the format param is set to 'xml', the datastream would be returned as it is saved in Fedora.
+
+When the format is 'index', the json data is formatted in a more hash-like structure. See [datastream examples](../wiki/Datastream-examples).
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/dc"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "dc":["..."]
+  }
+}
+```
+
+### Get oai_dc
+
+GET object/:pid/oai_dc
+
+Use this method to get object's DublinCore datastream. See [datastream examples](../wiki/Datastream-examples).
+
+Param name | Possible values
+------------ | -------------
+format | xml
+
+If the format param is set to 'xml', the datastream would be returned as it is saved in Fedora.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/oai_dc"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "oai_dc":["..."]
+  }
+}
+```
+
+### Get index
+
+GET object/:pid/index
+
+Use this method to get a summary of object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cashed).
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/index"
+```
+
+Response
+```json
+{
+  "index": {
+    "datastreams": [
+      "GEO",
+      "TECHINFO",
+      "THUMBNAIL",
+      "DC_P",
+      "DC_OAI",
+      "DC",
+      "STYLESHEET",
+      "OCTETS",
+      "RELS-EXT",
+      "MODS"
+    ],
+    "dc_description_": [
+      "Bestand der Kartensammlung der Fachbereichsbibliothek Geographie und Regionalforschung, UniversitÃ¤t Wien"
+    ],
+    "dc_publisher": [
+      "Lechner",
+      "Wien"
+    ],
+    "_updated": 1472033039,
+    "dc_description_eng": [
+      "Scale 1:25000"
+    ],
+    "dc_creator": [
+      "Schaffer, Franz"
+    ],
+    "dc_identifier": [
+      "AC04280778"
+    ],
+    "size": 1018915252,
+    "pid": "o:99038",
+    "cmodel": "Picture",
+    "bbox": [
+      "ENVELOPE(48.1177777777778, 48.3225, 16.5775, 16.1816666666667)"
+    ],
+    "bib_roles_pers_aut": [
+      "Franz Schaffer"
+    ],
+    "dc_relation": [
+      "20151112"
+    ],
+    "bib_publisherlocation": [
+      "Wien"
+    ],
+    "owner": "phaidrs5",
+    "dc_rights": [
+      "http://creativecommons.org/publicdomain/mark/1.0/"
+    ],
+    "dc_title": [
+      "Geologische Karte der k.k. Reichshaupt- und Residenzstadt Wien"
+    ],
+    "resourcetype": "image",
+    "dc_date": [
+      "1905"
+    ],
+    "latlon": [
+      "16.3795833333334,48.2201388888889"
+    ],
+    "dc_language": [
+      "ger"
+    ],
+    "modified": "2015-11-19T20:45:31.113Z",
+    "dc_subject": [
+      "Geologie",
+      "Karte"
+    ],
+    "bib_published": [
+      "1905"
+    ],
+    "created": "2015-11-19T20:44:23.306Z",
+    "ispartof": [
+      "o:122513"
+    ],
+    "bib_publisher": [
+      "Lechner"
+    ],
+    "dc_description": [
+      "Bestand der Kartensammlung der Fachbereichsbibliothek Geographie und Regionalforschung, UniversitÃ¤t Wien",
+      "Scale 1:25000",
+      "Maßstab 1:25000",
+      "1 Kt."
+    ],
+    "dc_description_deu": [
+      "Maßstab 1:25000"
+    ]
+  },
+  "status": 200
 }
 ```
