@@ -84,7 +84,7 @@ No authentication:
 * [Get oai_dc](#get-oai_dc) (get) object/:pid/oai_dc
 * [Get index](#get-index) (get) object/:pid/index
 * [Get identifiers](#get-identifiers) (get) object/:pid/id
-* [Get related-objects](#get-related-objects) (get) object/:pid/related
+* [Get related objects](#get-related-objects) (get) object/:pid/related
 
 Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
@@ -611,6 +611,8 @@ Response
 }
 ```
 
+### Get identifiers
+
 GET object/:pid/id
 
 Get a list of identifiers which are saved in Dublin Core as <http://purl.org/dc/terms/identifier>.
@@ -626,6 +628,50 @@ Response
   "alerts": [],
   "ids": [
     "hdl:11353/10.424554"
+  ],
+  "status": 200
+}
+```
+
+### Get related objects
+
+GET object/:pid/related
+
+This method returns all objects which are in some relation to the object specified in url.
+
+Param name | Note
+------------ | -------------
+relation | Specifies the relation which should be returned, see [Relations](../wiki/Relations)
+from | nr of entries to skip (paging)
+limit | nr of entries to return (paging)
+right | searches for the relation in opposite direction (eg for hasCollectionMember: 0 will return a list of objects which are members of this object/collection, 1 will return a list of objects/collections where the object is a member)
+
+Example
+```bash
+https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/related?relation=info%3Afedora%2Ffedora-system%3Adef%2Frelations-external%23hasCollectionMember
+```
+
+Response
+```json
+{
+  "hits": "3",
+  "alerts": [],
+  "objects": [
+    {
+      "cmodel": "cmodel:Asset",
+      "pid": "o:62026",
+      "title": "test 2"
+    },
+    {
+      "cmodel": "cmodel:PDFDocument",
+      "pid": "o:16083",
+      "title": "test"
+    },
+    {
+      "cmodel": "cmodel:PDFDocument",
+      "pid": "o:16066",
+      "title": "resource test"
+    }
   ],
   "status": 200
 }
