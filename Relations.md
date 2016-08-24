@@ -1,0 +1,21 @@
+Currently, following relationships are supported in phaidra:
+
+#### info:fedora/fedora-system:def/relations-external#hasCollectionMember (indexed as 'isPartOf')
+
+Used to define collection members.
+
+#### http://phaidra.org/XML/V1.0/relations#isBackSideOf
+
+If a picture is scanned from both sides, you can use this relation on the object representing the back side of the picture to point to the 'front side' object.
+
+#### http://phaidra.univie.ac.at/XML/V1.0/relations#hasSuccessor
+
+Used to point to the newer version of an object.
+
+#### http://phaidra.org/XML/V1.0/relations#isAlternativeFormatOf
+
+Use to point to an object containing an alternative format of an object (eg to relate a PDF to it's LaTeX source format).
+
+#### http://phaidra.org/XML/V1.0/relations#isAlternativeVersionOf
+
+Use to point to an object containing an alternative version of an object (eg to relate a draft to a pre-print).
