@@ -709,6 +709,7 @@ See [Cookbook](../wiki/Creating-a-simple-object)
 GET object/:pid/modify
 
 Possible parameters (all are optional)
+
 | Param | Value |
 | ----- | ----- |
 | state | A (= Active), I (= Inactive), D (= Deleted) |
