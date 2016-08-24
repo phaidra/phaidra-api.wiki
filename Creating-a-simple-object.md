@@ -66,7 +66,7 @@ Response example:
 
 POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/uwmetadata
 
-See [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation) for the uwmetadata.json structure.
+See [datastream examples](../wiki/Datastream-examples) for the uwmetadata.json structure.
 
 Request example:
 ```bash
