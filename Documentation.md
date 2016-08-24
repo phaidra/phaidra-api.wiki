@@ -610,3 +610,23 @@ Response
   "status": 200
 }
 ```
+
+GET object/:pid/id
+
+Get a list of identifiers which are saved in Dublin Core as <http://purl.org/dc/terms/identifier>.
+
+Example
+```bash
+curl -X GET "https://services.phaidra.univie.ac.at/api/object/o:424554/id"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "ids": [
+    "hdl:11353/10.424554"
+  ],
+  "status": 200
+}
+```
