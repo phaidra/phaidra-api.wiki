@@ -708,9 +708,6 @@ See [Cookbook](../wiki/Creating-a-simple-object)
 
 GET object/:pid/modify
 
-Example
-```bash
-
 Possible parameters (all are optional)
 | Param | Value |
 | ----- | ----- |
@@ -720,7 +717,7 @@ Possible parameters (all are optional)
 | logmessage | some string |
 | lastmodifieddate | a date in ISO format |
 
-Request example:
+Example:
 ```bash
 curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
 ```
