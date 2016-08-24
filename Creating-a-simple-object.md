@@ -47,7 +47,7 @@ Response example:
 
 #### 2) Add data (OCTETS datastream)
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 
 | Param | Value |
 | ----- | ----- |
@@ -55,7 +55,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 | file | [upload file via "multipart/form-data"] |
 
 ```bash
-curl -X PUT -u username:password -F "mimetype=image/tif" -F "file=@data.tif" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
+curl -X POST -u username:password -F "mimetype=image/tif" -F "file=@data.tif" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/data
 ```
 Response example:
 ```json
@@ -129,7 +129,7 @@ Response example:
 
 #### 3) Add oai item id
 
-PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 | Param | Value |
 | ----- | ----- |
@@ -138,7 +138,7 @@ PUT https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 Request example:
 ```bash
-curl -X PUT -u username:password -F "predicate=http://www.openarchives.org/OAI/2.0/itemID" -F "object=oai:phaidra-sandbox.univie.ac.at:o:1" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+curl -X POST -u username:password -F "predicate=http://www.openarchives.org/OAI/2.0/itemID" -F "object=oai:phaidra-sandbox.univie.ac.at:o:1" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 ```
 
 Response example:
