@@ -765,3 +765,27 @@ Response
   "status":200
 }
 ```
+
+### Delete object
+
+DELETE object/:pid
+
+This method sets the object into a D(eleted) state. It does not physically delete the object.
+
+Example:
+```bash
+curl -X DELETE -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "",
+      "type": "success"
+    }
+  ],
+  "status": 200
+}
+```
