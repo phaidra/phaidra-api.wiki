@@ -452,6 +452,9 @@ Example
 curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/techinfo"
 ```
 
+Response
+See [datastream examples](../wiki/Datastream-examples)
+
 ### Get dc
 
 GET object/:pid/dc
@@ -674,5 +677,58 @@ Response
     }
   ],
   "status": 200
+}
+```
+
+### Get object's data 
+
+GET object/:pid/octets
+
+Example
+```bash
+curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/octets"
+```
+
+Response
+The response contains data.
+
+### Create simple object
+
+POST picture/create, document/create, video/create, audio/create
+
+See [Cookbook](../wiki/Creating-a-simple-object)
+
+### Create empty object
+
+POST object/create
+
+See [Cookbook](../wiki/Creating-a-simple-object)
+
+### Modify object properties
+
+GET object/:pid/modify
+
+Example
+```bash
+
+Possible parameters (all are optional)
+| Param | Value |
+| ----- | ----- |
+| state | A (= Active), I (= Inactive), D (= Deleted) |
+| label | some string, at the moment it isn't used in Phaidra |
+| ownerid | owner's  username |
+| logmessage | some string |
+| lastmodifieddate | a date in ISO format |
+
+Request example:
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/modify -F 'state=A'
+```
+
+Response
+```json
+{
+  "alerts":[],
+  "status":200
 }
 ```
