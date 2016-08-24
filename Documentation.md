@@ -789,3 +789,41 @@ Response
   "status": 200
 }
 ```
+
+### Save metadata
+
+POST object/:pid/metadata
+
+Use this method to save any of the primary metadata datastreams (currently uwmetadata, mods, geo and rights) one at a time or all at once.
+
+The metadata (json) can be sent as a form parameter (named 'metadata') or as a file parameter (also named 'metadata').
+
+The particular metadata datastream has to be a child of the 'metadata' node, eg:
+```bash
+{
+  "metadata": {
+    "uwmetadata": ["..."],
+    "rghts": ["..."]
+  }
+}
+```
+
+See also [datastream examples](../wiki/Datastream-examples).
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data @metadata.json
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "Metadata for o:1 saved successfully (5 s)",
+      "type": "success"
+    }
+  ],
+  "status": 200
+}
+```
