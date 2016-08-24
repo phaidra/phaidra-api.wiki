@@ -1,8 +1,8 @@
 Currently, following relationships are supported in phaidra:
 
-#### info:fedora/fedora-system:def/relations-external#hasCollectionMember (indexed as 'isPartOf')
+#### info:fedora/fedora-system:def/relations-external#hasCollectionMember
 
-Used to define collection members.
+Used to define collection members. In Solr index it's available as 'isPartOf' field.
 
 #### http://phaidra.org/XML/V1.0/relations#isBackSideOf
 
