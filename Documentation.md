@@ -648,7 +648,7 @@ right | searches for the relation in opposite direction (eg for hasCollectionMem
 
 Example
 ```bash
-https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/related?relation=info%3Afedora%2Ffedora-system%3Adef%2Frelations-external%23hasCollectionMember
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/related?relation=info%3Afedora%2Ffedora-system%3Adef%2Frelations-external%23hasCollectionMember"
 ```
 
 Response
