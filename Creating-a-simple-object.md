@@ -15,7 +15,7 @@ POST https://services.phaidra-sandbox.univie.ac.at/api/picture/create
 | Param | Value |
 | ----- | ----- |
 | file | [upload file via "multipart/form-data"] |
-| metadata | See [example](https://github.com/phaidra/phaidra-api/wiki/UWMetadata-example) or [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation) for the uwmetadata.json structure |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the uwmetadata.json structure |
 
 Optional parameter: mimetype (if not provided, heuristics is used on server side).
 
