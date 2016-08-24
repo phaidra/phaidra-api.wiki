@@ -108,24 +108,24 @@ For each node, it must contain at least following properties:
 Other fields are strongly recommended, depending on the type of the object, eg for pictures or documents you should define size and format, but it's not strictly mandatory:
 
 ```json
-   { lifecycle node },
+   { "lifecycle node":"" },
    {
-            "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
-            "xmlname": "technical",
-            "children": [
-                {
-                    "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
-                    "xmlname": "format",
-                    "ui_value": "application/pdf",
-                    "datatype": "CharacterString"
-                },
-                {
-                    "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
-                    "xmlname": "size",
-                    "ui_value": "12345",
-                    "datatype": "FileSize"
-                }
-            ]
-        },
-        { rights node },
+     "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
+     "xmlname": "technical",
+     "children": [
+      {
+        "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
+        "xmlname": "format",
+        "ui_value": "application/pdf",
+        "datatype": "CharacterString"
+      },
+      {
+        "xmlns": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0",
+        "xmlname": "size",
+        "ui_value": "12345",
+        "datatype": "FileSize"
+      }
+     ]
+   },
+   { "rights node":"" },
 ```
