@@ -18,4 +18,4 @@ Use to point to an object containing an alternative format of an object (eg to r
 
 #### http://phaidra.org/XML/V1.0/relations#isAlternativeVersionOf
 
-Use to point to an object containing an alternative version of an object (eg to relate a draft to a pre-print).
+Use to point to an object containing an alternative version of an object (eg to relate a submitted version of an article to the accepted version).
