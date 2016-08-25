@@ -935,7 +935,7 @@ Response
 {
   "alerts": [
     {
-      "msg": "RIGHTS for o:19 saved successfuly (1.882326 s)",
+      "msg": "RIGHTS for o:19 saved successfully (1.882326 s)",
       "type": "success"
     }
   ]
@@ -958,7 +958,7 @@ Response
 {
   "alerts": [
     {
-      "msg": "GEO for o:19 saved successfuly (1.882326 s)",
+      "msg": "GEO for o:19 saved successfully (1.882326 s)",
       "type": "success"
     }
   ]
@@ -981,9 +981,136 @@ Response
 {
   "alerts": [
     {
-      "msg": "UWMETADATA for o:19 saved successfuly",
+      "msg": "UWMETADATA for o:19 saved successfully",
       "type": "success"
     }
   ]
 }
 ```
+
+
+### Save mods
+
+POST object/:pid/mods
+
+This method saves object's metadata if you are using the mods as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/mods" -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "MODS for o:19 saved successfully",
+      "type": "success"
+    }
+  ]
+}
+```
+
+### Add identifier
+
+POST object/:pid/id/add
+
+Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, DublinCore and index automatically. It's not going to be added to metadata (uwmetadata, mods).
+Id's added this way are usually added by Phaidra (like handle), while the id's in metadata are added and controlled by the user.
+
+| Param | Value |
+| ----- | ----- |
+| hdl | the handle identifier (eg: 11353/10.448537) |
+| doi | the doi identifier (eg: 10.5194/bg-11-1491-2014) |
+| urn | the urn identifier (eg: urn:nbn:at:at-ubw-30020.78240.320264-3) |
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/id/add" -F "hdl=11353/10.448537"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200
+}
+```
+
+### Remove identifier
+
+POST object/:pid/id/add
+
+Removes identifier from the RELS-EXT datastream.
+
+| Param | Value |
+| ----- | ----- |
+| hdl | the handle identifier (eg: 11353/10.448537) |
+| doi | the doi identifier (eg: 10.5194/bg-11-1491-2014) |
+| urn | the urn identifier (eg: urn:nbn:at:at-ubw-30020.78240.320264-3) |
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/id/remove" -F "hdl=11353/10.448537"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200
+}
+```
+
+### Add relationship
+
+POST object/:pid/relationship/add
+
+Use to add relationship to the RELS-EXT datastream. This way it's available in triplestore, DublinCore and index automatically.
+Adding some system relationships (like hasModel) might be restricted.
+
+| Param | Value |
+| ----- | ----- |
+| predicate | the relationship (eg: 'info:fedora/fedora-system:def/model#hasModel' or 'http://phaidra.org/XML/V1.0/relations#isBackSideOf') |
+| object | the value or the identifier of the related object in the repository  (eg: 'info:fedora/cmodel:Picture' or 'info:fedora/o:18' ) |
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/id/add" -F "predicate=http://phaidra.org/XML/V1.0/relations#isBackSideOf" -F "object=info:fedora/o:18"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200
+}
+```
+
+### Remove relationship
+
+POST object/:pid/relationship/remove
+
+Use to remove relationship from the RELS-EXT datastream.
+Removing some system relationships (like hasModel) might be restricted.
+
+| Param | Value |
+| ----- | ----- |
+| predicate | the relationship (eg: 'info:fedora/fedora-system:def/model#hasModel' or 'http://phaidra.org/XML/V1.0/relations#isBackSideOf') |
+| object | the value or the identifier of the related object in the repository  (eg: 'info:fedora/cmodel:Picture' or 'info:fedora/o:18' ) |
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/id/remove" -F "predicate=http://phaidra.org/XML/V1.0/relations#isBackSideOf" -F "object=info:fedora/o:18"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200
+}
+```
+
+
