@@ -894,7 +894,7 @@ Response
 
 GET object/:pid/rights
 
-Use this method to get object's access restirctions. You have to be authorized to do this, so this method expects authentication.
+Use this method to get object's access restrictions. You have to be authorized to do this, so this method expects authentication.
 
 Example
 ```bash
@@ -919,3 +919,48 @@ Response
 }
 ```
 
+### Save rights
+
+POST object/:pid/rights
+
+Use this method to save object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be send as a form param or as a file param.
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/rights" -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "RIGHTS for o:19 saved successfuly (1.882326 s)",
+      "type": "success"
+    }
+  ]
+}
+```
+
+### Save geo
+
+POST object/:pid/geo
+
+Use this method to save information about object's geolocation. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/geo" -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "GEO for o:19 saved successfuly (1.882326 s)",
+      "type": "success"
+    }
+  ]
+}
+```
