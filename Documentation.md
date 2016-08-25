@@ -1150,7 +1150,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2
 
 POST uwmetadata/xml2json
 
-Transforms the uwmetadata structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the uwmetadata structure from XML to json (full mode). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
 The XML have to be sent in the request body as raw data.
 
@@ -1248,6 +1248,10 @@ Transforms the mods structure from XML to json. See [datastream examples](../wik
 
 The XML have to be sent in the request body as raw data.
 
+| Param | Value |
+| ----- | ----- |
+| mode (optional) | full, basic |
+
 Example
 ```bash
 curl -X POST -d '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/json2xml"
@@ -1275,4 +1279,100 @@ Transforms the mods structure from json to XML and validates it. See [datastream
 Example
 ```bash
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml_validate" -F "metadata=@metadata.json"
+```
+
+### Rights json to xml
+
+POST rights/json2xml
+
+Transforms the rights structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/rights/json2xml" -F "metadata=@metadata.json"
+```
+
+### Rights xml to json
+
+POST rights/xml2json
+
+Transforms the rights structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< rights xml here >' "https://services.phaidra sandbox.univie.ac.at/api/rights/json2xml"
+```
+
+### Validate rights
+
+POST rights/validate
+
+Validates the rights structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< rights xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/rights/validate"
+```
+
+### Rights json to xml and validate
+
+POST rights/json2xml_validate
+
+Transforms the rights structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/rights/json2xml_validate" -F "metadata=@metadata.json"
+```
+
+### Geo json to xml
+
+POST geo/json2xml
+
+Transforms the geo structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml" -F "metadata=@metadata.json"
+```
+
+### Geo xml to json
+
+POST geo/xml2json
+
+Transforms the geo structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< geo xml here >' "https://services.phaidra sandbox.univie.ac.at/api/geo/json2xml"
+```
+
+### Validate geo
+
+POST geo/validate
+
+Validates the geo structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< geo xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/geo/validate"
+```
+
+### Geo json to xml and validate
+
+POST geo/json2xml_validate
+
+Transforms the geo structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml_validate" -F "metadata=@metadata.json"
 ```
