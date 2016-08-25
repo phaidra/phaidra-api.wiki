@@ -1376,3 +1376,9 @@ Example
 ```bash
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml_validate" -F "metadata=@metadata.json"
 ```
+
+### Get languages
+
+GET languages
+
+Get the vocabulary of the languages which can be used to eg define the language of a metadata field.
