@@ -1113,4 +1113,70 @@ Response
 }
 ```
 
+### Get the uwmetadata tree 
 
+GET uwmetadata/tree
+
+Returns the uwmetadata structure with all nodes, labels, dictionaries, etc. The tree can be seen [here](https://github.com/phaidra/phaidra-api/blob/master/public/uwmetadata/tree.json).
+
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/tree
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "tree": ["..."]
+  "status": 200
+}
+```
+
+### Uwmetadata json to xml
+
+POST uwmetadata/json2xml
+
+Transforms the uwmetadata structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2xml" -F "metadata=@metadata.json"
+```
+
+### Uwmetadata xml to json
+
+POST uwmetadata/xml2json
+
+Transforms the uwmetadata structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< uwmetadata xml here >' "https://services.phaidra sandbox.univie.ac.at/api/uwmetadata/json2xml"
+```
+
+### Validate uwmetadata
+
+POST uwmetadata/validate
+
+Validates the uwmetadata structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< uwmetadata xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/validate"
+
+### Uwmetadata json to xml and validate
+
+POST uwmetadata/json2xml_validate
+
+Transforms the uwmetadata structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2xml_validate" -F "metadata=@metadata.json"
+```
