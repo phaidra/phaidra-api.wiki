@@ -1130,6 +1130,7 @@ Response
 {
   "alerts": [],
   "tree": ["..."],
+  "languages": ["..."],
   "status": 200
 }
 ```
@@ -1202,4 +1203,76 @@ Transforms the uwmetadata structure from it's basic format (no empty nodes) to i
 Example
 ```bash
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/decompress" -F "metadata=@metadata.json"
+```
+
+### Get the mods tree 
+
+GET mods/tree
+
+Returns the mods structure with all nodes, dictionaries, etc. The tree can be seen [here](https://github.com/phaidra/phaidra-api/blob/master/public/mods/mods.json).
+
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/mods/tree
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "tree": ["..."],
+  "languages": ["..."],
+  "vocabularies": ["..."],
+  "vocabularies_mapping": ["..."],
+  "status": 200
+}
+```
+
+### Mods json to xml
+
+POST mods/json2xml
+
+Transforms the mods structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml" -F "metadata=@metadata.json"
+```
+
+### Mods xml to json
+
+POST mods/xml2json
+
+Transforms the mods structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/json2xml"
+```
+
+### Validate mods
+
+POST mods/validate
+
+Validates the mods structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+
+The XML have to be sent in the request body as raw data.
+
+Example
+```bash
+curl -X POST -d '< mods xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/mods/validate"
+```
+
+### Mods json to xml and validate
+
+POST mods/json2xml_validate
+
+Transforms the mods structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml_validate" -F "metadata=@metadata.json"
 ```
