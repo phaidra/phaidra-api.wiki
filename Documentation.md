@@ -1181,3 +1181,25 @@ Example
 ```bash
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2xml_validate" -F "metadata=@metadata.json"
 ```
+
+### Uwmetadata compress
+
+POST uwmetadata/compress
+
+Transforms the uwmetadata structure from it's full format to it's basic format (no empty nodes). See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/compress" -F "metadata=@metadata.json"
+```
+
+### Uwmetadata decompress
+
+POST uwmetadata/decompress
+
+Transforms the uwmetadata structure from it's basic format (no empty nodes) to it's full format. See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
+
+Example
+```bash
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/decompress" -F "metadata=@metadata.json"
+```
