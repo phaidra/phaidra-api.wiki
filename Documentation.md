@@ -1182,7 +1182,7 @@ Example
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2xml_validate" -F "metadata=@metadata.json"
 ```
 
-### Uwmetadata compress
+### Compress uwmetadata
 
 POST uwmetadata/compress
 
@@ -1193,7 +1193,7 @@ Example
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/compress" -F "metadata=@metadata.json"
 ```
 
-### Uwmetadata decompress
+### Decompress uwmetadata
 
 POST uwmetadata/decompress
 
