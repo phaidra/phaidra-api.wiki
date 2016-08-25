@@ -859,6 +859,7 @@ Response
 POST object/:pid/datastream/:dsid
 
 With this method you can add or modify any datastream as long as the Fedora policies allows it. The method checks if the datastream exists and then decides to add (if does not exist) or modify it (if it exists already).
+Consider using the dedicated methods for the datastreams for which there is an api method available (like object/:pid/rights, etc).
 
 As parameters, the method takes the parameters for the [underlying Fedora method](https://wiki.duraspace.org/display/FEDORA34/REST+API#RESTAPI-modifyDatastream).
 
@@ -869,3 +870,21 @@ As parameters, the method takes the parameters for the [underlying Fedora method
 | dslabel | For OCTETS datastream it should be the original filename (eg my_test.pdf). For other datastreams any string, it's not used by Phaidra. |
 | dscontent | the content, eg the xml |
 | controlgroup | one of "X", "M", "R", or "E" (Inline *X*ML, *M*anaged Content, *R*edirect, or *E*xternal Referenced) |
+
+Example
+```bash
+curl -X POST -u username:password -F "mimetype=application/xml" -F "controlgroup=X" -F "dscontent=@MYDATASTREAM.xml" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/datastream/MYDATASTREAM 
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "Adding MYDATASTREAM for o:1 successful.",
+      "type": "success"
+    }
+  ],
+  "status":200
+}
+```
