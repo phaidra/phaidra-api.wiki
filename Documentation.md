@@ -1129,7 +1129,7 @@ Response
 ```json
 {
   "alerts": [],
-  "tree": ["..."]
+  "tree": ["..."],
   "status": 200
 }
 ```
@@ -1169,6 +1169,7 @@ The XML have to be sent in the request body as raw data.
 Example
 ```bash
 curl -X POST -d '< uwmetadata xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/validate"
+```
 
 ### Uwmetadata json to xml and validate
 
