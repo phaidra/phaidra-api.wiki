@@ -888,3 +888,34 @@ Response
   "status":200
 }
 ```
+
+
+### Get rights
+
+GET object/:pid/rights
+
+Use this method to get object's access restirctions. You have to be authorized to do this, so this method expects authentication.
+
+Example
+```bash
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:99038/rights"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "rights": {
+      "username": [
+        {
+          "value": "hudakr4",
+          "expires": "2016-08-25T14:31:34Z"
+        }
+      ]
+    },
+    "alerts": [],
+    "status": 200
+  }
+}
+```
+
