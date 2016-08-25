@@ -923,7 +923,7 @@ Response
 
 POST object/:pid/rights
 
-Use this method to save object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be send as a form param or as a file param.
+This method saves object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be send as a form param or as a file param.
 
 Example
 ```bash
@@ -946,7 +946,7 @@ Response
 
 POST object/:pid/geo
 
-Use this method to save information about object's geolocation. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+This method saves information about object's geolocation. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
 
 Example
 ```bash
@@ -959,6 +959,29 @@ Response
   "alerts": [
     {
       "msg": "GEO for o:19 saved successfuly (1.882326 s)",
+      "type": "success"
+    }
+  ]
+}
+```
+
+### Save uwmetadata
+
+POST object/:pid/uwmetadata
+
+This method saves object's metadata if you are using the uwmetadata as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+
+Example
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/uwmetadata" -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{
+  "alerts": [
+    {
+      "msg": "UWMETADATA for o:19 saved successfuly",
       "type": "success"
     }
   ]
