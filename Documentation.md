@@ -853,3 +853,19 @@ Response
   "status":200
 }
 ```
+
+### Add or modify datastream
+
+POST object/:pid/datastream/:dsid
+
+With this method you can add or modify any datastream as long as the Fedora policies allows it. The method checks if the datastream exists and then decides to add (if does not exist) or modify it (if it exists already).
+
+As parameters, the method takes the parameters for the [underlying Fedora method](https://wiki.duraspace.org/display/FEDORA34/REST+API#RESTAPI-modifyDatastream).
+
+| Param | Note |
+| ----- | ----- |
+| mimetype | eg 'image/tif' (optional) |
+| location | location of managed or external datastream content |
+| dslabel | For OCTETS datastream it should be the original filename (eg my_test.pdf). For other datastreams any string, it's not used by Phaidra. |
+| dscontent | the content, eg the xml |
+| controlgroup | one of "X", "M", "R", or "E" (Inline *X*ML, *M*anaged Content, *R*edirect, or *E*xternal Referenced) |
