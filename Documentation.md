@@ -2818,3 +2818,16 @@ Response
   "agent": "pige"
 }
 ```
+
+### Imageserver api
+
+GET imageserver
+
+Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then access the imageserver poxying all the parameters and proxies back the reponse.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/?FIF=/o:19.tif/full/256,256/0/default.jpg"
+```
+
+Response contains the data needed by the IIP compatible viewers.
