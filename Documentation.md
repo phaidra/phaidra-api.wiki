@@ -154,11 +154,6 @@ No authentication:
 No authentication:
 * [Get licenses](#get-licenses) (get) licenses
 
-### Help
-
-No authentication:
-* [Get help text](#get-help-text) (get) help/tooltip
-
 ### Directory
 
 No authentication:
@@ -1435,6 +1430,33 @@ Response
       }
     },
     "..."
+   ]
   }
+}
+```
+
+### Get organisational units
+
+GET directory/get_org_units
+
+Get list of the top level org units. These are used eg to find objects explicitly associated with them or to restrict rights for a particular org unit.
+
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_org_units"
+```
+
+Response
+```json
+{
+  "terms": [
+    {
+      "en": "A47: Faculty of Psychology",
+      "de": "A47: Fakultat fur Psychologie",
+      "uri": "A47"
+    },
+    "..."
+  ]
 }
 ```
