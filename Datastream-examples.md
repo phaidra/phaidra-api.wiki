@@ -13,3 +13,5 @@
 * [Geo](../wiki/GEO-datastream-of-a-map-object)
 * [Rights](../wiki/Example-of-rights)
 * [Techinfo in XML format](../wiki/Example-of-techinfo-in-xml)
+
+* [Collection members](../wiki/Collection-members-json-structure)
