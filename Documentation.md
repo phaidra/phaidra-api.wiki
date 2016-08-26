@@ -2556,3 +2556,54 @@ Response
   "status": 200
 }
 ```
+
+# Get object's usage statistics
+
+GET stats/:pid
+
+Example
+```bash
+curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738
+```
+
+Response
+```json
+{
+  "stats": {
+    "downloads": "0",
+    "detail_page": "5"
+  }
+}
+```
+
+### Get object's downloads count
+
+GET stats/:pid/downloads
+
+Returns an integer. Useful eg for ajax content update without any response parsing necessary.
+
+Example
+```bash
+curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738/downloads
+```
+
+Response
+```
+0
+```
+
+###  Get object's detail page views count
+
+GET stats/:pid/detail_page
+
+Returns an integer. Useful eg for ajax content update without any response parsing necessary.
+
+Example
+```bash
+curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738/detail_page
+```
+
+Response
+```
+5
+```
