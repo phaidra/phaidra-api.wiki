@@ -2453,7 +2453,7 @@ Use to create collection object in one method call. In the metadata parameter yo
 
 | Param | Value |
 | ----- | ----- |
-| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure. Additionaly, the structure should contain 'members' (see response from the [get collection members](#get-collection-members) as an example). You can define positions but it's optional. |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure. Additionaly, the structure should contain 'members' (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
 
 Request example:
 ```bash
@@ -2468,3 +2468,13 @@ Response
   "pid": "o:19"
 }
 ```
+
+### Add collection members
+
+POST collection/:pid/members/add
+
+Used to add members to collection.
+
+| Param | Value |
+| ----- | ----- |
+| metadata | Have to contain 'members' (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
