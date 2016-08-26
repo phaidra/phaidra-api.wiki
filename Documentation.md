@@ -176,7 +176,7 @@ No Authentication:
 * [Search for user's objects](#search-for-users-objects) (get) search/owner/:username
 * [Search for user's collections](#search-for-users-collections) (get) search/collections/owner/:username
 * [Simple search](#simple-search) (get) search
-* [Lucene search](#lucene-search) (get) search/lucene
+* [Lucene search](#lucene-search) (post) search/lucene
 * [Search for triples](#search-for-triples) (get) search/triples
 
 ### Terms
@@ -1682,7 +1682,7 @@ from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 sort | sort field
 reverse | reverse sort
-fields | which fields from index should be returned
+fields | fields from index which should be returned
 
 Example
 ```bash
@@ -1716,16 +1716,12 @@ Response
 
 GET search/collection/owner/:username
 
-Search for collections owned by the user specified in url. This is merely a shortcut of the normal search method.
+Search for collections owned by the user specified in url. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND fgs.contentModel:"cmodel:Collection" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
 
 Param name | Note
 ------------ | -------------
-q | query (will be added to the owner=username query, so if not provided, all user's object are returned)
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
-sort | sort field
-reverse | reverse sort
-fields | which fields from index should be returned
 
 Example
 ```bash
@@ -1750,6 +1746,364 @@ Response
       "uw.lifecycle.contribute.entity.institution": "test A140",
       "uw.lifecycle.contribute.entity.firstname": "test Rastislav",
       "uw.digitalbook.releaseyear": "2013-06-06"
+    }
+  ]
+}
+```
+
+### Simple search
+
+GET search
+
+Search for objects providing the user input as the query.
+
+Param name | Note
+------------ | -------------
+q | here only text is expected, no Lucene syntax, the query for the underlying Lucene index will be created by the api
+from | nr of entries to skip (paging)
+limit | nr of entries to return (paging)
+sort | sort field
+reverse | reverse sort
+fields | fields from index which should be returned
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -F "q=test"
+```
+
+Response
+```json
+{
+  "hits": "1",
+  "alerts": [],
+  "objects": [
+    {
+      "uw.general.description.de": "test",
+      "PID": "o:1",
+      "fgs.lastModifiedDate": "2013-12-19T13:26:56.512Z",
+      "uw.general.title.de": "Test",
+      "uw.general.description": "test",
+      "fgs.createdDate": "2013-03-28T12:44:48.757Z",
+      "fgs.contentModel": "cmodel:Asset",
+      "dc.creator": [
+        "Hudak, R. (Rastislav)"
+      ],
+      "uw.general.title": "\n                 Test \n             ",
+      "uw.lifecycle.contribute.entity.firstname": "Rasta"
+    }
+  ]
+}
+```
+
+### Lucene search
+
+POST search/lucene
+
+Search for objects providing a lucene query.
+
+Param name | Note
+------------ | -------------
+q | lucene query
+from | nr of entries to skip (paging)
+limit | nr of entries to return (paging)
+sort | sort field
+reverse | reverse sort
+fields | fields from index which should be returned
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/lucene" -F "fgs.contentModel:'cmodel:Asset'"
+```
+
+Response
+```json
+{
+  "hits": "1",
+  "alerts": [],
+  "objects": [
+    {
+      "uw.general.description.de": "test",
+      "PID": "o:1",
+      "fgs.lastModifiedDate": "2013-12-19T13:26:56.512Z",
+      "uw.general.title.de": "Test",
+      "uw.general.description": "test",
+      "fgs.createdDate": "2013-03-28T12:44:48.757Z",
+      "fgs.contentModel": "cmodel:Asset",
+      "dc.creator": [
+        "Hudak, R. (Rastislav)"
+      ],
+      "uw.general.title": "\n                 Test \n             ",
+      "uw.lifecycle.contribute.entity.firstname": "Rasta"
+    }
+  ]
+}
+```
+
+### Search for triples
+
+GET search/triples
+
+Param name | Note
+------------ | -------------
+q | triple query (eg '<info:fedora/o:19> * *')
+limit | nr of entries to return
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/triples" -F "q=<info:fedora/o:19> * *"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200,
+  "result": [
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#lastModifiedDate>",
+      "\"2016-08-25T09:25:20.218Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/title>",
+      "\"OpenAIRE collection\"@eng"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/creator>",
+      "\"Admin, A. (Admin)\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/relations-external#hasCollectionMember>",
+      "<info:fedora/o:16083>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/relations-external#hasCollectionMember>",
+      "<info:fedora/o:16066>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#state>",
+      "<info:fedora/fedora-system:def/model#Active>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#hasModel>",
+      "<info:fedora/cmodel:Collection>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#hasModel>",
+      "<info:fedora/fedora-system:FedoraObject-3.0>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/language>",
+      "\"eng\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#label>",
+      "\"New object created Mon Jun 25 17:46:02 2012\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/date>",
+      "\"2012-06-25T15:46:02.325Z\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://www.openarchives.org/OAI/2.0/setSpec>",
+      "\"ec_fundedresources\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/UWMETADATA>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/RELS-EXT>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/STYLESHEET>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/DC>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/THUMBNAIL>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/POLICY>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/view#disseminates>",
+      "<info:fedora/o:19/RIGHTS>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/type>",
+      "\"Collection\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/rights>",
+      "\"All rights reserved\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#ownerId>",
+      "\"PhaidraAdmin\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "\"http://phaidra-sandbox.univie.ac.at/o:19\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"OpenAIRE collection created to collect objects which are supposed to be available via ec_fundedresources set in oaiprovider.\"@eng"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<info:fedora/fedora-system:def/model#createdDate>",
+      "\"2012-06-25T15:46:02.325Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime>"
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://www.openarchives.org/OAI/2.0/setName>",
+      "\"OpenAIRE\""
+    ],
+    [
+      "<info:fedora/o:19>",
+      "<http://www.openarchives.org/OAI/2.0/itemID>",
+      "<info:fedora/oai:univie.ac.at:o:19>"
+    ]
+  ]
+}
+```
+
+### Get term's labels
+
+GET terms/label
+
+Get labels for a particular term using it's uri as a parameter. It could be a term of a classification or a vocabulary (any type, even licenses and organisational units).
+
+Param name | Note
+------------ | -------------
+uri | Examples: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_faculty/A150,  http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_department/A767, http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_17/1552253, http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347
+
+Example
+```bash
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200,
+  "labels": {
+    "nonpreferred": [],
+    "upstream_identifier": "1",
+    "term_id": null,
+    "labels": {
+      "en": "NATURAL SCIENCES",
+      "de": "NATURWISSENSCHAFTEN"
+    }
+  }
+}
+```
+
+### Get term's children
+
+GET terms/children
+
+Get children for a particular classification term using it's uri as a parameter.
+
+Param name | Note
+------------ | -------------
+uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347
+
+Example
+```bash
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "status": 200,
+  "terms": [
+    {
+      "upstream_identifier": "4",
+      "term_id": null,
+      "labels": {
+        "en": "AGRICULTURE & FORESTRY, VETERINARY MEDICINE",
+        "de": "LAND- UND FORSTWIRTSCHAFT, VETERINÄRMEDIZIN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/193"
+    },
+    {
+      "upstream_identifier": "3",
+      "term_id": null,
+      "labels": {
+        "en": "HUMAN MEDICINE",
+        "de": "HUMANMEDIZIN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/651"
+    },
+    {
+      "upstream_identifier": "6",
+      "term_id": null,
+      "labels": {
+        "en": "HUMANITIES",
+        "de": "GEISTESWISSENSCHAFTEN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/1"
+    },
+    {
+      "upstream_identifier": "1",
+      "term_id": null,
+      "labels": {
+        "en": "NATURAL SCIENCES",
+        "de": "NATURWISSENSCHAFTEN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+    },
+    {
+      "upstream_identifier": "5",
+      "term_id": null,
+      "labels": {
+        "en": "SOCIAL SCIENCES",
+        "de": "SOZIALWISSENSCHAFTEN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/1225"
+    },
+    {
+      "upstream_identifier": "2",
+      "term_id": null,
+      "labels": {
+        "en": "TECHNICAL SCIENCES",
+        "de": "TECHNISCHE WISSENSCHAFTEN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/909"
     }
   ]
 }
