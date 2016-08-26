@@ -1403,3 +1403,38 @@ Response
   }
 }
 ```
+
+### Get licenses 
+
+GET licenses
+
+Returns licences which can be used to assign a license to a object. In uwmetadata, the value of the 'lid' field is used, in mods the license uri.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/licenses"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "licenses": [
+    {
+      "link_info": "http://creativecommons.org/licenses/by/2.0/at/deed",
+      "descriptions": {
+        "en": "You are free:<br />to copy, distribute, display, and perform the work<br />to make derivative works<br  /><br />Under the following conditions:<br />Attribution. You must give the original author credit.<br /><br />- For any reuse or distribution, you must make clear to others the licence terms of this work.<br />- Any of these conditions can be waived if you get permission from the copyright holder.<br />- Nothing in this licence impairs or restricts the author's moral rights.",
+        "de": "Namensnennung 2.0 Österreich<br /><br />Attribution 2.0 Austria (by)<br /><br />Wenn Sie Ihren Schutzgegenstand unter den Bedingungen dieser Lizenz anbieten, gestatten Sie jedem Lizenznehmer, Ihren Schutzgegenstand in körperlicher oder unkörperlicher Form zu verwerten, insbesondere<br />- zu vervielfältigen, zu verbreiten, vorzuführen, zu senden und der Öffentlichkeit zur Verfügung zu stellen;<br />- zu bearbeiten und die Bearbeitungen zu verwerten.<br /><br />Der Lizenznehmer muss Ihren Namen in Verbindung mit Ihrem Schutzgegenstand stets in der von Ihnen festgelegten Weise nennen.<br /><br />Im Falle einer Verbreitung muss der Lizenznehmer anderen die Lizenzbedingungen, unter welche dieser Schutzgegenstand fällt, mitteilen.<br />Jede der vorgenannten Bedingungen kann aufgehoben werden, sofern Sie als Rechteinhaber Ihre Einwilligung dazu erteilen.<br />Diese Lizenz lässt die Urheberpersönlichkeitsrechte unberührt."
+      },
+      "link_uri": "http://creativecommons.org/licenses/by/2.0/at/",
+      "lid": 2,
+      "link_text": "http://creativecommons.org/licenses/by/2.0/at/legalcode",
+      "labels": {
+        "en": "CC BY 2.0 AT",
+        "de": "CC BY 2.0 AT"
+      }
+    },
+    "..."
+  }
+}
+```
