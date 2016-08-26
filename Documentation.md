@@ -1669,3 +1669,17 @@ Response
 ```
 
 ### Search for user's objects
+
+GET search/owner/:username
+
+Search for objects owned by the user specified in url. This is merely a shortcut of the normal search method.
+
+Param name | Note
+------------ | -------------
+q | query (will be added to the owner=username query)
+from | nr of entries to skip (paging)
+limit | nr of entries to return (paging)
+sort | sort field
+reverse | reverse sort
+fields | which fields from index should be returned
+
