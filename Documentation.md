@@ -696,7 +696,7 @@ See also [Cookbook](../wiki/Creating-a-simple-object).
 | Param | Value |
 | ----- | ----- |
 | file | [upload file via "multipart/form-data"] |
-| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the uwmetadata.json structure |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure |
 
 Optional parameter: mimetype (if not provided, heuristics is used on server side).
 
@@ -2450,3 +2450,21 @@ Response
 POST collection/create
 
 Use to create collection object in one method call. In the metadata parameter you have to provide both: bibliographical metadata and members.
+
+| Param | Value |
+| ----- | ----- |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure. Additionaly, the structure should contain 'members' (see response from the[get collection members](#get-collection-members) example) |
+
+Request example:
+```bash
+curl -X POST -u username:password -F "metadata=@metadata.json" https://services.phaidra-sandbox.univie.ac.at/api/collection/create
+```
+
+Response
+```json
+{ 
+  "alerts": [],
+  "status: 200,
+  "pid": "o:19"
+}
+```
