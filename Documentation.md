@@ -2132,61 +2132,276 @@ Response
 ```
 
 
-### Get all term's parents recursively
+### Search for a term
 
-GET terms/taxonpath
+GET terms/search
+
+Returns terms matching query in any language found in any of the available classifications.
 
 Param name | Note
 ------------ | -------------
-uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540
+q | text query
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -F "q=query"
 ```
 
 Response
 ```json
 {
-  "taxonpath": [
+  "alerts": [],
+  "status": 200,
+  "terms": [
     {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "OSNO - Opta sistematizacija nau?nih oblasti",
+        "de": "OSNO - Opta sistematizacija nau?nih oblasti",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_11"
+    },
+    {
+      "hits": 2,
+      "terms": [
+        {
+          "upstream_identifier": "2603701",
+          "term_id": "945393",
+          "preferred": "1",
+          "labels": {
+            "en": "Query Creek",
+            "de": "Query Creek"
+          },
+          "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_7/398680"
+        }
+      ],
+      "labels": {
+        "en": "Getty Thesaurus of Geographic Names",
+        "de": "Getty Thesaurus of Geographic Names",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_7"
+    },
+    {
+      "hits": 6,
+      "terms": [
+        {
+          "upstream_identifier": "H.2.3.4",
+          "term_id": null,
+          "preferred": "1",
+          "labels": {
+            "en": "Query languages",
+            "de": "Query languages"
+          },
+          "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_2/2422"
+        },
+        {
+          "upstream_identifier": "H.3.3.3",
+          "term_id": null,
+          "preferred": "1",
+          "labels": {
+            "en": "Query formulation",
+            "de": "Query formulation"
+          },
+          "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_2/2465"
+        },
+        {
+          "upstream_identifier": "H.2.4.6",
+          "term_id": null,
+          "preferred": "1",
+          "labels": {
+            "en": "Query processing",
+            "de": "Query processing"
+          },
+          "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_2/2430"
+        }
+      ],
+      "labels": {
+        "en": "The ACM Computing Classification System [1998 Version]",
+        "de": "The ACM Computing Classification System [1998 Version]",
+        "it": "The ACM Computing Classification System [1998 Version]",
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_2"
+    },
+    {
+      "hits": 0,
+      "terms": [],
       "labels": {
         "en": "ÖFOS",
         "de": "ÖFOS",
+        "it": null,
         "ru": "ÖFOS",
-        "nl": "ÖFOS"
+        "nl": "ÖFOS",
+        "sr": null
       },
       "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
     },
     {
-      "nonpreferred": [],
-      "upstream_identifier": "1",
-      "term_id": null,
+      "hits": 0,
+      "terms": [],
       "labels": {
-        "en": "NATURAL SCIENCES",
-        "de": "NATURWISSENSCHAFTEN"
+        "en": "ÖFOS 2012",
+        "de": "ÖFOS 2012",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
       },
-      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_16"
     },
     {
-      "nonpreferred": [],
-      "upstream_identifier": "14",
-      "term_id": null,
+      "hits": 0,
+      "terms": [],
       "labels": {
-        "en": "Biology, Botany, Zoology",
-        "de": "Biologie, Botanik, Zoologie"
+        "en": "Dewey Decimal Classification",
+        "de": "Dewey-Dezimalklassifikation",
+        "it": "Classificazione decimale Dewey",
+        "ru": null,
+        "nl": null,
+        "sr": "Deweyev decimalni sistem klasifikacije"
       },
-      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/508"
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_13"
     },
     {
-      "nonpreferred": [],
-      "upstream_identifier": "1420",
-      "term_id": null,
+      "hits": 0,
+      "terms": [],
       "labels": {
-        "en": "Animal anatomy",
-        "de": "Tieranatomie"
+        "en": "Getty Union List of Artist Names",
+        "de": "Getty Union List of Artist Names",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
       },
-      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_6"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "EuroVoc 4.2",
+        "de": "EuroVoc 4.2",
+        "it": "EuroVoc 4.2",
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_3"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "European Projects",
+        "de": "European Projects",
+        "it": "European Projects",
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_9"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "Conferences",
+        "de": null,
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_12"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "BIC Standard Subject Categories",
+        "de": null,
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_14"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "BIC Standard Subject Qualifiers",
+        "de": null,
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_15"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "University of Vienna",
+        "de": "Universität Wien",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_8"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "Physics and Astronomy Classification Scheme",
+        "de": "Physics and Astronomy Classification Scheme",
+        "it": "Physics and Astronomy Classification Scheme",
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_4"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "Basisklassifikation",
+        "de": "Basisklassifikation",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_10"
+    },
+    {
+      "hits": 0,
+      "terms": [],
+      "labels": {
+        "en": "Getty Art & Architecture Thesaurus",
+        "de": "Getty Art & Architecture Thesaurus",
+        "it": null,
+        "ru": null,
+        "nl": null,
+        "sr": null
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_5"
     }
   ]
 }
