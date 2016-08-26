@@ -1496,7 +1496,7 @@ Get the list of studies in a study plan.
 | Param | Value |
 | ----- | ----- |
 | spl | id of the child unit |
-| @ids (array) | study ids (univie specific) | 
+| @ids (array) | study ids | 
 | values_namespace | If provided, the values returned (in the 'uri' field) will be prefixed with the value of this parameter  |
 
 Example
@@ -1549,5 +1549,28 @@ Response
       "uri": "066"
     }
   ]
+}
+```
+
+### Get study name
+
+GET directory/get_study_name
+
+| Param | Value |
+| ----- | ----- |
+| spl | id of the child unit |
+| @ids (array) | study ids | 
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32" -F "ids=067"
+```
+
+Response
+```json
+{
+  "study_name": {
+    "de": "Individuelles Magisterstudium Pharmazie "
+  }
 }
 ```
