@@ -2563,7 +2563,7 @@ GET stats/:pid
 
 Example
 ```bash
-curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738
+curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19
 ```
 
 Response
@@ -2584,7 +2584,7 @@ Returns an integer. Useful eg for ajax content update without any response parsi
 
 Example
 ```bash
-curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738/downloads
+curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/downloads
 ```
 
 Response
@@ -2600,7 +2600,7 @@ Returns an integer. Useful eg for ajax content update without any response parsi
 
 Example
 ```bash
-curl -X GET https://services.phaidra.univie.ac.at/api/stats/o:424738/detail_page
+curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/detail_page
 ```
 
 Response
@@ -2614,5 +2614,66 @@ GET utils/get_all_pids
 
 Example
 ```bash
-curl -X GET https://services.phaidra.univie.ac.at/api/utils/get_all_pids
+curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/utils/get_all_pids
+```
+
+Response
+```
+{
+  "pids": ["..."]
+}
+```
+
+### Update DC of one object
+
+POST utils/:pid/update_dc
+
+Triggers the update of object's DublinCore datastreams (DC, DC_P, DC_OAI).
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_dc
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "res": "OK"
+    }
+  ]
+}
+```
+
+###  Update DC for provided pids
+
+POST utils/update_dc
+
+Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
+
+| Param | Value |
+| ----- | ----- |
+| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/utils/update_dc -F "pids=@pids.json"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "res": "OK"
+    },
+    {
+      "pid": "o:18",
+      "res": "OK"
+    }
+  ]
+}
 ```
