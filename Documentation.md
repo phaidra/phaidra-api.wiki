@@ -2831,3 +2831,161 @@ curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/?FIF=
 ```
 
 Response contains the data needed by the IIP compatible viewers.
+
+### Get user's groups
+
+GET groups
+
+Example
+```bash
+curl -x GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/groups"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "groups": [
+    {
+      "created": 1443529100,
+      "name": "xxx",
+      "updated": 1443529100,
+      "groupid": "2BF2E33E-66A4-11E5-A027-6E978F0EBC48"
+    },
+    {
+      "created": 1443529100,
+      "name": "rasta",
+      "updated": 1443777146,
+      "groupid": "2BDB116E-66A4-11E5-A027-6E978F0EBC48"
+    },
+    {
+      "created": 1443529100,
+      "name": "ttt",
+      "updated": 1443529100,
+      "groupid": "2BE683AA-66A4-11E5-A027-6E978F0EBC48"
+    },
+    {
+      "created": 1443529100,
+      "name": "1111",
+      "updated": 1444398827,
+      "groupid": "2BCB96C6-66A4-11E5-A027-6E978F0EBC48"
+    },
+    {
+      "created": 1453367318,
+      "name": "gr1",
+      "updated": 1453367347,
+      "groupid": "8F43FEEA-C01E-11E5-AC29-7B0537B6CEAB"
+    }
+  ]
+}
+```
+
+### Get group
+
+GET group/:gid
+
+Example
+```bash
+curl -x GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/8F43FEEA-C01E-11E5-AC29-7B0537B6CEAB"
+```
+
+Response
+```json
+{
+  "group": {
+    "owner": "hudakr4",
+    "members": [
+      {
+        "name": "Rastislav Hudak",
+        "username": "hudakr4"
+      }
+    ],
+    "created": 1453367318,
+    "_id": {
+      "$oid": "56a0a0164faa168d07000000"
+    },
+    "name": "gr1",
+    "updated": 1453367347,
+    "groupid": "8F43FEEA-C01E-11E5-AC29-7B0537B6CEAB"
+  },
+  "alerts": []
+}
+```
+
+### Add group
+
+POST group/add
+
+| Param | Value |
+| ----- | ----- |
+| name | text - name of the group |
+
+Example
+```bash
+curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/add" -F "name=blibla"
+```
+
+Response
+```bash
+{
+  "group": "13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6",
+  "alerts": []
+}
+```
+
+### Remove group
+
+POST group/:gid/remove
+
+Example
+```bash
+curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/remove"
+```
+
+Response
+```bash
+{
+  "alerts": []
+}
+```
+
+### Add group members
+
+POST group/:gid/members/add
+
+| Param | Value |
+| ----- | ----- |
+| members | json array containing usernames to add |
+
+Example
+```bash
+curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/add" -F "members={"members":["hudakr4"]}"
+```
+
+Response
+```bash
+{
+  "alerts": []
+}
+```
+
+
+### Remove group members
+
+POST group/:gid/members/remove
+
+| Param | Value |
+| ----- | ----- |
+| members | json array containing usernames to remove |
+
+Example
+```bash
+curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/remove" -F "members={"members":["hudakr4"]}"
+```
+
+Response
+```bash
+{
+  "alerts": []
+}
+```
