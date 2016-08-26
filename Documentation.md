@@ -2514,3 +2514,45 @@ Response
   "status": 200
 }
 ```
+
+### Order collection members
+
+POST collection/:pid/members/order
+
+Used to change order of collection members.
+
+| Param | Value |
+| ----- | ----- |
+| metadata | Have to contain 'members' with an array of members to remove (see [collection members example](../wiki/Collection-members-json-structure)) with positions defined|
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/order -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{ 
+  "alerts": [],
+  "status": 200
+}
+```
+
+### Change collection member position
+
+POST collection/:pid/members/:itempid/order/:position
+
+Changes order of a single collection member. Practical eg for drag&drop. It is a POST method only to emphasize that it changes the structure, but it does not have any parameters.
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/o:18/order/2
+```
+
+Response
+```json
+{ 
+  "alerts": [],
+  "status": 200
+}
+```
