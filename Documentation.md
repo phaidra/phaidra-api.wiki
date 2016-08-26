@@ -1382,3 +1382,24 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml_val
 GET languages
 
 Get the vocabulary of the languages which can be used to eg define the language of a metadata field.
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/languages"
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "languages": {
+    "ne": {
+      "en": "Nepali",
+      "de": "Nepalisch",
+      "it": "Nepalese",
+      "sr": "nepalski"
+    },
+    "..."
+  }
+}
+```
