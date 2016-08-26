@@ -1673,7 +1673,50 @@ Response
 
 GET search/owner/:username
 
-Search for objects owned by the user specified in url. This is merely a shortcut of the normal search method.
+Search for objects owned by the user specified in url. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
+
+Param name | Note
+------------ | -------------
+q | query (will be added to the owner=username query, so if not provided, all user's object are returned)
+from | nr of entries to skip (paging)
+limit | nr of entries to return (paging)
+sort | sort field
+reverse | reverse sort
+fields | which fields from index should be returned
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/owner/hudakr4"
+```
+
+Response
+```json
+{
+  "hits": "1",
+  "alerts": [],
+  "objects": [
+    {
+      "PID": "o:16059",
+      "fgs.lastModifiedDate": "2013-12-19T13:42:45.890Z",
+      "fgs.createdDate": "2013-06-05T07:52:30.124Z",
+      "fgs.contentModel": "cmodel:PDFDocument",
+      "dc.creator": [
+        "test, T. (test)"
+      ],
+      "uw.general.title": "test",
+      "uw.lifecycle.contribute.entity.institution": "test A140",
+      "uw.lifecycle.contribute.entity.firstname": "test Rastislav",
+      "uw.digitalbook.releaseyear": "2013-06-06"
+    }
+  ]
+}
+```
+
+### Search for user's collections
+
+GET search/collection/owner/:username
+
+Search for collections owned by the user specified in url. This is merely a shortcut of the normal search method.
 
 Param name | Note
 ------------ | -------------
