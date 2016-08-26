@@ -2415,7 +2415,7 @@ Returns members of collection, ordered if the COLLECTIONORDER datastream is avai
 
 Example
 ```bash
-https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members"
 ```
 
 Response
@@ -2444,3 +2444,9 @@ Response
   }
 }
 ```
+
+### Create collection object
+
+POST collection/create
+
+Use to create collection object in one method call. In the metadata parameter you have to provide both: bibliographical metadata and members.
