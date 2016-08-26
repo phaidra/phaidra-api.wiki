@@ -2457,7 +2457,7 @@ Use to create collection object in one method call. In the metadata parameter yo
 
 Request example:
 ```bash
-curl -X POST -u username:password -F "metadata=@metadata.json" https://services.phaidra-sandbox.univie.ac.at/api/collection/create
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/create -F "metadata=@metadata.json"
 ```
 
 Response
@@ -2477,4 +2477,40 @@ Used to add members to collection.
 
 | Param | Value |
 | ----- | ----- |
-| metadata | Have to contain 'members' (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
+| metadata | Have to contain 'members' with an array of members to add (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/add -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{ 
+  "alerts": [],
+  "status": 200
+}
+```
+
+### Remove collection members
+
+POST collection/:pid/members/remove
+
+Used to remove members to collection.
+
+| Param | Value |
+| ----- | ----- |
+| metadata | Have to contain 'members' with an array of members to remove (see [collection members example](../wiki/Collection-members-json-structure)).|
+
+Example
+```bash
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/remove -F "metadata=@metadata.json"
+```
+
+Response
+```json
+{ 
+  "alerts": [],
+  "status": 200
+}
+```
