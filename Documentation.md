@@ -2406,3 +2406,41 @@ Response
   ]
 }
 ```
+
+### Get collection members
+
+GET collection/:pid/members
+
+Returns members of collection, ordered if the COLLECTIONORDER datastream is available. Consider using the [get related objects](#get-related-objects) method instead to get the members with a title.
+
+Example
+```bash
+https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members
+```
+
+Response
+```json
+{
+  "alerts": [],
+  "metadata": {
+    "members": [
+      {
+        "pid": "o:98076",
+        "pos": null
+      },
+      {
+        "pid": "o:26111",
+        "pos": null
+      },
+      {
+        "pid": "o:18",
+        "pos": null
+      },
+      {
+        "pid": "o:62026",
+        "pos": null
+      }
+    ]
+  }
+}
+```
