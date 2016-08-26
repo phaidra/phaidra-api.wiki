@@ -1439,12 +1439,16 @@ Response
 
 GET directory/get_org_units
 
-Get list of the top level org units. These are used eg to find objects explicitly associated with them or to restrict rights for a particular org unit.
+Get list of the org units. These are used eg to find objects explicitly associated with them or to restrict rights for a particular org unit.
 
+| Param | Value |
+| ----- | ----- |
+| parent_id | Id of the parent unit. If not set, returns the top level units. |
+| values_namespace | If provided, the values returned (in the 'uri' field) will be prefixed with the value of this parameter  |
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_org_units"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_org_units" -F "values_namespace=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_faculty"
 ```
 
 Response
@@ -1454,9 +1458,96 @@ Response
     {
       "en": "A47: Faculty of Psychology",
       "de": "A47: Fakultat fur Psychologie",
-      "uri": "A47"
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_faculty/A47"
     },
     "..."
+  ]
+}
+```
+
+### Get parent of a unit
+
+GET directory/get_parent_org_unit_id
+
+Get the id of the parent of an org unit, eg id of a faculty for a particular institute, where institute will be specified by 'child_id' parameter.
+
+| Param | Value |
+| ----- | ----- |
+| child_id | id of the child unit |
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_parent_org_unit_id" -F "child_id=A471"
+```
+
+Response
+```json
+{
+  "parent_id": "A47"
+}
+```
+
+### Get study
+
+GET directory/get_study
+
+Get the list of studies in a study plan.
+
+| Param | Value |
+| ----- | ----- |
+| spl | id of the child unit |
+| @ids (array) | study ids (univie specific) | 
+| values_namespace | If provided, the values returned (in the 'uri' field) will be prefixed with the value of this parameter  |
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32"
+```
+
+Response
+```json
+{
+  "terms": [
+    {
+      "de": "057",
+      "uri": "057"
+    },
+    {
+      "de": "085",
+      "uri": "085"
+    },
+    {
+      "de": "033",
+      "uri": "033"
+    },
+    {
+      "de": "067",
+      "uri": "067"
+    },
+    {
+      "de": "996",
+      "uri": "996"
+    },
+    {
+      "de": "050",
+      "uri": "050"
+    },
+    {
+      "de": "360",
+      "uri": "360"
+    },
+    {
+      "de": "091",
+      "uri": "091"
+    },
+    {
+      "de": "449",
+      "uri": "449"
+    },
+    {
+      "de": "066",
+      "uri": "066"
+    }
   ]
 }
 ```
