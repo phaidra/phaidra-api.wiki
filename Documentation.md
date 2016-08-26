@@ -2042,7 +2042,7 @@ uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/children" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
 ```
 
 Response
@@ -2104,6 +2104,89 @@ Response
         "de": "TECHNISCHE WISSENSCHAFTEN"
       },
       "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/909"
+    }
+  ]
+}
+```
+
+### Get term's parent
+
+GET terms/parent
+
+Get parent for a particular classification term using it's uri as a parameter.
+
+Param name | Note
+------------ | -------------
+uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540
+
+Example
+```bash
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/parent" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+```
+
+Response
+```json
+{
+  "parent": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/508"
+}
+```
+
+
+### Get all term's parents recursively
+
+GET terms/taxonpath
+
+Param name | Note
+------------ | -------------
+uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540
+
+Example
+```bash
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+```
+
+Response
+```json
+{
+  "taxonpath": [
+    {
+      "labels": {
+        "en": "ÖFOS",
+        "de": "ÖFOS",
+        "ru": "ÖFOS",
+        "nl": "ÖFOS"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
+    },
+    {
+      "nonpreferred": [],
+      "upstream_identifier": "1",
+      "term_id": null,
+      "labels": {
+        "en": "NATURAL SCIENCES",
+        "de": "NATURWISSENSCHAFTEN"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+    },
+    {
+      "nonpreferred": [],
+      "upstream_identifier": "14",
+      "term_id": null,
+      "labels": {
+        "en": "Biology, Botany, Zoology",
+        "de": "Biologie, Botanik, Zoologie"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/508"
+    },
+    {
+      "nonpreferred": [],
+      "upstream_identifier": "1420",
+      "term_id": null,
+      "labels": {
+        "en": "Animal anatomy",
+        "de": "Tieranatomie"
+      },
+      "uri": "http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
     }
   ]
 }
