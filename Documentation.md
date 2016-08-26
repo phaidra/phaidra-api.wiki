@@ -1643,11 +1643,12 @@ Response
 
 GET directory/user/search
 
-Searches the userdatabase.
+Searches the userdatabase. Only first 50 results are returned.
 
 | Param | Value |
 | ----- | ----- |
 | q | query (it will be automatically suffixed with *) |
+
 
 Example
 ```bash
@@ -1683,6 +1684,7 @@ sort | sort field
 reverse | reverse sort
 fields | which fields from index should be returned
 
+Example
 ```bash
 curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/owner/hudakr4"
 ```
