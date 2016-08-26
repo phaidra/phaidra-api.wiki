@@ -2457,7 +2457,7 @@ Use to create collection object in one method call. In the metadata parameter yo
 
 Request example:
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/create -F "metadata=@metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/collection/create" -F "metadata=@metadata.json"
 ```
 
 Response
@@ -2481,7 +2481,7 @@ Used to add members to collection.
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/add -F "metadata=@metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/add" -F "metadata=@metadata.json"
 ```
 
 Response
@@ -2504,7 +2504,7 @@ Used to remove members to collection.
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/remove -F "metadata=@metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/remove" -F "metadata=@metadata.json"
 ```
 
 Response
@@ -2527,7 +2527,7 @@ Used to change order of collection members.
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/order -F "metadata=@metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/order" -F "metadata=@metadata.json"
 ```
 
 Response
@@ -2546,7 +2546,7 @@ Changes order of a single collection member. Practical eg for drag&drop. It is a
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/o:18/order/2
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members/o:18/order/2"
 ```
 
 Response
@@ -2563,7 +2563,7 @@ GET stats/:pid
 
 Example
 ```bash
-curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19"
 ```
 
 Response
@@ -2584,7 +2584,7 @@ Returns an integer. Useful eg for ajax content update without any response parsi
 
 Example
 ```bash
-curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/downloads
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/downloads"
 ```
 
 Response
@@ -2600,7 +2600,7 @@ Returns an integer. Useful eg for ajax content update without any response parsi
 
 Example
 ```bash
-curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/detail_page
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/stats/o:19/detail_page"
 ```
 
 Response
@@ -2614,7 +2614,7 @@ GET utils/get_all_pids
 
 Example
 ```bash
-curl -X GET https://services.phaidra-sandbox.univie.ac.at/api/utils/get_all_pids
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/utils/get_all_pids"
 ```
 
 Response
@@ -2632,7 +2632,7 @@ Triggers the update of object's DublinCore datastreams (DC, DC_P, DC_OAI).
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_dc
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_dc"
 ```
 
 Response
@@ -2659,7 +2659,7 @@ Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every objec
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/utils/update_dc -F "pids=@pids.json"
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/update_dc" -F "pids=@pids.json"
 ```
 
 Response
@@ -2675,5 +2675,146 @@ Response
       "res": "OK"
     }
   ]
+}
+```
+
+### Update index of one object
+
+POST utils/:pid/update_index
+
+Triggers the update of object's index in the configured mongo database.
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_index"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "status": 200
+    }
+  ]
+}
+```
+
+### Update index for provided pids
+
+POST utils/update_index
+
+Triggers the update of index in the configured mongo database for every object in the provided list.
+
+| Param | Value |
+| ----- | ----- |
+| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/update_index" -F "pids=@pids.json"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "status": 200
+    },
+    {
+      "pid": "o:18",
+      "status": 200
+    }
+  ]
+}
+```
+
+### Create imageserver job for one pid
+
+POST imageserver/:pid/process
+
+If imageserver is configured, creates a job in imageserver's database to process a particular pid.
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/o:19/process"
+```
+
+Response
+```json
+[
+  {
+    "idhash":"8bd93aa73d40c3c1440353294c2088dc47d6c66c",
+    "pid":"o:19"
+  }
+]
+```
+
+### Create imageserver job for provided pids
+
+GET imageserver/process
+
+If imageserver is configured, creates a job in imageserver's database to process all the pids from the provided list.
+
+| Param | Value |
+| ----- | ----- |
+| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+
+Example
+```bash
+curl -X GET -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/process"
+```
+
+Response
+```json
+[
+  {
+    "idhash":"8bd93aa73d40c3c1440353294c2088dc47d6c66c",
+    "pid":"o:19"
+  },
+  {
+    "idhash":"061b3c7515f255bfed03b5d19256d1e36cbf0ff3",
+    "pid":"o:18"
+  }
+]
+```
+
+### Get imageserver job status
+
+GET imageserver/:pid/status
+
+If imageserver is configured, returns the record from the imageserver job database for the pid specified.
+
+Example
+```bash
+curl -X GET -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/o:19/status"
+```
+
+Response
+```json
+{
+  "curl_lines": [
+    "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+    "                                 Dload  Upload   Total   Spent    Left  Speed",
+    "100 64.5M  100 64.5M    0     0  11.3M      0  0:00:05  0:00:05 --:--:-- 13.8M"
+  ],
+  "image": "/var/www/iipsrv/data/sandbox/9/5/95372eaad9c6c861b0ca81902816e65da0a520da.tif",
+  "status": "finished",
+  "created": 1462971570,
+  "idhash": "95372eaad9c6c861b0ca81902816e65da0a520da",
+  "conversion": "ok",
+  "vips_lines": [
+    "vips /tmp/sandbox/o_19: 5789 x 3897 pixels, 4 threads, 5789 x 1 tiles, 256 lines in buffer",
+    "vips temp-7: 5789 x 3897 pixels, 4 threads, 5789 x 1 tiles, 256 lines in buffer",
+    "vips temp-7: done in 0.168s",
+    "vips /tmp/sandbox/o_1981: done in 0.477s"
+  ],
+  "_id": "57332cb29d459f1382450000",
+  "pid": "o:19",
+  "ts_iso": "20160511T145936",
+  "agent": "pige"
 }
 ```
