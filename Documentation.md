@@ -2607,3 +2607,12 @@ Response
 ```
 5
 ```
+
+### Get all pids
+
+GET utils/get_all_pids
+
+Example
+```bash
+curl -X GET https://services.phaidra.univie.ac.at/api/utils/get_all_pids
+```
