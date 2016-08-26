@@ -1574,3 +1574,98 @@ Response
   }
 }
 ```
+
+### Get user data
+
+GET directory/user/:username/data
+
+Get user's name, affiliation and other data
+
+Example
+```bash
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/data"
+```
+
+Response
+```json
+{
+  "user_data": {
+    "org_units_l1": [
+      "0"
+    ],
+    "firstname": "Rastislav",
+    "lastname": "Hudak",
+    "org_units_l2": [
+      "A140"
+    ],
+    "username": "hudakr4"
+  }
+}
+```
+
+### Get name of a user
+
+GET directory/user/:username/name
+
+Get user's name
+
+Example
+```bash
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/name"
+```
+
+Response
+```json
+{
+  "name": "Rastislav Hudak"
+}
+```
+
+### Get email of a user
+
+GET directory/user/:username/email
+
+Get user's email
+
+Example
+```bash
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/email"
+```
+
+Response
+```json
+{
+  "email": "rastislav.hudak@univie.ac.at"
+}
+```
+
+### Search users
+
+GET directory/user/search
+
+Searches the userdatabase.
+
+| Param | Value |
+| ----- | ----- |
+| q | query (it will be automatically suffixed with *) |
+
+Example
+```bash
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/search" -F "q=hud"
+```
+
+Response
+```json
+{
+  "hits": 1,
+  "accounts": [ 
+    {
+      "uid": "hudakr4",
+      "value": "Hudak, Rastislav",
+      "type": "uuid"
+    }
+  ]
+}
+```
+
+### Search for user's objects
