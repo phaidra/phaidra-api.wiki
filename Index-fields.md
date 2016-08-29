@@ -2,14 +2,20 @@ Following fields are available in Phaidra's Solr index
 
 Field name | Description
 ------------ | -------------
-dc_title | Primary title of the object
-dc_title_(lang) | Titles in various languages (if available)
-dc_description | Primary description of the object
-dc_description_(lang) | Descriptions in various languages (if available)
-resourcetype | [Type of object](#resource-types)
-bib_roles_pers_(role code) | [Personal roles](#role-codes)
-bib_roles_corp_(role code) | [Corporate roles](#role-codes)
-
+pid | the local part of the permanent identifier (eg: o:1)
+owner | username of the owner
+dc_title | titles of the object
+dc_title_(lang) | titles in various languages (if available)
+dc_description | descriptions of the object
+dc_description_(lang) | descriptions in various languages (if available)
+dc_language | languages of the object
+resourcetype | [type of object](#resource-types)
+bib_roles_pers_(role code) | [personal roles](#role-codes)
+bib_roles_corp_(role code) | [corporate roles](#role-codes)
+uwm_roles_json | json with roles structured as in uwmetadata
+dc_creator | roles mapped to Dublin Core as creator
+dc_contributor | roles mapped to Dublin Core as creator
+size | size in bytes
 
 ### Resource types
 ```javascript
