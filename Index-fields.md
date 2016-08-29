@@ -1,5 +1,12 @@
 Following fields are available in Phaidra's Solr index
 
+Notes:
+* pid only contains local part. When showing pid, always add the URL of the instance (eg show https://phaidra.univie.ac.at/o:1 instead of only o:1)
+* resourcetype does not have to correspond to cmodel. Resourcetype should be the more adequate choice to describe object's type
+* bib_roles_, dc_creator, dc_contributor and uwm_roles_json all contain the same information or it's part. bib_roles should be the best choice to search/show data. Use uwm_roles_json if you need to show affiliations (institutional repository).
+* latlon is provided by the user, except for objects where user provided bounding box, in that case the latlon was automatically generated to point to the middle of the bounding box
+* datastreams. You can use this to filter objects having particular metadata datastreams etc. If an object have POLICY datastream, it means the access to it is restricted in some way and access will require authenticatio (do not use RIGHTS datastream as the filter - objects with RIGHTS datastream can still have unrestricted access).
+
 Field name | Description
 ------------ | -------------
 pid | the local part of the permanent identifier (eg: o:1)
@@ -35,7 +42,7 @@ created | date the object was created
 tcreated | created date saved in a field type better suited for range queries
 modified | date of the last modification
 tmodified | modified date saved in a field type better suited for range queries
-cmodel | object's content model
+cmodel | object's content model (consider using resourcetype instead)
 size | size in bytes
 tsize | size saved in a field type better suited for range queries
 latlon | latitude and longitude associated with the object
@@ -143,4 +150,93 @@ datastreams | list of datastreams
       "act": "Actor",
       "adp": "Adapter"
     };
+```
+
+### Example
+```json
+{
+        "bib_roles_corp_digitiser":["DiFaB"],
+        "resourcetype":"image",
+        "uwm_roles_json":["[{\"role\":\"uploader\",\"entities\":[{\"firstname\":\"Imola Dora\",\"lastname\":\"Traub\",\"data_order\":0,\"institution\":\"DiFaB\"},{}],\"data_order\":1},{\"role\":\"digitiser\",\"entities\":[{\"firstname\":\"Nina\",\"lastname\":\"Rannharter\",\"data_order\":0,\"institution\":\"DiFaB\"},{}],\"data_order\":2},{\"role\":\"dtc\",\"entities\":[{\"firstname\":\"Nina\",\"lastname\":\"Rannharter\",\"data_order\":0,\"institution\":\"DiFaB\"},{}],\"data_order\":0}]"],
+        "dc_contributor":["Rannharter, Nina",
+          "DiFaB",
+          "Rannharter, Nina",
+          "DiFaB",
+          "Hallensleben, Horst"],
+        "pid":"o:409034",
+        "bib_roles_pers_dtc":["Nina Rannharter"],
+        "owner":"theisd9",
+        "dc_description_deu":["Diabeschriftung Hallensleben: \"Oşki (Ösk) / Naos / 958-61 / Nordfassade / [Bild] / Stirn der nördl. Konche / von NO gesehen\""],
+        "dc_title":["Öşk, Öşk-Kloster"],
+        "size":1.26942795E8,
+        "latlon":"40.6,41.583333",
+        "bib_roles_pers_uploader":["Imola Dora Traub"],
+        "dc_title_deu":["Öşk, Öşk-Kloster"],
+        "dc_subject":["Kirche, Architektur, Hallensleben, Katholikon, Kloster, Naos",
+          "Church, Architecture, Hallensleben, Monastery, Catholicon, Naos",
+          "Getty Art & Architecture Thesaurus, friezes",
+          "Getty Art & Architecture Thesaurus, friezes",
+          "Getty Art & Architecture Thesaurus, sculpture",
+          "Getty Art & Architecture Thesaurus, sculpture",
+          "Getty Art & Architecture Thesaurus, blind arches",
+          "Getty Art & Architecture Thesaurus, blind arches",
+          "Getty Art & Architecture Thesaurus, churches",
+          "Getty Art & Architecture Thesaurus, churches",
+          "Getty Thesaurus of Geographic Names, Erzurum Ili",
+          "Getty Thesaurus of Geographic Names, Erzurum Ili",
+          "Getty Art & Architecture Thesaurus, Middle Byzantine",
+          "Getty Art & Architecture Thesaurus, Middle Byzantine"],
+        "dc_rights":["CC BY-NC-ND 2.0 AT",
+          "http://creativecommons.org/licenses/by-nc-nd/2.0/at/"],
+        "dc_license":["CC BY-NC-ND 2.0 AT",
+          "http://creativecommons.org/licenses/by-nc-nd/2.0/at/"],
+        "dc_subject_eng":["Church, Architecture, Hallensleben, Monastery, Catholicon, Naos",
+          "Getty Art & Architecture Thesaurus, friezes",
+          "Getty Art & Architecture Thesaurus, sculpture",
+          "Getty Art & Architecture Thesaurus, blind arches",
+          "Getty Art & Architecture Thesaurus, churches",
+          "Getty Thesaurus of Geographic Names, Erzurum Ili",
+          "Getty Art & Architecture Thesaurus, Middle Byzantine"],
+        "dc_identifier":["hdl:11353/10.409034",
+          "http://phaidra.univie.ac.at/o:409034"],
+        "ns":"solr-ph001.index",
+        "bib_roles_corp_uploader":["DiFaB"],
+        "datastreams":["GEO",
+          "TECHINFO",
+          "THUMBNAIL",
+          "UWMETADATA",
+          "DC_P",
+          "DC_OAI",
+          "DC",
+          "STYLESHEET",
+          "OCTETS",
+          "RELS-EXT"],
+        "_ts":6.3142083315525222E18,
+        "dc_date":["2014-12-10",
+          "2014-12-10",
+          "2014-12-10",
+          "2014-12-10"],
+        "dc_format":["126942795 bytes"],
+        "_updated":[1.468799959E9],
+        "bib_roles_pers_digitiser":["Nina Rannharter"],
+        "created":"2015-11-17T18:23:31.917Z",
+        "cmodel":"Picture",
+        "modified":"2016-03-09T07:15:04.061Z",
+        "bib_roles_corp_dtc":["DiFaB"],
+        "dc_description":["Diabeschriftung Hallensleben: \"Oşki (Ösk) / Naos / 958-61 / Nordfassade / [Bild] / Stirn der nördl. Konche / von NO gesehen\""],
+        "dc_subject_deu":["Kirche, Architektur, Hallensleben, Katholikon, Kloster, Naos",
+          "Getty Art & Architecture Thesaurus, friezes",
+          "Getty Art & Architecture Thesaurus, sculpture",
+          "Getty Art & Architecture Thesaurus, blind arches",
+          "Getty Art & Architecture Thesaurus, churches",
+          "Getty Thesaurus of Geographic Names, Erzurum Ili",
+          "Getty Art & Architecture Thesaurus, Middle Byzantine"],
+        "_id":"57868d996f5e284bf8448e0a",
+        "tcreated":["2015-11-17T18:23:31.917Z"],
+        "ispartof":["o:409041",
+          "o:409288"],
+        "tsize":[1.26942795E8],
+        "tmodified":["2016-03-09T07:15:04.061Z"],
+        "_version_":1.54155485712351232E18
+}
 ```
