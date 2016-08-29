@@ -15,7 +15,19 @@ bib_roles_corp_(role code) | [corporate roles](#role-codes)
 uwm_roles_json | json with roles structured as in uwmetadata
 dc_creator | roles mapped to Dublin Core as creator
 dc_contributor | roles mapped to Dublin Core as creator
+dc_rights | rights statements
+dc_license | license of the object
+datastreams | list of datastreams
+dc_date | dates associated with the object (provided by the user in metadata, eg 'published')
+dc_format | format (could be size or mimetype)
+created | date the object was created
+tcreated | created date saved in a field type better suited for range queries
+modified | date of the last modification
+tmodified | modified date saved in a field type better suited for range queries
+cmodel | object's content model
 size | size in bytes
+tsize | size saved in a field type better suited for range queries
+latlon | latitude and longitude associated with the object
 
 ### Resource types
 ```javascript
