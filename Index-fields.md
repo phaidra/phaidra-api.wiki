@@ -2,6 +2,7 @@ Following fields are available in Phaidra's Solr index
 
 Notes:
 * pid only contains local part. When showing pid, always add the URL of the instance (eg show https://phaidra.univie.ac.at/o:1 instead of only o:1)
+* owner contains username of the owner, not it's name
 * resourcetype does not have to correspond to cmodel. Resourcetype should be the more adequate choice to describe object's type
 * bib_roles_, dc_creator, dc_contributor and uwm_roles_json all contain the same information or it's part. bib_roles should be the best choice to search/show data. Use uwm_roles_json if you need to show affiliations (institutional repository).
 * latlon is provided by the user, except for objects where user provided bounding box, in that case the latlon was automatically generated to point to the middle of the bounding box
