@@ -2,9 +2,14 @@ Following fields are available in Phaidra's Solr index
 
 Field name | Description
 ------------ | -------------
+dc_title | Primary title of the object
+dc_title_(lang) | Titles in various languages (if available)
+dc_description | Primary description of the object
+dc_description_(lang) | Descriptions in various languages (if available)
+resourcetype | [Type of object](#resource-types)
 bib_roles_pers_(role code) | [Personal roles](#role-codes)
 bib_roles_corp_(role code) | [Corporate roles](#role-codes)
-resourcetype | [Type of object](#resource-types)
+
 
 ### Resource types
 ```javascript
