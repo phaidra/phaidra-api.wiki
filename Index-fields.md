@@ -5,7 +5,7 @@ Notes:
 * resourcetype does not have to correspond to cmodel. Resourcetype should be the more adequate choice to describe object's type
 * bib_roles_, dc_creator, dc_contributor and uwm_roles_json all contain the same information or it's part. bib_roles should be the best choice to search/show data. Use uwm_roles_json if you need to show affiliations (institutional repository).
 * latlon is provided by the user, except for objects where user provided bounding box, in that case the latlon was automatically generated to point to the middle of the bounding box
-* datastreams. You can use this to filter objects having particular metadata datastreams etc. If an object have POLICY datastream, it means the access to it is restricted in some way and access will require authenticatio (do not use RIGHTS datastream as the filter - objects with RIGHTS datastream can still have unrestricted access).
+* datastreams. You can use this to filter objects having particular metadata datastreams etc. If an object have POLICY datastream, it means the access to it is restricted in some way and access will require authentication (do not use RIGHTS datastream as the filter - objects with RIGHTS datastream can still have unrestricted access).
 
 Field name | Description
 ------------ | -------------
