@@ -1072,7 +1072,7 @@ Adding some system relationships (like hasModel) might be restricted.
 
 Example
 ```bash
-curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/id/add" -F "predicate=http://phaidra.org/XML/V1.0/relations#isBackSideOf" -F "object=info:fedora/o:18"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/relationship/add" -F "predicate=http://phaidra.org/XML/V1.0/relations#isBackSideOf" -F "object=info:fedora/o:18"
 ```
 
 Response
