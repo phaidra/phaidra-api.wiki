@@ -1448,7 +1448,7 @@ Get list of the org units. These are used eg to find objects explicitly associat
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_org_units" -F "values_namespace=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_faculty"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_org_units" -d "values_namespace=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/voc_faculty"
 ```
 
 Response
@@ -1477,7 +1477,7 @@ Get the id of the parent of an org unit, eg id of a faculty for a particular ins
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_parent_org_unit_id" -F "child_id=A471"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_parent_org_unit_id" -d "child_id=A471"
 ```
 
 Response
@@ -1501,7 +1501,7 @@ Get the list of studies in a study plan.
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -d "spl=32"
 ```
 
 Response
@@ -1563,7 +1563,7 @@ GET directory/get_study_name
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32" -F "ids=067"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -d "spl=32" -d "ids=067"
 ```
 
 Response
@@ -1652,7 +1652,7 @@ Searches the userdatabase. Only first 50 results are returned.
 
 Example
 ```bash
-curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/search" -F "q=hud"
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/search" -d "q=hud"
 ```
 
 Response
@@ -1768,7 +1768,7 @@ fields | fields from index which should be returned
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -F "q=test"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -d "q=test"
 ```
 
 Response
@@ -1812,7 +1812,7 @@ fields | fields from index which should be returned
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/lucene" -F "fgs.contentModel:'cmodel:Asset'"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/lucene" -d "fgs.contentModel:'cmodel:Asset'"
 ```
 
 Response
@@ -1850,7 +1850,7 @@ limit | nr of entries to return
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/triples" -F "q=<info:fedora/o:19> * *"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/triples" -d "q=<info:fedora/o:19> * *"
 ```
 
 Response
@@ -2010,7 +2010,7 @@ uri | Examples: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/v
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
 ```
 
 Response
@@ -2042,7 +2042,7 @@ uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/children" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/children" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
 ```
 
 Response
@@ -2121,7 +2121,7 @@ uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/parent" -F "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/parent" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
 ```
 
 Response
@@ -2144,7 +2144,7 @@ q | text query
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -F "q=query"
+curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -d "q=query"
 ```
 
 Response
@@ -2838,7 +2838,7 @@ GET groups
 
 Example
 ```bash
-curl -x GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/groups"
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/groups"
 ```
 
 Response
@@ -2886,7 +2886,7 @@ GET group/:gid
 
 Example
 ```bash
-curl -x GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/8F43FEEA-C01E-11E5-AC29-7B0537B6CEAB"
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/8F43FEEA-C01E-11E5-AC29-7B0537B6CEAB"
 ```
 
 Response
