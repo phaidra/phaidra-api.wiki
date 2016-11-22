@@ -4,6 +4,10 @@ Currently, following relationships are supported in phaidra:
 
 Used to define collection members. In Solr index it's available as 'isPartOf' field.
 
+#### http://purl.org/dc/terms/references
+
+Used to connect two objects in a generic way.
+
 #### http://phaidra.org/XML/V1.0/relations#isBackSideOf
 
 If a picture is scanned from both sides, you can use this relation on the object representing the back side of the picture to point to the 'front side' object.
