@@ -107,6 +107,10 @@ Authentication only:
 * [Add relationship](#add-relationship) (post) object/:pid/relationship/add
 * [Remove relationship](#remove-relationship) (post) object/:pid/relationship/remove
 
+Admin authentication only:
+* [Update index](#update-index) (post) object/:pid/index
+* [Update DC](#update-dc) (post) object/:pid/dc
+
 ### UWMetadata
 
 No authentication:
@@ -200,6 +204,16 @@ Authentication only:
 * [Order collection members](#order-collection-members) (post) collection/:pid/members/order
 * [Change collection member position](#change-collection-member-position) (post) collection/:pid/members/:itempid/order/:position
 
+### Index
+
+Admin authentication only:
+* [Update index for provided pids](#update-index-for-provided-pids) (post) index/update
+
+### Dc
+
+Admin authentication only:
+* [Update DC for provided pids](#update-dc-for-provided-pids) (post) dc/update
+
 ### Stats
 
 No authentication:
@@ -211,12 +225,6 @@ No authentication:
 
 No authentication:
 * [Get all pids](#get-all-pids) (get) utils/get_all_pids
-
-Admin authentication:
-* [Update DC of one object](#update-dc-of-one-object) (post) utils/:pid/update_dc
-* [Update DC for provided pids](#update-dc-for-provided-pids) (post) utils/update_dc
-* [Update index of one object](#update-index-of-one-object) (post) utils/:pid/update_index
-* [Update index for provided pids](#update-index-for-provided-pids) (post) utils/update_index
 
 ### Imageserver
 
@@ -1105,6 +1113,52 @@ Response
 {
   "alerts": [],
   "status": 200
+}
+```
+
+### Update DC
+
+POST object/:pid/dc
+
+Triggers the update of object's Dublin Core datastreams (DC, DC_P, DC_OAI).
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/dc"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "res": "OK"
+    }
+  ]
+}
+```
+
+### Update index
+
+POST object/:pid/index
+
+Triggers the update of object's index in the configured mongo database.
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/index"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "status": 200
+    }
+  ]
 }
 ```
 
@@ -2557,7 +2611,71 @@ Response
 }
 ```
 
-# Get object's usage statistics
+###  Update DC for provided pids
+
+POST dc/update
+
+Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
+
+| Param | Value |
+| ----- | ----- |
+| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/dc/update" -F "pids=@pids.json"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "res": "OK"
+    },
+    {
+      "pid": "o:18",
+      "res": "OK"
+    }
+  ]
+}
+```
+
+
+### Update index for provided pids
+
+POST index/update
+
+Triggers the update of index in the configured mongo database for every object in the provided list.
+
+| Param | Value |
+| ----- | ----- |
+| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+
+Example
+```bash
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/index/update" -F "pids=@pids.json"
+```
+
+Response
+```json
+{
+  "results": [
+    {
+      "pid": "o:19",
+      "status": 200
+    },
+    {
+      "pid": "o:18",
+      "status": 200
+    }
+  ]
+}
+```
+
+
+### Get object's usage statistics
 
 GET stats/:pid
 
@@ -2624,113 +2742,6 @@ Response
 }
 ```
 
-### Update DC of one object
-
-POST utils/:pid/update_dc
-
-Triggers the update of object's DublinCore datastreams (DC, DC_P, DC_OAI).
-
-Example
-```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_dc"
-```
-
-Response
-```json
-{
-  "results": [
-    {
-      "pid": "o:19",
-      "res": "OK"
-    }
-  ]
-}
-```
-
-###  Update DC for provided pids
-
-POST utils/update_dc
-
-Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
-
-| Param | Value |
-| ----- | ----- |
-| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
-
-Example
-```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/update_dc" -F "pids=@pids.json"
-```
-
-Response
-```json
-{
-  "results": [
-    {
-      "pid": "o:19",
-      "res": "OK"
-    },
-    {
-      "pid": "o:18",
-      "res": "OK"
-    }
-  ]
-}
-```
-
-### Update index of one object
-
-POST utils/:pid/update_index
-
-Triggers the update of object's index in the configured mongo database.
-
-Example
-```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/o:19/update_index"
-```
-
-Response
-```json
-{
-  "results": [
-    {
-      "pid": "o:19",
-      "status": 200
-    }
-  ]
-}
-```
-
-### Update index for provided pids
-
-POST utils/update_index
-
-Triggers the update of index in the configured mongo database for every object in the provided list.
-
-| Param | Value |
-| ----- | ----- |
-| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
-
-Example
-```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/utils/update_index" -F "pids=@pids.json"
-```
-
-Response
-```json
-{
-  "results": [
-    {
-      "pid": "o:19",
-      "status": 200
-    },
-    {
-      "pid": "o:18",
-      "status": 200
-    }
-  ]
-}
-```
 
 ### Create imageserver job for one pid
 
