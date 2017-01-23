@@ -79,6 +79,7 @@ No authentication:
 * [Get uwmetadata](#get-uwmetadata) (get) object/:pid/uwmetadata
 * [Get mods](#get-mods) (get) object/:pid/mods
 * [Get geo](#get-geo) (get) object/:pid/geo
+* [Get annotation](#get-annotation) (get) object/:pid/annotation
 * [Get techinfo](#get-techinfo) (get) object/:pid/techinfo
 * [Get dc](#get-dc) (get) object/:pid/dc
 * [Get oai_dc](#get-oai_dc) (get) object/:pid/oai_dc
@@ -100,6 +101,7 @@ Authentication only:
 * [Get rights](#get-rights) (get) object/:pid/rights
 * [Save rights](#save-rights) (post) object/:pid/rights
 * [Save geo](#save-geo) (post) object/:pid/geo
+* [Save annotation](#save-annotation) (post) object/:pid/annotation
 * [Save uwmetadata](#save-uwmetadata) (post) object/:pid/uwmetadata
 * [Save mods](#save-mods) (post) object/:pid/mods
 * [Add identifier](#add-identifier) (post) object/:pid/id/add
@@ -147,6 +149,14 @@ No authentication:
 * [Geo xml to json](#geo-xml-to-json) (post) geo/xml2json
 * [Validate geo](#validate-geo) (post) geo/validate
 * [Geo json to xml and validate](#geo-json-to-xml-and-validate) (post) geo/json2xml_validate
+
+### Annotation
+
+No authentication:
+* [Annotation json to xml](#annotation-json-to-xml) (post) annotation/json2xml
+* [Annotation xml to json](#annotation-xml-to-json) (post) annotation/xml2json
+* [Validate annotation](#validate-annotation) (post) annotation/validate
+* [Annotation json to xml and validate](#annotation-json-to-xml-and-validate) (post) annotation/json2xml_validate
 
 ### Languages
 
@@ -424,7 +434,7 @@ Response
 
 GET object/:pid/geo
 
-Use this method to get object's geo datastream. The datastreams is saved as OGC-KML XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's geo datastream. The datastream is saved as OGC-KML XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
@@ -436,6 +446,30 @@ Response
 {
   "metadata": {
     "geo":["..."]
+  }
+}
+```
+
+### Get annotation
+
+GET object/:pid/annotation
+
+Use this method to get object's annotation datastream. The datastream is saved as XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:123/annotation"
+```
+
+Response
+```json
+{
+  "metadata": {
+    "annotation":{
+       1: { x: 0.13, y: 0.22, w: 0.15, h: 0.23, category: "catcontent", text: "here" },
+       2: { x: 0.31, y: 0.16, w: 0.1, h: 0.18, category: "catcontent", text: "here too" },
+       3: { x: 0.48, y: 0.25, w: 0.15, h: 0.23, category: "catcontent", text: "and here" }
+    }
   }
 }
 ```
