@@ -79,7 +79,7 @@ No authentication:
 * [Get uwmetadata](#get-uwmetadata) (get) object/:pid/uwmetadata
 * [Get mods](#get-mods) (get) object/:pid/mods
 * [Get geo](#get-geo) (get) object/:pid/geo
-* [Get annotation](#get-annotation) (get) object/:pid/annotation
+* [Get annotations](#get-annotations) (get) object/:pid/annotations
 * [Get techinfo](#get-techinfo) (get) object/:pid/techinfo
 * [Get dc](#get-dc) (get) object/:pid/dc
 * [Get oai_dc](#get-oai_dc) (get) object/:pid/oai_dc
@@ -101,7 +101,7 @@ Authentication only:
 * [Get rights](#get-rights) (get) object/:pid/rights
 * [Save rights](#save-rights) (post) object/:pid/rights
 * [Save geo](#save-geo) (post) object/:pid/geo
-* [Save annotation](#save-annotation) (post) object/:pid/annotation
+* [Save annotations](#save-annotations) (post) object/:pid/annotations
 * [Save uwmetadata](#save-uwmetadata) (post) object/:pid/uwmetadata
 * [Save mods](#save-mods) (post) object/:pid/mods
 * [Add identifier](#add-identifier) (post) object/:pid/id/add
@@ -150,13 +150,13 @@ No authentication:
 * [Validate geo](#validate-geo) (post) geo/validate
 * [Geo json to xml and validate](#geo-json-to-xml-and-validate) (post) geo/json2xml_validate
 
-### Annotation
+### Annotations
 
 No authentication:
-* [Annotation json to xml](#annotation-json-to-xml) (post) annotation/json2xml
-* [Annotation xml to json](#annotation-xml-to-json) (post) annotation/xml2json
-* [Validate annotation](#validate-annotation) (post) annotation/validate
-* [Annotation json to xml and validate](#annotation-json-to-xml-and-validate) (post) annotation/json2xml_validate
+* [Annotations json to xml](#annotations-json-to-xml) (post) annotations/json2xml
+* [Annotations xml to json](#annotations-xml-to-json) (post) annotations/xml2json
+* [Validate annotations](#validate-annotations) (post) annotations/validate
+* [Annotations json to xml and validate](#annotations-json-to-xml-and-validate) (post) annotations/json2xml_validate
 
 ### Languages
 
@@ -450,15 +450,15 @@ Response
 }
 ```
 
-### Get annotation
+### Get annotations
 
-GET object/:pid/annotation
+GET object/:pid/annotations
 
-Use this method to get object's annotation datastream. The datastream is saved as XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's annotations datastream. The datastream is saved as XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:123/annotation"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:123/annotations"
 ```
 
 Response
@@ -467,7 +467,7 @@ Response
   "metadata": {
     "alerts": [],
     "status": 200,
-    "annotation": {
+    "annotations": {
       "1": {
         "w": "0.2",
         "y": "0.6",
@@ -1025,15 +1025,15 @@ Response
 }
 ```
 
-### Save annotation
+### Save annotations
 
-POST object/:pid/annotation
+POST object/:pid/annotations
 
-This method can save object's annotations. The format choses is taken from [iipmooviewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotation.json should look like.
+This method can save object's annotations. The format choses is taken from [iipmooviewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotations.json should look like.
 
 Example
 ```bash
-curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/annotation" -F "metadata=@metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/annotations" -F "metadata=@metadata.json"
 ```
 
 Response
@@ -1041,7 +1041,7 @@ Response
 {
   "alerts": [
     {
-      "msg": "ANNOTATION for o:19 saved successfully (1.882326 s)",
+      "msg": "ANNOTATIONS for o:19 saved successfully (1.882326 s)",
       "type": "success"
     }
   ]
@@ -1506,52 +1506,52 @@ Example
 curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml_validate" -F "metadata=@metadata.json"
 ```
 
-### Annotation json to xml
+### Annotations json to xml
 
-POST annotation/json2xml
+POST annotations/json2xml
 
-Transforms the annotation structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the annotations structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
-curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/annotation/json2xml" -F "metadata=@metadata.json"
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/annotations/json2xml" -F "metadata=@metadata.json"
 ```
 
-### Annotation xml to json
+### Annotations xml to json
 
-POST annotation/xml2json
+POST annotations/xml2json
 
-Transforms the annotation structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the annotations structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
 The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< annotation xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotation/json2xml"
+curl -X POST -d '< annotations xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotations/json2xml"
 ```
 
-### Validate annotation
+### Validate annotations
 
-POST annotation/validate
+POST annotations/validate
 
-Validates the annotation structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+Validates the annotations structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
 The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< annotation xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/annotation/validate"
+curl -X POST -d '< annotations xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/annotations/validate"
 ```
 
-### Annotation json to xml and validate
+### Annotations json to xml and validate
 
-POST annotation/json2xml_validate
+POST annotations/json2xml_validate
 
-Transforms the annotation structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the annotations structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
-curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/annotation/json2xml_validate" -F "metadata=@metadata.json"
+curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/annotations/json2xml_validate" -F "metadata=@metadata.json"
 ```
 
 ### Get languages
