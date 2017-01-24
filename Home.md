@@ -5,3 +5,5 @@ Welcome to the phaidra-api wiki!
 ## [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation)
 
 ## [Cookbook](https://github.com/phaidra/phaidra-api/wiki/Cookbook)
+
+## [Datastream examples](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples)
