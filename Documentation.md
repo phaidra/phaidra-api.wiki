@@ -467,7 +467,7 @@ Response
   "metadata": {
     "alerts": [],
     "status": 200,
-    "annotations": {
+    "annotation": {
       "1": {
         "w": "0.2",
         "y": "0.6",
