@@ -217,12 +217,12 @@ Authentication only:
 ### Index
 
 Admin authentication only:
-* [Update index for provided pids](#update-index-for-provided-pids) (post) index/update
+* [Update index for provided pids](#update-index-for-provided-pids) (post) index
 
 ### Dc
 
 Admin authentication only:
-* [Update DC for provided pids](#update-dc-for-provided-pids) (post) dc/update
+* [Update DC for provided pids](#update-dc-for-provided-pids) (post) dc
 
 ### Stats
 
@@ -2741,7 +2741,7 @@ Response
 
 ###  Update DC for provided pids
 
-POST dc/update
+POST dc
 
 Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
 
@@ -2751,7 +2751,7 @@ Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every objec
 
 Example
 ```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/dc/update" -F "pids=@pids.json"
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/dc" -F "pids=@pids.json"
 ```
 
 Response
@@ -2773,7 +2773,7 @@ Response
 
 ### Update index for provided pids
 
-POST index/update
+POST index
 
 Triggers the update of index in the configured mongo database for every object in the provided list.
 
@@ -2783,7 +2783,7 @@ Triggers the update of index in the configured mongo database for every object i
 
 Example
 ```bash
-curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/index/update" -F "pids=@pids.json"
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/index" -F "pids=@pids.json"
 ```
 
 Response
