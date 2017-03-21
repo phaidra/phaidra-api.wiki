@@ -1,4 +1,4 @@
-#phaidra-api
+## phaidra-api
 
 is a web API to the Phaidra repository. It can be used for CRUD operations on digital objects or other resources (like groups). It also implements some workflow steps like creating an index database or an update request for the imageserver.
 
