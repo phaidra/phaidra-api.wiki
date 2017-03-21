@@ -744,12 +744,15 @@ Response
 
 GET object/:pid/octets
 
+This call works only for smaller objects. The API (mojolicious) does not fully support stream through because it makes no flow control.
+
 Example
 ```bash
 curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/octets"
 ```
 
 Response
+
 The response contains data.
 
 ### Create simple object
