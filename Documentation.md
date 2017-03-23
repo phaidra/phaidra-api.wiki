@@ -190,7 +190,6 @@ No Authentication:
 * [Search for user's objects](#search-for-users-objects) (get) search/owner/:username
 * [Search for user's collections](#search-for-users-collections) (get) search/collections/owner/:username
 * [Simple search](#simple-search) (get) search
-* [Lucene search](#lucene-search) (post) search/lucene
 * [Search for triples](#search-for-triples) (get) search/triples
 
 ### Terms
@@ -1954,50 +1953,6 @@ fields | fields from index which should be returned
 Example
 ```bash
 curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -d "q=test"
-```
-
-Response
-```json
-{
-  "hits": "1",
-  "alerts": [],
-  "objects": [
-    {
-      "uw.general.description.de": "test",
-      "PID": "o:1",
-      "fgs.lastModifiedDate": "2013-12-19T13:26:56.512Z",
-      "uw.general.title.de": "Test",
-      "uw.general.description": "test",
-      "fgs.createdDate": "2013-03-28T12:44:48.757Z",
-      "fgs.contentModel": "cmodel:Asset",
-      "dc.creator": [
-        "Hudak, R. (Rastislav)"
-      ],
-      "uw.general.title": "\n                 Test \n             ",
-      "uw.lifecycle.contribute.entity.firstname": "Rasta"
-    }
-  ]
-}
-```
-
-### Lucene search
-
-POST search/lucene
-
-Search for objects providing a lucene query.
-
-Param name | Note
------------- | -------------
-q | lucene query
-from | nr of entries to skip (paging)
-limit | nr of entries to return (paging)
-sort | sort field
-reverse | reverse sort
-fields | fields from index which should be returned
-
-Example
-```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/lucene" -d "fgs.contentModel:'cmodel:Asset'"
 ```
 
 Response
