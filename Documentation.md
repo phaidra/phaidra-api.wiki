@@ -874,7 +874,7 @@ See also [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data @metadata.json
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data-binary @metadata.json
 ```
 
 Response
@@ -1287,7 +1287,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< uwmetadata xml here >' "https://services.phaidra sandbox.univie.ac.at/api/uwmetadata/json2xml"
+curl -X POST --data-binary '< uwmetadata xml here >' "https://services.phaidra sandbox.univie.ac.at/api/uwmetadata/json2xml"
 ```
 
 ### Validate uwmetadata
@@ -1300,7 +1300,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< uwmetadata xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/validate"
+curl -X POST --data-binary '< uwmetadata xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/validate"
 ```
 
 ### Uwmetadata json to xml and validate
@@ -1385,7 +1385,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/json2xml"
+curl -X POST --data-binary '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/json2xml"
 ```
 
 ### Validate mods
@@ -1398,7 +1398,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< mods xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/mods/validate"
+curl -X POST --data-binary '< mods xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/mods/validate"
 ```
 
 ### Mods json to xml and validate
@@ -1433,7 +1433,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< rights xml here >' "https://services.phaidra sandbox.univie.ac.at/api/rights/json2xml"
+curl -X POST --data-binary '< rights xml here >' "https://services.phaidra sandbox.univie.ac.at/api/rights/json2xml"
 ```
 
 ### Validate rights
@@ -1446,7 +1446,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< rights xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/rights/validate"
+curl -X POST --data-binary '< rights xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/rights/validate"
 ```
 
 ### Rights json to xml and validate
@@ -1481,7 +1481,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< geo xml here >' "https://services.phaidra sandbox.univie.ac.at/api/geo/json2xml"
+curl -X POST --data-binary '< geo xml here >' "https://services.phaidra sandbox.univie.ac.at/api/geo/json2xml"
 ```
 
 ### Validate geo
@@ -1494,7 +1494,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< geo xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/geo/validate"
+curl -X POST --data-binary '< geo xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/geo/validate"
 ```
 
 ### Geo json to xml and validate
@@ -1529,7 +1529,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< annotations xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotations/json2xml"
+curl -X POST --data-binary '< annotations xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotations/json2xml"
 ```
 
 ### Validate annotations
@@ -1542,7 +1542,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST -d '< annotations xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/annotations/validate"
+curl -X POST --data-binary '< annotations xml here >' "https://services.phaidra-sandbox.univie.ac.at/api/annotations/validate"
 ```
 
 ### Annotations json to xml and validate
@@ -1685,7 +1685,7 @@ Get the list of studies in a study plan.
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -d "spl=32"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32"
 ```
 
 Response
@@ -1747,7 +1747,7 @@ GET directory/get_study_name
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -d "spl=32" -d "ids=067"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/get_study" -F "spl=32" -F "ids=067"
 ```
 
 Response
@@ -1836,7 +1836,7 @@ Searches the userdatabase. Only first 50 results are returned.
 
 Example
 ```bash
-curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/search" -d "q=hud"
+curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/search" -F "q=hud"
 ```
 
 Response
@@ -1952,7 +1952,7 @@ fields | fields from index which should be returned
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -d "q=test"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -F "q=test"
 ```
 
 Response
