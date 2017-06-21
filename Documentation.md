@@ -294,7 +294,7 @@ Response contains the new 'expires' date
 }
 ```
 
-### Singout
+### Signout
 
 GET signout
 
