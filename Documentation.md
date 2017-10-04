@@ -500,7 +500,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with &fomrat=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with &format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
