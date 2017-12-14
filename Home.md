@@ -7,3 +7,5 @@ Welcome to the phaidra-api wiki!
 ## [Cookbook](https://github.com/phaidra/phaidra-api/wiki/Cookbook)
 
 ## [Datastream examples](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples)
+
+## [Index](https://github.com/phaidra/phaidra-api/wiki/Index-fields)
