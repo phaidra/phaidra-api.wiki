@@ -2924,7 +2924,7 @@ Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/?FIF=/o:19.tif/full/256,256/0/default.jpg"
+curl -X GET "https://services.phaidra.univie.ac.at/api/imageserver?IIIF=o:440180.tif/full/256,256/0/default.jpg"
 ```
 
 Response contains the data needed by the IIP compatible viewers.
