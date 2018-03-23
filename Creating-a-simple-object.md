@@ -62,15 +62,15 @@ Response example:
 {"alerts":[],"status":200}
 ```
 
-#### 3) Add metadata (UWMETADATA datastream)
+#### 3) Add metadata (UWMETADATA datastream or MODS datastream)
 
-POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/uwmetadata
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata
 
-See [datastream examples](../wiki/Datastream-examples) for the uwmetadata.json structure.
+See [datastream examples](../wiki/Datastream-examples) for the metadata.json structure.
 
 Request example:
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/uwmetadata --data @uwmetadata.json
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data @metadata.json
 ```
 
 Response example:
