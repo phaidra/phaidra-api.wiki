@@ -86,6 +86,7 @@ No authentication:
 * [Get index](#get-index) (get) object/:pid/index
 * [Get identifiers](#get-identifiers) (get) object/:pid/id
 * [Get related objects](#get-related-objects) (get) object/:pid/related
+* [Get state](#get-state)
 
 Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
@@ -736,6 +737,26 @@ Response
     }
   ],
   "status": 200
+}
+```
+
+### Get state
+
+GET object/:pid/state
+
+This method returns the state of the object. Possible values: Active, Inactive, Deleted
+
+Example
+```bash
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:19/state"
+```
+
+Response
+```json
+{
+    "alerts": [],
+    "state": "Active",
+    "status": 200
 }
 ```
 
