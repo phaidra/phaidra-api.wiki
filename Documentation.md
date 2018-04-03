@@ -86,7 +86,7 @@ No authentication:
 * [Get index](#get-index) (get) object/:pid/index
 * [Get identifiers](#get-identifiers) (get) object/:pid/id
 * [Get related objects](#get-related-objects) (get) object/:pid/related
-* [Get state](#get-state)
+* [Get state](#get-state) (get) object/:pid/state
 
 Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
