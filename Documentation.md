@@ -25,7 +25,7 @@ Continue reading:
 * [Installation](#installation)
 * [Authentication](#authentication)
 * [Methods](#methods)
-* [Cookbook](../Cookbook)
+* [Cookbook](Cookbook)
 
 ## Installation
 
