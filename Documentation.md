@@ -176,11 +176,11 @@ No authentication:
 * [Get parent of a unit](#get-parent-of-a-unit) (get) directory/get_parent_org_unit_id
 * [Get study](#get-study) (get) directory/get_study
 * [Get study name](#get-study-name) (get) directory/get_study_name
-
-Authentication only:
 * [Get user data](#get-user-data) (get) directory/user/:username/data
 * [Get name of a user](#get-name-of-a-user) (get) directory/user/:username/name
 * [Get email of a user](#get-email-of-a-user) (get) directory/user/:username/email
+
+Authentication only:
 * [Search users](#search-users) (get) directory/user/search
 
 ### Search
@@ -1788,7 +1788,7 @@ Get user's name, affiliation and other data
 
 Example
 ```bash
-curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/data"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/data"
 ```
 
 Response
@@ -1816,7 +1816,7 @@ Get user's name
 
 Example
 ```bash
-curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/name"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/name"
 ```
 
 Response
@@ -1834,7 +1834,7 @@ Get user's email
 
 Example
 ```bash
-curl -X GET -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/email"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/directory/user/hudakr4/email"
 ```
 
 Response
