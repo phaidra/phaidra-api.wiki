@@ -208,7 +208,7 @@ No authentication:
 * [Get collection members](#get-collection-members) (get) collection/:pid/members
 
 Authentication only:
-* [Create a collection object](#create-a-collection-object) (post) collection/create
+* [Create a collection object](#create-collection-object) (post) collection/create
 * [Add collection members](#add-collection-members) (post) collection/:pid/members/add
 * [Remove collection members](#remove-collection-members) (post) collection/:pid/members/remove
 * [Order collection members](#order-collection-members) (post) collection/:pid/members/order
