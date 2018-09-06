@@ -13,8 +13,8 @@ Some other mandatory fields will be added if not provided, here are the default 
 For each node, it must contain at least following properties:
 * xmlns
 * xmlname
-* ui_value
-* datatype
+* ui_value (if any)
+* datatype (if it has ui_value)
 * value_lang (if any)
 
 
