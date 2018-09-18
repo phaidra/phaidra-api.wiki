@@ -2856,6 +2856,11 @@ POST imageserver/:pid/process
 
 If imageserver is configured, creates a job in imageserver's database to process a particular pid.
 
+Param name | Possible values | Note
+------------ | ------------- | -------------
+ds | 'USERTHUMB' | By default, OCTETS is processed. This is a possibility to define another datastream.
+skipexisting | 1 | If a job for this pid (and this datastream, if ds parameter is set) already exists, new job won't be created and existing job will be returned
+
 Example
 ```bash
 curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/o:19/process"
@@ -2877,9 +2882,10 @@ GET imageserver/process
 
 If imageserver is configured, creates a job in imageserver's database to process all the pids from the provided list.
 
-| Param | Value |
-| ----- | ----- |
+| Param | Value | Note
+| ----- | ----- | -----
 | pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+| skipexisting | 1 | If a job for a pid already exists, creating job for this pid will be skipped
 
 Example
 ```bash
