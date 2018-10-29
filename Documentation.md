@@ -2171,7 +2171,7 @@ uri | Examples: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/organization/v
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/label" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/347"
 ```
 
 Response
@@ -2203,7 +2203,7 @@ uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/children" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/children" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1"
 ```
 
 Response
@@ -2282,7 +2282,7 @@ uri | Example: http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/parent" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/parent" -d "uri=http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/classification/cls_1/540"
 ```
 
 Response
@@ -2305,7 +2305,7 @@ q | text query
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -d "q=query"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -d "q=query"
 ```
 
 Response
@@ -2576,7 +2576,7 @@ Returns members of collection, ordered if the COLLECTIONORDER datastream is avai
 
 Example
 ```bash
-curl -x GET "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/collection/o:19/members"
 ```
 
 Response
@@ -3046,7 +3046,7 @@ POST group/add
 
 Example
 ```bash
-curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/add" -F "name=blibla"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/add" -F "name=blibla"
 ```
 
 Response
@@ -3063,7 +3063,7 @@ POST group/:gid/remove
 
 Example
 ```bash
-curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/remove"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/remove"
 ```
 
 Response
@@ -3083,7 +3083,7 @@ POST group/:gid/members/add
 
 Example
 ```bash
-curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/add" -F "members={"members":["hudakr4"]}"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/add" -F "members={"members":["hudakr4"]}"
 ```
 
 Response
@@ -3104,7 +3104,7 @@ POST group/:gid/members/remove
 
 Example
 ```bash
-curl -x POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/remove" -F "members={"members":["hudakr4"]}"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/group/13F1F574-6BB0-11E6-AA0B-B6775AD3CFB6/members/remove" -F "members={"members":["hudakr4"]}"
 ```
 
 Response
