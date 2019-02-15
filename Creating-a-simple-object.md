@@ -109,7 +109,7 @@ Response example:
 
 #### 2) Define content model
 
-POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship/add
 
 | Param | Value |
 | ---------- | ----- |
@@ -119,7 +119,7 @@ POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 Request example:
 ```bash
-curl -X POST -u username:password -F "predicate=info:fedora/fedora-system:def/model#hasModel" -F "object=info:fedora/cmodel:Picture" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+curl -X POST -u username:password -F "predicate=info:fedora/fedora-system:def/model#hasModel" -F "object=info:fedora/cmodel:Picture" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship/add
 ```
 
 Response example:
@@ -129,7 +129,7 @@ Response example:
 
 #### 3) Add oai item id
 
-POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship/add
 
 | Param | Value |
 | ----- | ----- |
@@ -138,7 +138,7 @@ POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
 
 Request example:
 ```bash
-curl -X POST -u username:password -F "predicate=http://www.openarchives.org/OAI/2.0/itemID" -F "object=oai:phaidra-sandbox.univie.ac.at:o:1" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship
+curl -X POST -u username:password -F "predicate=http://www.openarchives.org/OAI/2.0/itemID" -F "object=oai:phaidra-sandbox.univie.ac.at:o:1" https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship/add
 ```
 
 Response example:
