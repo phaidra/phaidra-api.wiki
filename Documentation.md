@@ -92,7 +92,7 @@ Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
 
 Authentication only:
-* [Create simple object](#create-object) (post) picture/create, document/create, video/create, audio/create
+* [Create simple object](#create-simple-object) (post) picture/create, document/create, video/create, audio/create
 * [Create empty object](#create-empty-object) (post) object/create
 * [Modify object properties](#modify-object-properties) (post) object/:pid/modify
 * [Delete object](#delete-object) (delete) object/:pid
