@@ -824,7 +824,7 @@ Response:
 
 ### Modify object properties
 
-GET object/:pid/modify
+POST object/:pid/modify
 
 Possible parameters (all are optional)
 
