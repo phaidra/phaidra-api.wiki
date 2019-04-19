@@ -1146,7 +1146,7 @@ Response
 
 ### Remove identifier
 
-POST object/:pid/id/add
+POST object/:pid/id/remove
 
 Removes identifier from the RELS-EXT datastream.
 
