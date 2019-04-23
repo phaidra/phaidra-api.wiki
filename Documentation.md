@@ -501,7 +501,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with &format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -509,7 +509,7 @@ format | xml
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/techinfo"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/techinfo" -d "format=xml"
 ```
 
 Response
@@ -519,7 +519,7 @@ See [datastream examples](../wiki/Datastream-examples)
 
 GET object/:pid/dc
 
-Use this method to get object's DublinCore datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -547,7 +547,7 @@ Response
 
 GET object/:pid/oai_dc
 
-Use this method to get object's DublinCore datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -573,7 +573,7 @@ Response
 
 GET object/:pid/index
 
-Use this method to get a summary of object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cashed).
+Use this method to get a summary of object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cached).
 
 Example
 ```bash
@@ -1122,7 +1122,7 @@ Response
 
 POST object/:pid/id/add
 
-Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, DublinCore and index automatically. It's not going to be added to metadata (uwmetadata, mods).
+Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, Dublin Core and index automatically. It's not going to be added to metadata (uwmetadata, mods).
 Id's added this way are usually added by Phaidra (like handle), while the id's in metadata are added and controlled by the user.
 
 | Param | Value |
@@ -1173,7 +1173,7 @@ Response
 
 POST object/:pid/relationship/add
 
-Use to add relationship to the RELS-EXT datastream. This way it's available in triplestore, DublinCore and index automatically.
+Use to add relationship to the RELS-EXT datastream. This way it's available in triplestore, Dublin Core and index automatically.
 Adding some system relationships (like hasModel) might be restricted.
 
 | Param | Value |
@@ -2722,7 +2722,7 @@ Response
 
 POST dc
 
-Triggers the update of DublinCore datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
+Triggers the update of Dublin Core datastreams (DC, DC_P, DC_OAI) for every object in the provided list.
 
 | Param | Value |
 | ----- | ----- |
