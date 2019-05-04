@@ -95,7 +95,7 @@ Authentication only:
 * [Create simple object](#create-simple-object) (post) picture/create, document/create, video/create, audio/create
 * [Create empty object](#create-empty-object) (post) object/create
 * [Modify object properties](#modify-object-properties) (post) object/:pid/modify
-* [Delete object](#delete-object) (delete) object/:pid
+* [Delete object](#delete-object) (post) object/:pid/delete
 * [Save metadata](#save-metadata) (post) object/:pid/metadata
 * [Add data](#add-data) (post) object/:pid/data
 * [Add or modify datastream](#add-or-modify-datastream) (post) object/:pid/datastream/:dsid
@@ -851,24 +851,19 @@ Response
 
 ### Delete object
 
-DELETE object/:pid
+POST object/:pid/delete
 
-This method sets the object into a D(eleted) state. It does not physically delete the object.
+This method permanently deletes the object from the repository.
 
 Example:
 ```bash
-curl -X DELETE -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/delete
 ```
 
 Response
 ```json
 {
-  "alerts": [
-    {
-      "msg": "",
-      "type": "success"
-    }
-  ],
+  "alerts": [],
   "status": 200
 }
 ```
