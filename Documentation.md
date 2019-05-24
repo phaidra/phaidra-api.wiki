@@ -90,6 +90,7 @@ No authentication:
 
 Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
+* [Get object's fulltext data](#get-objects-fulltext-data) (get) object/:pid/fulltext
 
 Authentication only:
 * [Create simple object](#create-simple-object) (post) picture/create, document/create, video/create, audio/create
@@ -501,7 +502,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. The basically contains exif data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's techinfo datastream. This basically contains exif data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -769,6 +770,25 @@ This call works only for smaller objects. The API (mojolicious) does not fully s
 Example
 ```bash
 curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/octets"
+```
+
+Response
+
+The response contains data.
+
+### Get object's fulltext data
+
+GET object/:pid/fulltext
+
+Use this method to get object's fulltext datastream. This basically contains plain text data. It is only available in plain text format so you have to call it with format=txt parameter.
+
+Param name | Possible values
+------------ | -------------
+format | txt
+
+Example
+```bash
+curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/fulltext" -d "format=txt"
 ```
 
 Response
