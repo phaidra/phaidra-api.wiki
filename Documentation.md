@@ -2320,7 +2320,7 @@ q | text query
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/taxonpath" -d "q=query"
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/terms/search" -d "q=query"
 ```
 
 Response
