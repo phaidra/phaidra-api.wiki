@@ -21,7 +21,7 @@ Optional parameter: mimetype (if not provided, heuristics is used on server side
 
 Request example:
 ```bash
-curl -X POST -u username:password -F "file=@picture.jpg" -F "metadata=@metadata.json" https://services.phaidra-sandbox.univie.ac.at/api/picture/create
+curl -X POST -u username:password -F "file=@picture.jpg" -F metadata=@metadata.json https://services.phaidra-sandbox.univie.ac.at/api/picture/create
 ```
 
 Response example:
@@ -70,7 +70,7 @@ See [datastream examples](../wiki/Datastream-examples) for the metadata.json str
 
 Request example:
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data-binary @metadata.json
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata -F metadata=@metadata.json
 ```
 
 Response example:
@@ -211,7 +211,7 @@ See [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation) f
 
 Request example:
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/uwmetadata --data-binary @uwmetadata.json
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/uwmetadata -F metadata=@metadata.json
 ```
 
 Response example:
