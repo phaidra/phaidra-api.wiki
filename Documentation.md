@@ -910,7 +910,7 @@ See also [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
-curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata --data-binary @metadata.json
+curl -X POST -u username:password https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata -F metadata=@metadata.json
 ```
 
 Response
