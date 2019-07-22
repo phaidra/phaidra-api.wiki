@@ -1,4 +1,5 @@
-Title, description, language, license and at least one role are mandatory and must be provided.
+Title, description, language, license and at least one role fields are mandatory and must be provided.  
+Such field values could be left empty, but it's strongly recommended to fill them in with relevant values (e.g. license value should always be provided).
 
 Some other mandatory fields will be added if not provided, here are the default values:
 
