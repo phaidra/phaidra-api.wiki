@@ -386,6 +386,8 @@ If the mode is 'basic' (default), only the filled-in nodes are returned.
 
 If the mode is 'resolved', the same json as in 'basic' mode will be returned, but all id's will be resolved to labels.
 
+If format param and mode param are both used, only format param will be considered.
+
 Example
 ```bash
 curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/object/o:16055/uwmetadata"
@@ -416,6 +418,8 @@ If the format param is set to 'xml', the datastream would be returned as it is s
 If the mode is 'full', the whole tree with filled-in values will be returned. 
 
 If the mode is 'basic' (default), only the filled-in nodes are returned.
+
+If format param and mode param are both used, only format param will be considered.
 
 Example
 ```bash
