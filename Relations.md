@@ -8,7 +8,7 @@ Used to define collection members. In Solr index it's available as 'isPartOf' fi
 
 Used to connect two objects in a generic way.
 
-#### http://phaidra.org/ns/isInAdminSet
+#### http://phaidra.org/ontology/isInAdminSet
 
 Indicates this objects is part of an administrative collection (eg institutional repository)
 
