@@ -1,6 +1,5 @@
 ```json
 {
-  "alerts": [],
   "metadata": {
     "members": [
       {
