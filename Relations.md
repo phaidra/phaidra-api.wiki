@@ -26,7 +26,7 @@ Used to point to the newer version of an object.
 
 #### http://phaidra.org/XML/V1.0/relations#isAlternativeFormatOf
 
-Use to point to an object containing an alternative format of an object (eg to relate a PDF to it's LaTeX source format).
+Use to point to an object containing an alternative format of an object (eg to relate a PDF to its LaTeX source format).
 
 #### http://phaidra.org/XML/V1.0/relations#isAlternativeVersionOf
 
@@ -36,4 +36,4 @@ There are some system relations which should not be edited, eg 'info:fedora/fedo
 
 #### http://phaidra.org/XML/V1.0/relations#isThumbnailFor
 
-Used to make this object's preview a preview for another object (eg says this container member should be used as thimbnail for the whole container)
+Used to make this object's preview a preview for another object (eg says this container member should be used as thumbnail for the whole container)
