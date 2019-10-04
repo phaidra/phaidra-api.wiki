@@ -29,3 +29,7 @@ Use to point to an object containing an alternative format of an object (eg to r
 Use to point to an object containing an alternative version of an object (eg to relate a submitted version of an article to the accepted version).
 
 There are some system relations which should not be edited, eg 'info:fedora/fedora-system:def/model#hasModel' or 'http://www.openarchives.org/OAI/2.0/itemID'
+
+#### http://phaidra.org/XML/V1.0/relations#isThumbnailFor
+
+Used to make this object's preview a preview for another object (eg says this container member should be used as thimbnail for the whole container)
