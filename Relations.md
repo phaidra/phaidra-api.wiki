@@ -4,6 +4,10 @@ Currently, following relationships are supported in phaidra:
 
 Used to define collection members. In Solr index it's available as 'isPartOf' field.
 
+#### http://pcdm.org/models#hasMember
+
+Used in a container to point to container members.
+
 #### http://purl.org/dc/terms/references
 
 Used to connect two objects in a generic way.
