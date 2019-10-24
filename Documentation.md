@@ -91,6 +91,7 @@ No authentication:
 Optional authentication:
 * [Get object's data](#get-objects-data) (get) object/:pid/octets
 * [Get object's fulltext data](#get-objects-fulltext-data) (get) object/:pid/fulltext
+* [Get object's data by disseminator](#get-objects-data-by-disseminator) (get) object/:pid/diss/:bdef/:method
 
 Authentication only:
 * [Create simple object](#create-simple-object) (post) picture/create, document/create, video/create, audio/create
@@ -794,6 +795,21 @@ format | txt
 Example
 ```bash
 curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/fulltext" -d "format=txt"
+```
+
+Response
+
+The response contains data.
+
+### Get object's data by disseminator
+
+GET object/:pid/diss/:bdef/:method
+
+Use this method to get object's datastreams by Fedora disseminators for given bdef service definition and associated method name. Authentication is mandatory if object is locked.
+
+Example
+```bash
+curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https://services.phaidra-sandbox.univie.ac.at/api/object/o:147438/diss/Content/get"
 ```
 
 Response
