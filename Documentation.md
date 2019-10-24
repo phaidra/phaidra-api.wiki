@@ -134,7 +134,8 @@ No authentication:
 * [Mods xml to json](#mods-xml-to-json) (post) mods/xml2json
 * [Validate uwmetadata](#validate-mods) (post) mods/validate
 * [Mods json to xml and validate](#mods-json-to-xml-and-validate) (post) mods/json2xml_validate
-* Mods is always saved as compressed
+
+No compress/decompress methods are available. Mods is always saved as compressed.
 
 ### Rights
 
