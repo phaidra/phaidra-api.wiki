@@ -1442,7 +1442,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST --data-binary '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/json2xml"
+curl -X POST --data-binary '< mods xml here >' "https://services.phaidra sandbox.univie.ac.at/api/mods/xml2json"
 ```
 
 ### Validate mods
@@ -1490,7 +1490,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST --data-binary '< rights xml here >' "https://services.phaidra sandbox.univie.ac.at/api/rights/json2xml"
+curl -X POST --data-binary '< rights xml here >' "https://services.phaidra sandbox.univie.ac.at/api/rights/xml2json"
 ```
 
 ### Validate rights
@@ -1538,7 +1538,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST --data-binary '< geo xml here >' "https://services.phaidra sandbox.univie.ac.at/api/geo/json2xml"
+curl -X POST --data-binary '< geo xml here >' "https://services.phaidra sandbox.univie.ac.at/api/geo/xml2json"
 ```
 
 ### Validate geo
@@ -1586,7 +1586,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST --data-binary '< annotations xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotations/json2xml"
+curl -X POST --data-binary '< annotations xml here >' "https://services.phaidra sandbox.univie.ac.at/api/annotations/xml2json"
 ```
 
 ### Validate annotations
