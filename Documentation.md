@@ -1344,7 +1344,7 @@ The XML have to be sent in the request body as raw data.
 
 Example
 ```bash
-curl -X POST --data-binary '< uwmetadata xml here >' "https://services.phaidra sandbox.univie.ac.at/api/uwmetadata/json2xml"
+curl -X POST --data-binary '< uwmetadata xml here >' "https://services.phaidra sandbox.univie.ac.at/api/uwmetadata/xml2json"
 ```
 
 ### Validate uwmetadata
