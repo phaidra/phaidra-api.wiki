@@ -109,7 +109,16 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json" -F "member_foo=@test.wav" -F "member_bar=@test1.wav"
 ```
 
-In this case, the metadata do not have the structure metadata->json-ld->{predicates}, but metadata->json-ld->container->{predicates}, metadata->json-ld->member_foo->{predicates}, metadata->json-ld->member_bar->{predicaes}, etc.
+In this case, the metadata do not have the structure 
+metadata->json-ld->{predicates}
+
+but 
+
+metadata->json-ld->container->{predicates} 
+
+metadata->json-ld->member_foo->{predicates} 
+
+metadata->json-ld->member_bar->{predicaes}, etc.
 
 Example:
 ```json
