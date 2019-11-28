@@ -118,7 +118,9 @@ metadata->json-ld->container->{predicates}
 
 metadata->json-ld->member_foo->{predicates} 
 
-metadata->json-ld->member_bar->{predicaes}, etc.
+metadata->json-ld->member_bar->{predicaes}
+
+etc.
 
 Example:
 ```json
