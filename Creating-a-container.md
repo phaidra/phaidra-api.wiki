@@ -1,4 +1,4 @@
-This documentation assumes [JSON-LD](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields) metadata format is used.
+For the container to be correctly displayed, the [JSON-LD](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields) metadata format needs to be used.
 
 ### Creating an empty container
 ```bash
