@@ -1,5 +1,3 @@
-# Creating a container
-
 This documentation assumes [JSON-LD](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields) metadata format is used.
 
 ### Creating an empty container
