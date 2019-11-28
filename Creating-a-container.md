@@ -143,7 +143,7 @@ Example:
 }
 ```
 
-Additionally, metadata can contain `metadata->relationships` where one can use the member (referred to as `member_<key>`) to add a specific relationship between the member and the container (referred to as `container`), eg
+Additionally, metadata can contain `metadata->relationships` where one can define a specific relationship between the member (referred to as `member_<key>`) and the container (referred to as `container`), eg
 ```bash
 "relationships": [ 
     { 
