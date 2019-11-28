@@ -1,1 +1,174 @@
-h1. Creating a container
+# Creating a container
+
+This documentation assumes [JSON-LD](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields) metadata format is used.
+
+### Creating an empty container
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json"
+
+{"alerts":[],"pid":"o:1","status":200}
+```
+
+### Creating a member (see [Creating a simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object))
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/document/create" -F "metadata=@pdf_metadata.json" -F "file=@test.pdf" -F "mimetype=application/pdf"
+
+{"alerts":[],"pid":"o:2","status":200}
+```
+
+### Add container member to container
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/relationship/add" -F "predicate=http://pcdm.org/models#hasMember" -F "object=info:fedora/o:2"
+
+{"alerts":[{"msg":"true","type":"success"}],"status":200}
+```
+
+### Creating a container with members
+```bash
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json" -F "member_foo=@foo_metadata.json" -F "member_bar=@bar_metadata.json"
+```
+
+In this case, the metadata do not have the structure metadata->json-ld->{predicates}, but metadata->json-ld->container->{predicates}, metadata->json-ld->member_foo->{predicates}, metadata->json-ld->member_bar->{predicaes}, etc.
+
+Example:
+```json
+{ 
+  "metadata": { 
+    "json-ld": {
+      "container": {
+        "dcterms:type": [
+          {
+            "@type": "skos:Concept",
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8MY0-BQDQ"
+            ],
+            "skos:prefLabel": [
+              {
+                "@language": "eng",
+                "@value": "container"
+              }
+            ]
+          }
+        ],
+        "dce:title": [
+          {
+            "@type": "bf:Title",
+            "bf:mainTitle": [
+              {
+                "@value": "test container",
+                "@language": "eng"
+              }
+            ]
+          }
+        ]
+      },
+      "member_foo": {
+        "dcterms:type": [
+          {
+            "@type": "skos:Concept",
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+            ],
+            "skos:prefLabel": [
+              {
+                "@language": "eng",
+                "@value": "sound"
+              }
+            ]
+          }
+        ],
+        "dce:title": [
+          {
+            "@type": "bf:Title",
+            "bf:mainTitle": [
+              {
+                "@value": "track 1",
+                "@language": "eng"
+              }
+            ]
+          }
+        ],
+        "schema:duration": [
+          "PT1M30S"
+        ],
+        "ebucore:filename": [
+          "test.wav"
+        ],
+        "ebucore:hasMimeType": [
+          "audio/wav"
+        ],
+        "edm:rights": [
+          "http://rightsstatements.org/vocab/InC/1.0/"
+        ]
+      },
+      "member_bar": {
+        "dcterms:type": [
+          {
+            "@type": "skos:Concept",
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+            ],
+            "skos:prefLabel": [
+              {
+                "@language": "eng",
+                "@value": "sound"
+              }
+            ]
+          }
+        ],
+        "dce:title": [
+          {
+            "@type": "bf:Title",
+            "bf:mainTitle": [
+              {
+                "@value": "track 2",
+                "@language": "deu"
+              }
+            ]
+          }
+        ],
+        "schema:duration": [
+          "PT1M30S"
+        ],
+        "ebucore:filename": [
+          "test2.wav"
+        ],
+        "ebucore:hasMimeType": [
+          "audio/wav"
+        ],
+        "edm:rights": [
+          "http://rightsstatements.org/vocab/InC/1.0/"
+        ]
+      }
+    }
+  } 
+}
+```
+
+Additionally, metadata can contain `metadata->relationships` where one can use the member (referred to as `member_<key>`) to add a specific relationship between the member and the container (referred to as `container`), eg
+```bash
+"relationships": [ 
+    { 
+        "s": "member_foo", 
+        "p": "http://phaidra.org/XML/V1.0/relations#isThumbnailFor", 
+        "o": "container"
+    } 
+]
+```
+
+The `metadata` hash can also contain the order of the members...
+
+```bash
+"membersorder": [ 
+    { 
+        "pid": "member_foo", 
+        "pos": "1"
+    },
+    { 
+        "pid": "member_bar", 
+        "pos": "2"
+    }  
+]
+```
+
+...plus the other elements like `rights` or `ownerid` (the accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json) 
