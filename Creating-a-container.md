@@ -159,11 +159,11 @@ The `metadata` hash can also contain the order of the members...
 ```bash
 "membersorder": [ 
     { 
-        "pid": "member_foo", 
+        "member": "member_foo", 
         "pos": "1"
     },
     { 
-        "pid": "member_bar", 
+        "member": "member_bar", 
         "pos": "2"
     }  
 ]
