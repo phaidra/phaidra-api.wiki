@@ -45,7 +45,7 @@ cont_metadata.json
 
 ### Creating a member (see [Creating a simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object))
 ```bash
-curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/document/create" -F "metadata=@foo_metadata.json" -F "file=@test.pdf" -F "mimetype=application/pdf"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/document/create" -F "metadata=@foo_metadata.json" -F "file=@test.wav" -F "mimetype=audio/wav"
 
 {"alerts":[],"pid":"o:2","status":200}
 ```
@@ -106,7 +106,7 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 
 ### Creating a container with members
 ```bash
-curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json" -F "member_foo=@foo_metadata.json" -F "member_bar=@bar_metadata.json"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json" -F "member_foo=@test.wav" -F "member_bar=@test1.wav"
 ```
 
 In this case, the metadata do not have the structure metadata->json-ld->{predicates}, but metadata->json-ld->container->{predicates}, metadata->json-ld->member_foo->{predicates}, metadata->json-ld->member_bar->{predicaes}, etc.
