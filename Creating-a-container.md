@@ -7,11 +7,94 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 {"alerts":[],"pid":"o:1","status":200}
 ```
 
+cont_metadata.json
+```json
+{ 
+  "metadata": { 
+    "json-ld": {
+        "dcterms:type": [
+          {
+            "@type": "skos:Concept",
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8MY0-BQDQ"
+            ],
+            "skos:prefLabel": [
+              {
+                "@language": "eng",
+                "@value": "container"
+              }
+            ]
+          }
+        ],
+        "dce:title": [
+          {
+            "@type": "bf:Title",
+            "bf:mainTitle": [
+              {
+                "@value": "test container",
+                "@language": "eng"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ### Creating a member (see [Creating a simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object))
 ```bash
-curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/document/create" -F "metadata=@pdf_metadata.json" -F "file=@test.pdf" -F "mimetype=application/pdf"
+curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/document/create" -F "metadata=@foo_metadata.json" -F "file=@test.pdf" -F "mimetype=application/pdf"
 
 {"alerts":[],"pid":"o:2","status":200}
+```
+
+foo_metadata.json
+```json
+{ 
+  "metadata": { 
+    "json-ld": {
+        "dcterms:type": [
+          {
+            "@type": "skos:Concept",
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+            ],
+            "skos:prefLabel": [
+              {
+                "@language": "eng",
+                "@value": "sound"
+              }
+            ]
+          }
+        ],
+        "dce:title": [
+          {
+            "@type": "bf:Title",
+            "bf:mainTitle": [
+              {
+                "@value": "track 1",
+                "@language": "eng"
+              }
+            ]
+          }
+        ],
+        "schema:duration": [
+          "PT1M30S"
+        ],
+        "ebucore:filename": [
+          "test.wav"
+        ],
+        "ebucore:hasMimeType": [
+          "audio/wav"
+        ],
+        "edm:rights": [
+          "http://rightsstatements.org/vocab/InC/1.0/"
+        ]
+    }
+  }
+}
 ```
 
 ### Add container member to container
