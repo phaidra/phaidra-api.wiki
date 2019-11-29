@@ -2925,7 +2925,7 @@ If imageserver is configured, creates a job in imageserver's database to process
 
 Example
 ```bash
-curl -X GET -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/process"
+curl -X POST -u adminusername:password "https://services.phaidra-sandbox.univie.ac.at/api/imageserver/process" -F "pids=@pids.json"
 ```
 
 Response
