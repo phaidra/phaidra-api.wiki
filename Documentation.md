@@ -351,7 +351,7 @@ Response 2
 
 GET object/:pid/metadata
 
-Use this method to get object's primary metadata datastreams. These are UWMETADATA or MODS, RIGHTS and GEO.
+Use this method to get object's primary metadata datastreams. These are UWMETADATA or MODS or JSON-LD, RIGHTS and GEO.
 
 Example
 ```bash
