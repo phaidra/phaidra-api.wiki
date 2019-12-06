@@ -343,7 +343,7 @@ curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/authz/check/o:160
 Response 2
 ```json
 {
-  "alerts":[{"msg":"Unauthorized","type":"danger"}],
+  "alerts":[{"msg":401,"type":"danger"}],
   "status":403
 }
 ```
