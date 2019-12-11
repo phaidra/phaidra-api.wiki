@@ -366,6 +366,7 @@ Response
     "uwmetadata":["..."],
     "rights":["..."],
     "geo":["..."],
+    "json-ld":["..."]
   }
 }
 ```
