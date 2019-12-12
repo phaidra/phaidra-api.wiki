@@ -1312,7 +1312,7 @@ Returns the uwmetadata structure with all nodes, labels, dictionaries, etc. The 
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/tree
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/tree"
 ```
 
 Response
@@ -1404,7 +1404,7 @@ Returns the mods structure with all nodes, dictionaries, etc. The tree can be se
 
 Example
 ```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/mods/tree
+curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/mods/tree"
 ```
 
 Response
