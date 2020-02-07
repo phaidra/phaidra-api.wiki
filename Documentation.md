@@ -2916,7 +2916,7 @@ Response
 
 ### Create imageserver job for provided pids
 
-GET imageserver/process
+POST imageserver/process
 
 If imageserver is configured, creates a job in imageserver's database to process all the pids from the provided list.
 
@@ -2985,7 +2985,7 @@ Response
 
 GET imageserver
 
-Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then access the imageserver proxying all the parameters and proxies back the reponse.
+Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then access the imageserver proxying all the parameters and proxies back the response.
 
 Example
 ```bash
