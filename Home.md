@@ -8,7 +8,7 @@ Welcome to the phaidra-api wiki!
 
 Please do not hesitate to contact us regarding metadata, phaidra-api or phaidra's infrastructure usage (solr index, imageserver...) or any project specific needs you might have at support.phaidra@univie.ac.at
 
-## For Phaidra devOps
+## For Phaidra admins
 
 ### [Installation](https://github.com/phaidra/phaidra-api/wiki/Installation)
 
