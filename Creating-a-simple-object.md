@@ -9,9 +9,8 @@ POST https://services.phaidra-sandbox.univie.ac.at/api/picture/create
 | Param | Value |
 | ----- | ----- |
 | file | [upload file via "multipart/form-data"] |
-| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the uwmetadata.json structure |
-
-Optional parameter: mimetype (if not provided, heuristics is used on server side).
+| metadata | See JSON-LD example |
+| mimetype | optional: if not provided, heuristics is used on server side |
 
 Request example:
 ```bash
@@ -32,3 +31,116 @@ Possible content models
 | audio | cmodel:Audio | audio/create |
 | collection | cmodel:Collection | collection/create |
 | data | cmodel:Asset | unknown/create |
+
+JSON-LD example:
+```json
+{
+  "metadata": {
+    "json-ld": {
+      "dcterms:type": [
+        {
+          "@type": "skos:Concept",
+          "skos:exactMatch": [
+            "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+          ],
+          "skos:prefLabel": [
+            {
+              "@language": "eng",
+              "@value": "sound"
+            }
+          ]
+        }
+      ],
+      "dce:title": [
+        {
+          "@type": "bf:Title",
+          "bf:mainTitle": [
+            {
+              "@value": "My title",
+              "@language": "eng"
+            }
+          ]
+        }
+      ],
+      "schema:duration": [
+        "PT1M30S"
+      ],
+      "ebucore:filename": [
+        "interview.wav"
+      ],
+      "ebucore:hasMimeType": [
+        "audio/wav"
+      ],
+      "edm:rights": [
+        "http://rightsstatements.org/vocab/InC/1.0/"
+      ]
+    }
+  }
+}
+```
+
+### Additionally, metadata hash can contain:
+
+#### Order of members
+
+applicable on container and collection
+
+```json
+"membersorder": [ 
+    { 
+        "member": "member_foo", 
+        "pos": "1"
+    },
+    { 
+        "member": "member_bar", 
+        "pos": "2"
+    }  
+]
+```
+
+#### access rights definition
+
+This example restricts access to a particular username.
+```json
+"rights": {
+  "username": [
+    {
+      "value": "username",
+      "expires": "2026-08-25T14:31:34Z"
+    }
+  ]
+}
+```
+Access can also be restricted to faculties, institutes and groups.
+```json
+"rights": {
+  "department": [
+    "A421"
+  ],
+  "faculty": [
+    {
+      "expires": "2026-03-18T00:00:00.000Z",
+      "value": "A51"
+    },
+    "A-1"
+  ],
+  "gruppe": [
+    "8096BF32-DE44-11E6-A167-ECEC734D5710"
+  ],
+  "username": [
+    "username1",
+    {
+      "expires": "2020-03-28T00:00:00.000Z",
+      "value": "usernam2"
+    }
+  ]
+}
+```
+
+#### Owner
+
+The object's ownership will be transferred to `ownerid` after the object was created. This allows to use another account for upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact you Phaidra support if you need this feature).
+
+```json
+"ownerid": "projectusername"
+```
