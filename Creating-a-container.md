@@ -51,46 +51,60 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 
 foo_metadata.json
 ```json
-{ 
-  "metadata": { 
+{
+  "metadata": {
     "json-ld": {
-        "dcterms:type": [
-          {
-            "@type": "skos:Concept",
-            "skos:exactMatch": [
-              "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
-            ],
-            "skos:prefLabel": [
-              {
-                "@language": "eng",
-                "@value": "sound"
-              }
-            ]
-          }
-        ],
-        "dce:title": [
-          {
-            "@type": "bf:Title",
-            "bf:mainTitle": [
-              {
-                "@value": "track 1",
-                "@language": "eng"
-              }
-            ]
-          }
-        ],
-        "schema:duration": [
-          "PT1M30S"
-        ],
-        "ebucore:filename": [
-          "test.wav"
-        ],
-        "ebucore:hasMimeType": [
-          "audio/wav"
-        ],
-        "edm:rights": [
-          "http://rightsstatements.org/vocab/InC/1.0/"
-        ]
+      "dcterms:type": [
+        {
+          "@type": "skos:Concept",
+          "skos:exactMatch": [
+            "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+          ],
+          "skos:prefLabel": [
+            {
+              "@language": "eng",
+              "@value": "sound"
+            }
+          ]
+        }
+      ],
+      "edm:hasType": [
+        {
+          "@type": "skos:Concept",
+          "skos:prefLabel": [
+            {
+              "@value": "interview",
+              "@language": "eng"
+            }
+          ],
+          "skos:exactMatch": [
+            "https://pid.phaidra.org/vocabulary/8KGA-CH97"
+          ]
+        }
+      ],
+      "dce:title": [
+        {
+          "@type": "bf:Title",
+          "bf:mainTitle": [
+            {
+              "@value": "My title",
+              "@language": "eng"
+            }
+          ]
+        }
+      ],
+      "schema:duration": [
+        "PT1M30S"
+      ],
+      "ebucore:filename": [
+        "interview.wav"
+      ],
+      "ebucore:hasMimeType": [
+        "audio/wav"
+      ],
+      "edm:rights": [
+        "http://rightsstatements.org/vocab/InC/1.0/"
+      ]
     }
   }
 }
