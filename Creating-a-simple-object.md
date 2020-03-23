@@ -70,14 +70,83 @@ JSON-LD example:
           "@type": "bf:Title",
           "bf:mainTitle": [
             {
-              "@value": "Postcard title",
-              "@language": "eng"
+              "@value": "Feldpostkarte",
+              "@language": "deu"
             }
           ]
         }
       ],
+      "role:aut": [
+        {
+          "@type": "schema:Person",
+          "schema:familyName": [
+            {
+              "@value": "Max"
+            }
+          ],
+          "schema:givenName": [
+            {
+              "@value": "Mustermann"
+            }
+          ]
+        }
+      ],
+      "dce:subject": [
+        {
+          "@type": "skos:Concept",
+          "skos:prefLabel": [
+            {
+              "@value": "war",
+              "@language": "eng"
+            }
+          ]
+        },
+        {
+          "@type": "skos:Concept",
+          "skos:prefLabel": [
+            {
+              "@value": "Krieg",
+              "@language": "deu"
+            }
+          ]
+        },
+        {
+          "@type": "skos:Concept",
+          "skos:prefLabel": [
+            {
+              "@value": "Marine",
+              "@language": "deu"
+            }
+          ]
+        }
+      ],
+      "bf:note" : [
+        {
+           "skos:prefLabel" : [
+              {
+                 "@value" : "Eine Feldpostkarte der 1.Marine Division.",
+                 "@language" : "deu"
+              }
+           ],
+           "@type" : "bf:Summary"
+        }
+      ],
+      "vra:hasInscription": [
+        {
+          "@type": "vra:Inscription",
+          "skos:prefLabel": [
+            {
+              "@value": "Briefstempel / Kaiserliche Marine / Divisionsboot D 7",
+              "@language": "deu"
+            }
+          ]
+        }
+      ],
+      "dcterms:language" : [
+        "deu"
+      ],
       "ebucore:filename": [
-        "postcard.jpg"
+        "feldpostkarte.jpg"
       ],
       "ebucore:hasMimeType": [
         "image/jpeg"
@@ -89,6 +158,7 @@ JSON-LD example:
   }
 }
 ```
+For description of the metadata format, see [Metadata fields](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
 
 ### Additionally, metadata hash can contain:
 
