@@ -2,9 +2,13 @@ Welcome to the phaidra-api wiki!
 
 ## For phaidra-api users
 
-### [Cookbook](https://github.com/phaidra/phaidra-api/wiki/Cookbook)
+### [Creating simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object)
 
-### [Metadata](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
+### [Creating container object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-container)
+
+### [Editing metadata](https://github.com/phaidra/phaidra-api/wiki/Editing-metadata)
+
+### [Metadata fields](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
 
 Please do not hesitate to contact us regarding metadata, phaidra-api or phaidra's infrastructure usage (solr index, imageserver...) or any project specific needs you might have at support.phaidra@univie.ac.at
 
