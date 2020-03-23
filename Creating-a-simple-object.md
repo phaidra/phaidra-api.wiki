@@ -2,11 +2,7 @@
 > * the URL of your instance. 
 > * credentials
 > * picture/create to eg document/create. Possibilities are: 
->  * picture (cmodel:Picture)
->  * document (cmodel:PDFDocument)
->  * video (cmodel:Video)
->  * audio (cmodel:Audio)
->  * collection (cmodel:Collection)
+
 
 POST https://services.phaidra-sandbox.univie.ac.at/api/picture/create
 
@@ -26,3 +22,13 @@ Response example:
 ```json
 {"alerts":[],"pid":"o:1","status":200}
 ```
+
+Possible content models
+| Content model | Content model internal | Method |
+| ----- | ----- | ----- |
+| picture | cmodel:Picture | picture/create |
+| document | cmodel:PDFDocument | document/create |
+| video | cmodel:Video | video/create |
+| audio | cmodel:Audio | audio/create |
+| collection | cmodel:Collection | collection/create |
+| data | cmodel:Asset | unknown/create |
