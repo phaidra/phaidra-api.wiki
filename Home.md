@@ -2,9 +2,9 @@ Welcome to the phaidra-api wiki!
 
 ## For phaidra-api users
 
-### [Creating simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object)
+### [Creating simple objects](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object)
 
-### [Creating container object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-container)
+### [Creating container objects](https://github.com/phaidra/phaidra-api/wiki/Creating-a-container)
 
 ### [Editing metadata](https://github.com/phaidra/phaidra-api/wiki/Editing-metadata)
 
