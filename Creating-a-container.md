@@ -264,3 +264,17 @@ Example:
   } 
 }
 ```
+
+#### Relationships
+
+You can add "relationships" to "metadata" where you can define a specific relationship between the member (referred to as `member_<key>`) and the container (referred to as `container`), eg
+```json
+"relationships": [ 
+    { 
+        "s": "member_foo", 
+        "p": "http://phaidra.org/XML/V1.0/relations#isThumbnailFor", 
+        "o": "container"
+    } 
+]
+```
+The `http://pcdm.org/models#hasMember` relationship is added automatically for members.
