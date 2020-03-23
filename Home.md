@@ -19,3 +19,5 @@ Please do not hesitate to contact us regarding metadata, phaidra-api or phaidra'
 ### [Index](https://github.com/phaidra/phaidra-api/wiki/Index-fields)
 
 ### [Relations](https://github.com/phaidra/phaidra-api/wiki/Relations)
+
+### [Creating objects in multiple steps](https://github.com/phaidra/phaidra-api/wiki/Creating-objects-in-multiple-steps)
