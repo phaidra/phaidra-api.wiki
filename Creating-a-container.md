@@ -264,8 +264,11 @@ Example:
   } 
 }
 ```
+### Additionally, metadata hash can contain:
 
-Additionally, metadata can contain `metadata->relationships` where one can define a specific relationship between the member (referred to as `member_<key>`) and the container (referred to as `container`), eg
+#### Relationships
+
+where one can define a specific relationship between the member (referred to as `member_<key>`) and the container (referred to as `container`), eg
 ```json
 "relationships": [ 
     { 
@@ -276,7 +279,9 @@ Additionally, metadata can contain `metadata->relationships` where one can defin
 ]
 ```
 
-The `metadata` hash can also contain the order of the members...
+#### Order of members
+
+applicable on container and collection
 
 ```json
 "membersorder": [ 
@@ -291,7 +296,7 @@ The `metadata` hash can also contain the order of the members...
 ]
 ```
 
-... access rights definition....
+#### access rights definition
 
 This example restricts access to a particular username.
 ```json
@@ -330,7 +335,9 @@ Access can also be restricted to faculties, institutes and groups.
 }
 ```
 
-...` or `ownerid` in which case the object's ownership will be transferred to ownerid after the object was created. This allows to use another account for upload. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact you Phaidra support if you need this feature).
+#### Owner
+
+The object's ownership will be transferred to `ownerid` after the object was created. This allows to use another account for upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact you Phaidra support if you need this feature).
 
 ```json
 "ownerid": "projectusername"
