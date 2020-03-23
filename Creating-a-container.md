@@ -1,4 +1,3 @@
-For the container to be correctly displayed, the [JSON-LD](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields) metadata format needs to be used.
 
 ### Creating an empty container
 ```bash
@@ -7,7 +6,7 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 {"alerts":[],"pid":"o:1","status":200}
 ```
 
-cont_metadata.json
+Metadata example: cont_metadata.json
 ```json
 { 
   "metadata": { 
