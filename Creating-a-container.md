@@ -1,12 +1,13 @@
 
 ### Creating an empty container
+
 ```bash
 curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at/api/container/create" -F "metadata=@cont_metadata.json"
 
 {"alerts":[],"pid":"o:1","status":200}
 ```
 
-Metadata example: cont_metadata.json
+Container metadata example: cont_metadata.json
 ```json
 { 
   "metadata": { 
@@ -22,6 +23,20 @@ Metadata example: cont_metadata.json
                 "@language": "eng",
                 "@value": "container"
               }
+            ]
+          }
+        ],
+        "edm:hasType": [
+         {
+            "@type": "skos:Concept",
+            "skos:prefLabel": [
+              {
+                "@value": "interview",
+                "@language": "eng"
+              }
+            ],
+            "skos:exactMatch": [
+              "https://pid.phaidra.org/vocabulary/8KGA-CH97"
             ]
           }
         ],
@@ -49,7 +64,7 @@ curl -X POST -u username:password "https://services.phaidra-sandbox.univie.ac.at
 {"alerts":[],"pid":"o:2","status":200}
 ```
 
-foo_metadata.json
+Member metadata example: foo_metadata.json
 ```json
 {
   "metadata": {
@@ -65,20 +80,6 @@ foo_metadata.json
               "@language": "eng",
               "@value": "sound"
             }
-          ]
-        }
-      ],
-      "edm:hasType": [
-        {
-          "@type": "skos:Concept",
-          "skos:prefLabel": [
-            {
-              "@value": "interview",
-              "@language": "eng"
-            }
-          ],
-          "skos:exactMatch": [
-            "https://pid.phaidra.org/vocabulary/8KGA-CH97"
           ]
         }
       ],
@@ -155,6 +156,20 @@ Example:
             ]
           }
         ],
+        "edm:hasType": [
+         {
+          "@type": "skos:Concept",
+          "skos:prefLabel": [
+            {
+              "@value": "interview",
+              "@language": "eng"
+            }
+          ],
+          "skos:exactMatch": [
+            "https://pid.phaidra.org/vocabulary/8KGA-CH97"
+          ]
+         }
+        ],
         "dce:title": [
           {
             "@type": "bf:Title",
@@ -187,7 +202,7 @@ Example:
             "@type": "bf:Title",
             "bf:mainTitle": [
               {
-                "@value": "track 1",
+                "@value": "My title",
                 "@language": "eng"
               }
             ]
@@ -251,7 +266,7 @@ Example:
 ```
 
 Additionally, metadata can contain `metadata->relationships` where one can define a specific relationship between the member (referred to as `member_<key>`) and the container (referred to as `container`), eg
-```bash
+```json
 "relationships": [ 
     { 
         "s": "member_foo", 
@@ -263,7 +278,7 @@ Additionally, metadata can contain `metadata->relationships` where one can defin
 
 The `metadata` hash can also contain the order of the members...
 
-```bash
+```json
 "membersorder": [ 
     { 
         "member": "member_foo", 
@@ -276,4 +291,47 @@ The `metadata` hash can also contain the order of the members...
 ]
 ```
 
-...plus the other elements like `rights` or `ownerid` (the accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json) 
+... access rights definition....
+
+This example restricts access to a particular username.
+```json
+"rights": {
+  "username": [
+    {
+      "value": "username",
+      "expires": "2026-08-25T14:31:34Z"
+    }
+  ]
+}
+```
+Access can also be restricted to faculties, institutes and groups.
+```json
+"rights": {
+  "department": [
+    "A421"
+  ],
+  "faculty": [
+    {
+      "expires": "2026-03-18T00:00:00.000Z",
+      "value": "A51"
+    },
+    "A-1"
+  ],
+  "gruppe": [
+    "8096BF32-DE44-11E6-A167-ECEC734D5710"
+  ],
+  "username": [
+    "username1",
+    {
+      "expires": "2020-03-28T00:00:00.000Z",
+      "value": "usernam2"
+    }
+  ]
+}
+```
+
+...` or `ownerid` in which case the object's ownership will be transferred to ownerid after the object was created. This allows to use another account for upload. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact you Phaidra support if you need this feature).
+
+```json
+"ownerid": "projectusername"
+```
