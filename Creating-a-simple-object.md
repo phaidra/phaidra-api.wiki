@@ -41,12 +41,26 @@ JSON-LD example:
         {
           "@type": "skos:Concept",
           "skos:exactMatch": [
-            "https://pid.phaidra.org/vocabulary/8YB5-1M0J"
+            "https://pid.phaidra.org/vocabulary/44TN-P1S0"
           ],
           "skos:prefLabel": [
             {
               "@language": "eng",
-              "@value": "sound"
+              "@value": "image"
+            }
+          ]
+        }
+      ],
+      "edm:hasType": [
+        {
+          "@type": "skos:Concept",
+          "skos:exactMatch": [
+            "https://pid.phaidra.org/vocabulary/Q4Q5-3554"
+          ],
+          "skos:prefLabel": [
+            {
+              "@language": "eng",
+              "@value": "postcard"
             }
           ]
         }
@@ -56,20 +70,17 @@ JSON-LD example:
           "@type": "bf:Title",
           "bf:mainTitle": [
             {
-              "@value": "My title",
+              "@value": "Postcard title",
               "@language": "eng"
             }
           ]
         }
       ],
-      "schema:duration": [
-        "PT1M30S"
-      ],
       "ebucore:filename": [
-        "interview.wav"
+        "postcard.jpg"
       ],
       "ebucore:hasMimeType": [
-        "audio/wav"
+        "image/jpeg"
       ],
       "edm:rights": [
         "http://rightsstatements.org/vocab/InC/1.0/"
