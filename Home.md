@@ -1,13 +1,21 @@
 Welcome to the phaidra-api wiki!
 
-## [Installation](https://github.com/phaidra/phaidra-api/wiki/Installation)
+## For phaidra-api users
 
-## [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation)
+### [Cookbook](https://github.com/phaidra/phaidra-api/wiki/Cookbook)
 
-## [Cookbook](https://github.com/phaidra/phaidra-api/wiki/Cookbook)
+### [Metadata](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
 
-## [Datastream examples](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples)
+Please do not hesitate to contact us regarding metadata, phaidra-api or phaidra's infrastructure usage (solr index, imageserver...) or any project specific needs you might have at support.phaidra@univie.ac.at
 
-## [Index](https://github.com/phaidra/phaidra-api/wiki/Index-fields)
+## For Phaidra devOps
 
-## [Relations](https://github.com/phaidra/phaidra-api/wiki/Relations)
+### [Installation](https://github.com/phaidra/phaidra-api/wiki/Installation)
+
+### [Documentation](https://github.com/phaidra/phaidra-api/wiki/Documentation)
+
+### [Datastream examples](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples)
+
+### [Index](https://github.com/phaidra/phaidra-api/wiki/Index-fields)
+
+### [Relations](https://github.com/phaidra/phaidra-api/wiki/Relations)
