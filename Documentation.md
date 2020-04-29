@@ -45,7 +45,7 @@ Methods which needs authentication can be accessed:
 
 * using a token
 
-If you want to use the token, you have to call the login method using Basic Authentication. The response is a json document containing the token, eg
+If you want to use the token, you have to call the login ([sigin](#signin)) method using Basic Authentication. The response is a json document containing the token, eg
 
 ```json
 {
