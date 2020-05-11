@@ -32,7 +32,7 @@ Response example:
 {"alerts":[],"status":200}
 ```
 
-#### 3) Add metadata (UWMETADATA datastream or MODS datastream)
+#### 3) Add metadata (UWMETADATA datastream or MODS datastream or JSON-LD datastream)
 
 POST https://services.phaidra-sandbox.univie.ac.at/api/object/o:1/metadata
 
