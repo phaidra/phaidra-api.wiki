@@ -1213,6 +1213,7 @@ POST object/:pid/relationship/add
 
 Use to add relationship to the RELS-EXT datastream. This way it's available in triplestore, Dublin Core and index automatically.
 Adding some system relationships (like hasModel) might be restricted.
+See [Relations](../wiki/Relations) for a list of supported relationships.
 
 | Param | Value |
 | ----- | ----- |
@@ -1238,6 +1239,7 @@ POST object/:pid/relationship/remove
 
 Use to remove relationship from the RELS-EXT datastream.
 Removing some system relationships (like hasModel) might be restricted.
+See [Relations](../wiki/Relations) for a list of supported relationships.
 
 | Param | Value |
 | ----- | ----- |
