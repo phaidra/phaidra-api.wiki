@@ -1276,7 +1276,7 @@ Response
   "results": [
     {
       "pid": "o:19",
-      "res": "OK"
+      "status": 200
     }
   ]
 }
