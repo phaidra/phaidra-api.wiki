@@ -1344,7 +1344,7 @@ POST uwmetadata/xml2json
 
 Transforms the uwmetadata structure from XML to json (full mode). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1357,7 +1357,7 @@ POST uwmetadata/validate
 
 Validates the uwmetadata structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1379,7 +1379,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2
 
 POST uwmetadata/compress
 
-Transforms the uwmetadata structure from it's full format to it's basic format (no empty nodes). See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
+Transforms the uwmetadata structure from its full format to its basic format (no empty nodes). See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
 
 Example
 ```bash
@@ -1390,7 +1390,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/compr
 
 POST uwmetadata/decompress
 
-Transforms the uwmetadata structure from it's basic format (no empty nodes) to it's full format. See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
+Transforms the uwmetadata structure from its basic format (no empty nodes) to its full format. See [datastream examples](../wiki/Datastream-examples). The full format might be better for implementing an editor, but it's too large for storing.
 
 Example
 ```bash
@@ -1455,7 +1455,7 @@ POST mods/validate
 
 Validates the mods structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1490,7 +1490,7 @@ POST rights/xml2json
 
 Transforms the rights structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1503,7 +1503,7 @@ POST rights/validate
 
 Validates the rights structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1538,7 +1538,7 @@ POST geo/xml2json
 
 Transforms the geo structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1551,7 +1551,7 @@ POST geo/validate
 
 Validates the geo structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1586,7 +1586,7 @@ POST annotations/xml2json
 
 Transforms the annotations structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
@@ -1599,7 +1599,7 @@ POST annotations/validate
 
 Validates the annotations structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 Example
 ```bash
