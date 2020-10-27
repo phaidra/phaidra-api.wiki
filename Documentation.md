@@ -382,13 +382,13 @@ Param name | Possible values
 format | xml
 mode | full, basic, resolved
 
-If the format param is set to xml, the datastream would be returned as it is saved in Fedora.
+If the format param is set to 'xml', the datastream would be returned as it is saved in Fedora.
 
 If the mode is 'full', the whole tree with filled-in values will be returned. 
 
 If the mode is 'basic' (default), only the filled-in nodes are returned. 
 
-If the mode is 'resolved', the same json as in 'basic' mode will be returned, but all id's will be resolved to labels.
+If the mode is 'resolved', the same json as in 'basic' mode will be returned, but all IDs will be resolved to labels.
 
 If format param and mode param are both used, only format param will be considered.
 
@@ -1161,7 +1161,7 @@ Response
 POST object/:pid/id/add
 
 Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, Dublin Core and index automatically. It's not going to be added to metadata (uwmetadata, mods).
-Id's added this way are usually added by Phaidra (like handle), while the id's in metadata are added and controlled by the user.
+Ids added this way are usually added by Phaidra (like handle), while the ids in metadata are added and controlled by the user.
 
 | Param | Value |
 | ----- | ----- |
