@@ -1342,9 +1342,15 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2
 
 POST uwmetadata/xml2json
 
-Transforms the uwmetadata structure from XML to json (full mode). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the uwmetadata structure from XML to json (basic mode is the default). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
 
 The XML has to be sent in the request body as raw data.
+
+Param name | Possible values
+------------ | -------------
+mode (optional) | full
+
+If the mode is 'full', the whole tree with filled-in values will be created.
 
 Example
 ```bash
