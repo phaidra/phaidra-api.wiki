@@ -14,7 +14,7 @@ Used to connect two objects in a generic way.
 
 #### http://phaidra.org/ontology/isInAdminSet
 
-Indicates this objects is part of an administrative collection (eg institutional repository)
+Indicates this objects is part of an administrative collection (eg institutional repository).
 
 #### http://phaidra.org/XML/V1.0/relations#isBackSideOf
 
@@ -34,8 +34,8 @@ Use to point to an object containing an alternative version of an object (eg to 
 
 #### http://phaidra.org/XML/V1.0/relations#isThumbnailFor
 
-Used to make this object's preview a preview for another object (eg says this container member should be used as thumbnail for the whole container)
+Used to make this object's preview a preview for another object (eg says this container member should be used as thumbnail for the whole container).
 
 ***
 
-There are some system relations which should not be edited, eg 'info:fedora/fedora-system:def/model#hasModel' or 'http://www.openarchives.org/OAI/2.0/itemID' or 'http://purl.org/dc/terms/identifier'
+There are some system relationships which should not be edited, eg 'info:fedora/fedora-system:def/model#hasModel' or 'http://www.openarchives.org/OAI/2.0/itemID' or 'http://purl.org/dc/terms/identifier'.
