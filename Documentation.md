@@ -1352,7 +1352,7 @@ The XML has to be sent in the request body as raw data.
 
 Param name | Possible values
 ------------ | -------------
-mode (optional) | full
+mode (optional) | full, basic
 
 If the mode is 'full', the whole tree with filled-in values will be created.
 
