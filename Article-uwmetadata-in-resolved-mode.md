@@ -98,7 +98,7 @@
             "input_type": "select",
             "labels": {
               "en": "Yes",
-              "it": "SÃ¬",
+              "it": "Sì",
               "de": "Ja"
             },
             "datatype": "Boolean"
@@ -194,7 +194,7 @@
             "input_type": "select",
             "labels": {
               "en": "Yes",
-              "it": "SÃ¬",
+              "it": "Sì",
               "de": "Ja"
             },
             "datatype": "Boolean"
@@ -646,7 +646,7 @@
             "input_type": "select",
             "labels": {
               "en": "Yes",
-              "it": "SÃ¬",
+              "it": "Sì",
               "de": "Ja"
             },
             "datatype": "Boolean"
