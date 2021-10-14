@@ -1290,7 +1290,7 @@ Response
 
 POST object/:pid/index
 
-Triggers the update of object's index in the configured mongo database.
+Triggers the update of object's index (Solr).
 
 Example
 ```bash
