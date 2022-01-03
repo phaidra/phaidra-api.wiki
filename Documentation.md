@@ -19,7 +19,7 @@ Most of the methods take and return JSON formatted data. The response is usually
 }
 ```
 
-where the 'type' of message are the types of bootstrap alerts (success, info, warning and danger).
+where the 'type' of message are the types of Bootstrap alerts (success, info, warning and danger).
 
 Continue reading:
 * [Installation](#installation)
@@ -29,7 +29,7 @@ Continue reading:
 
 ## Installation
 
-Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by Phaidra team. 
+Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by Phaidra team.
 
 If the API isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
 
