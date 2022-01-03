@@ -1,8 +1,8 @@
 ## phaidra-api
 
-is a web API to the Phaidra repository. It can be used for CRUD operations on digital objects or other resources (like groups). It also implements some workflow steps like creating an index database or an update request for the imageserver.
+is a web API to the Phaidra repository. It can be used for CRUD operations on digital objects or other resources (like groups). It also implements some workflow steps like creating an index database or an update request for the image server.
 
-The api supports CORS, so it could be called from a client's javascript without the need for a proxy.
+The API supports CORS, so it could be called from a client's javascript without the need for a proxy.
 
 Most of the methods take and return JSON formatted data. The response is usually a JSON document with the following structure:
 
@@ -31,13 +31,13 @@ Continue reading:
 
 Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by Phaidra team. 
 
-If the api isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
+If the API isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
 
-The installation procedure is described [here](../wiki/Installation). As stated, installing the api would probably not be enough to have a fully functional api to the repository.
+The installation procedure is described [here](../wiki/Installation). As stated, installing the API would probably not be enough to have a fully functional API to the repository.
 
 ## Authentication
 
-Methods that needs authentication can be accessed: 
+Methods that need authentication can be accessed: 
 
 * using [Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication), eg
 
@@ -239,7 +239,7 @@ No authentication:
 No authentication:
 * [Get all pids](#get-all-pids) (get) utils/get_all_pids
 
-### Imageserver
+### Image server
 
 Admin authentication:
 * [Create imageserver job for one pid](#create-imageserver-job-for-one-pid) (post) imageserver/:pid/process
@@ -282,7 +282,7 @@ Response
 
 GET keepalive
 
-This method can be used to extend the 'expires' date for the session (session is identified by the token). Typically, if you'd implement a frontend, you'd want the api session to last as long as a session on your frontend. The api automatically extends the session on any operation, but your frontend does not necessarily contact the api when the user interacts with it. The keepalive can be used to keep the api session alive upon any user interaction, so that the api session is kept alive if user interacts with the frontend.
+This method can be used to extend the 'expires' date for the session (session is identified by the token). Typically, if you'd implement a frontend, you'd want the API session to last as long as a session on your frontend. The API automatically extends the session on any operation, but your frontend does not necessarily contact the API when the user interacts with it. The keepalive can be used to keep the API session alive upon any user interaction so that the API session is kept alive if the user interacts with the frontend.
 
 Example
 ```bash
@@ -510,7 +510,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. This basically contains EXIF data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's techinfo datastream. This basically contains EXIF data. It is only available in XML format so you have to call it with `format=xml` parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -582,7 +582,7 @@ Response
 
 GET object/:pid/index
 
-Use this method to get a summary of object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cached).
+Use this method to get a summary of the object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cached).
 
 Example
 ```bash
@@ -687,7 +687,7 @@ Response
 
 GET object/:pid/id
 
-Get a list of identifiers which are saved in Dublin Core as <http://purl.org/dc/terms/identifier>.
+Get a list of identifiers that are saved in Dublin Core as <http://purl.org/dc/terms/identifier>.
 
 Example
 ```bash
@@ -717,7 +717,7 @@ relation | Specifies the relation which should be returned, see [Relations](../w
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 right | searches for the relation in opposite direction (eg for hasCollectionMember: 0 will return a list of objects which are members of this object/collection, 1 will return a list of objects/collections where the object is a member)
-fields | fields from index which should be returned. Only works for fields=dc.description. Title field is returned by default. Preferred title and description fields are the English ones.
+fields | fields from the index which should be returned. Only works for `fields=dc.description`. The title field is returned by default. Preferred title and description fields are the English ones.
 
 Example
 ```bash
@@ -792,7 +792,7 @@ The response contains data.
 
 GET object/:pid/fulltext
 
-Use this method to get object's fulltext datastream. This basically contains plain text data. It is only available in plain text format so you have to call it with format=txt parameter.
+Use this method to get the object's fulltext datastream. This basically contains plain text data. It is only available in plain text format so you have to call it with `format=txt` parameter.
 
 Param name | Possible values
 ------------ | -------------
@@ -811,7 +811,7 @@ The response contains data.
 
 GET object/:pid/diss/:bdef/:method
 
-Use this method to get object's datastreams by Fedora disseminators for given bdef service definition and associated method name. Authentication is mandatory if object is locked.
+Use this method to get object's datastreams by Fedora disseminators for given bdef service definition and associated method name. Authentication is mandatory if the object is locked.
 
 Example
 ```bash
@@ -983,8 +983,8 @@ Response
 
 POST object/:pid/datastream/:dsid
 
-With this method you can add or modify any datastream as long as the Fedora policies allows it. The method checks if the datastream exists and then decides to add (if does not exist) or modify it (if it exists already).
-Consider using the dedicated methods for the datastreams for which there is an api method available (like object/:pid/rights, etc).
+With this method, you can add or modify any datastream as long as the Fedora policies allow it. The method checks if the datastream exists and then decides to add (if does not exist) or modify it (if it exists already).
+Consider using the dedicated methods for the datastreams for which there is an API method available (like object/:pid/rights, etc).
 
 As parameters, the method takes the parameters for the [underlying Fedora method](https://wiki.duraspace.org/display/FEDORA34/REST+API#RESTAPI-modifyDatastream).
 
@@ -993,7 +993,7 @@ As parameters, the method takes the parameters for the [underlying Fedora method
 | mimetype | eg 'image/tif' (optional) |
 | location | location of managed or external datastream content |
 | dslabel | For OCTETS datastream it should be the original filename (eg my_test.pdf). For other datastreams any string, it's not used by Phaidra. |
-| dscontent | the content, eg the xml |
+| dscontent | the content, e.g. the XML |
 | controlgroup | one of "X", "M", "R", or "E" (Inline *X*ML, *M*anaged Content, *R*edirect, or *E*xternal Referenced) |
 
 Example
@@ -1071,7 +1071,7 @@ Response
 
 POST object/:pid/geo
 
-This method saves information about object's geolocation. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+This method saves information about the object's geolocation. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
 
 Example
 ```bash
@@ -1094,7 +1094,7 @@ Response
 
 POST object/:pid/annotations
 
-This method can save object's annotations. The format chosen is taken from [iipmooviewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotations.json should look like.
+This method can save the object's annotations. The format chosen is taken from [IIPMooViewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotations.json should look like.
 
 Example
 ```bash
@@ -1117,7 +1117,7 @@ Response
 
 POST object/:pid/uwmetadata
 
-This method saves object's metadata if you are using the uwmetadata as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+This method saves the object's metadata if you are using the uwmetadata as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
 
 Example
 ```bash
@@ -1164,7 +1164,7 @@ Response
 
 POST object/:pid/id/add
 
-Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, Dublin Core and index automatically. It's not going to be added to metadata (uwmetadata, mods).
+Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in the triplestore, Dublin Core and index automatically. It's not going to be added to metadata (uwmetadata, mods).
 IDs added this way are usually added by Phaidra (like Handles), while the IDs in metadata are added and controlled by the user.
 
 | Param | Value |
@@ -1215,7 +1215,7 @@ Response
 
 POST object/:pid/relationship/add
 
-Use to add a relationship to the RELS-EXT datastream. This way it's available in triplestore, Dublin Core and index automatically.
+Use to add a relationship to the RELS-EXT datastream. This way it's available in the triplestore, Dublin Core and index automatically.
 Adding some system relationships (like hasModel) might be restricted.
 See [Relations](../wiki/Relations) for a list of supported relationships.
 
@@ -1448,7 +1448,7 @@ POST mods/xml2json
 
 Transforms the mods structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
-The XML have to be sent in the request body as raw data.
+The XML has to be sent in the request body as raw data.
 
 | Param | Value |
 | ----- | ----- |
@@ -1658,7 +1658,7 @@ Response
 
 GET licenses
 
-Returns licences that can be used to assign a license to an object. In uwmetadata, the value of the 'lid' field is used, in mods the license uri.
+Returns licences that can be used to assign a license to an object. In uwmetadata, the value of the 'lid' field is used, in mods the license URI.
 
 Example
 ```bash
@@ -2014,7 +2014,7 @@ Search for objects providing the user input as the query.
 
 Param name | Note
 ------------ | -------------
-q | here only text is expected, no Lucene syntax, the query for the underlying Lucene index will be created by the api
+q | here only text is expected, no Lucene syntax, the query for the underlying Lucene index will be created by the API
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 sort | sort field
