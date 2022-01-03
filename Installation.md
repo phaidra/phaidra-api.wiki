@@ -124,7 +124,7 @@ git config --global user.name "YourUserName"
 git config --global user.email "yourEmail"
 # optionally add your git key to .ssh
 # eval "$(ssh-agent -s)"
-# ssh-add ~/.ssh/id_rsa (the id_rsa.pub must be configured onyour github account, see https://help.github.com/articles/generating-ssh-keys/#step-4-add-your-ssh-key-to-your-account)
+# ssh-add ~/.ssh/id_rsa (the id_rsa.pub must be configured on your github account, see https://help.github.com/articles/generating-ssh-keys/#step-4-add-your-ssh-key-to-your-account)
 # check: ssh -T git@github.com
 ```
 
