@@ -104,7 +104,7 @@ make install
 
 ### Fedora
 
-Some api methods might expect particular state of the Fedora installation (jarfile version, policies, etc).
+Some API methods might expect a particular state of the Fedora installation (jar file version, policies, etc).
 
 ### Phaidra
 
@@ -128,12 +128,12 @@ git config --global user.email "yourEmail"
 # check: ssh -T git@github.com
 ```
 
-Get api
+Get API
 ```bash
 git clone git@github.com:phaidra/phaidra-api.git api/
 ```
 
-Configure api (see PhaidraAPI.json as an example) and create a symbolic link to the config
+Configure API (see PhaidraAPI.json as an example) and create a symbolic link to the config
 ```bash
 cd api
 vi /etc/phaidra/PhaidraAPI.json
@@ -152,7 +152,7 @@ Prepare log dir
 mkdir /var/log/phaidra/
 ```
 
-Install the directory class (responsible for getting user's username etc)
+Install the directory class (responsible for getting the user's username etc)
 ```bash
 cd lib/phaidra_directory/Phaidra/Directory
 vi JSON.pm (or whatever is configured as directory class in PhaidraAPI.json)
