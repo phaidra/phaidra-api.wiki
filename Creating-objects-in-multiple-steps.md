@@ -1,4 +1,3 @@
-
 ## In 4 steps
 
 #### 1) Create empty inactive object
