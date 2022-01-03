@@ -2,7 +2,7 @@ Currently, following relationships are supported in Phaidra:
 
 #### info:fedora/fedora-system:def/relations-external#hasCollectionMember
 
-Used to define collection members. In Solr index it's available as 'isPartOf' field.
+Used to define collection members. In the Solr index, it's available as 'isPartOf' field.
 
 #### http://pcdm.org/models#hasMember
 
@@ -14,11 +14,11 @@ Used to connect two objects in a generic way.
 
 #### http://phaidra.org/ontology/isInAdminSet
 
-Indicates this objects is part of an administrative collection (eg institutional repository).
+This indicates this object is part of an administrative collection (eg institutional repository).
 
 #### http://phaidra.org/XML/V1.0/relations#isBackSideOf
 
-If a picture is scanned from both sides, you can use this relation on the object representing the back side of the picture to point to the 'front side' object.
+If a picture is scanned from both sides, you can use this relation on the object representing the backside of the picture to point to the 'front side' object.
 
 #### http://phaidra.univie.ac.at/XML/V1.0/relations#hasSuccessor
 
@@ -34,7 +34,7 @@ Use to point to an object containing an alternative version of an object (eg to 
 
 #### http://phaidra.org/XML/V1.0/relations#isThumbnailFor
 
-Used to make this object's preview a preview for another object (eg says this container member should be used as thumbnail for the whole container).
+Used to make this object's preview a preview for another object (eg says this container member should be used as the thumbnail for the whole container).
 
 ***
 
