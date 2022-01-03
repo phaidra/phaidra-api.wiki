@@ -1,4 +1,3 @@
-
 ### Creating an empty container
 
 ```bash
@@ -56,7 +55,7 @@ Container metadata example: cont_metadata.json
   }
 }
 ```
-Container metadata should be interpreted as parent metadata record for the members, ie. all container metadata apply for members too, unless re-defined on member level.
+Container metadata should be interpreted as parent metadata record for the members, ie. all container metadata apply for members too unless re-defined on member level.
 
 ### Creating a member (see [Creating a simple object](https://github.com/phaidra/phaidra-api/wiki/Creating-a-simple-object))
 ```bash
