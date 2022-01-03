@@ -4,7 +4,7 @@ is a web API to the Phaidra repository. It can be used for CRUD operations on di
 
 The api supports CORS, so it could be called from a client's javascript without the need for a proxy.
 
-Most of the methods take and return json formatted data. The response is usually a json document with a following structure:
+Most of the methods take and return JSON formatted data. The response is usually a JSON document with the following structure:
 
 ```json
 {
@@ -37,7 +37,7 @@ The installation procedure is described [here](../wiki/Installation). As stated,
 
 ## Authentication
 
-Methods which needs authentication can be accessed: 
+Methods that needs authentication can be accessed: 
 
 * using [Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication), eg
 
@@ -45,7 +45,7 @@ Methods which needs authentication can be accessed:
 
 * using a token
 
-If you want to use the token, you have to call the login ([signin](#signin)) method using Basic Authentication. The response is a json document containing the token, eg
+If you want to use the token, you have to call the login ([signin](#signin)) method using Basic Authentication. The response is a JSON document containing the token, eg
 
 ```json
 {
@@ -56,7 +56,7 @@ If you want to use the token, you have to call the login ([signin](#signin)) met
 
 You'll get a cookie called XSRF-TOKEN set with the token value.
 You then have to send this token back in an X-XSRF-TOKEN header for each authenticated call.
-See 'Cross Site Request Forgery (XSRF) Protection' at [AngularJS](https://docs.angularjs.org/api/ng/service/$http) page).
+See 'Cross Site Request Forgery (XSRF) Protection' at [AngularJS](https://docs.angularjs.org/api/ng/service/$http) page.
 
 ## Methods overview
 
@@ -290,7 +290,7 @@ curl -X GET -H "X-XSRF-TOKEN: 944afd4c0b303b482e3a9cb5e31a061e76f350f3" "https:/
 
 ```
 
-Response contains the new 'expires' date
+The response contains the new 'expires' date
 ```json
 {
   "sid":"944afd4c0b303b482e3a9cb5e31a061e76f350f3",
@@ -375,7 +375,7 @@ Response
 
 GET object/:pid/uwmetadata
 
-Use this method to get object's uwmetadata datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's uwmetadata datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -388,7 +388,7 @@ If the mode is 'full', the whole tree with filled-in values will be returned.
 
 If the mode is 'basic' (default), only the filled-in nodes are returned. 
 
-If the mode is 'resolved', the same json as in 'basic' mode will be returned, but all IDs will be resolved to labels.
+If the mode is 'resolved', the same JSON as in 'basic' mode will be returned, but all IDs will be resolved to labels.
 
 If format param and mode param are both used, only format param will be considered.
 
@@ -510,7 +510,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. This basically contains exif data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get object's techinfo datastream. This basically contains EXIF data. It is only available in XML format so you have to call it with format=xml parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -536,7 +536,7 @@ format | xml, index
 
 If the format param is set to 'xml', the datastream would be returned as it is saved in Fedora.
 
-When the format is 'index', the json data is formatted in a more hash-like structure. See [datastream examples](../wiki/Datastream-examples).
+When the format is 'index', the JSON data is formatted in a more hash-like structure. See [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
@@ -556,7 +556,7 @@ Response
 
 GET object/:pid/oai_dc
 
-Use this method to get object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -777,7 +777,7 @@ Response
 
 GET object/:pid/octets
 
-This call works only for smaller objects. The API (mojolicious) does not fully support stream through because it makes no flow control.
+This call works only for smaller objects. The API (Mojolicious) does not fully support stream through because it makes no flow control.
 
 Example
 ```bash
@@ -822,7 +822,7 @@ Response
 
 The response contains data.
 
-### Create simple object
+### Create a simple object
 
 POST picture/create, document/create, video/create, audio/create
 
@@ -959,7 +959,7 @@ POST object/:pid/data
 
 This method can be used to add actual data (OCTETS datastream) to the object (eg a jpeg, a video or a PDF). Data can be added only once. The data are sent as a file parameter (named 'file'). 
 
-It is recommended to send the mimetype parameter. If not sent, a heuristics will be used to infer the mimetype.
+It is recommended to send the mimetype parameter. If not sent, heuristics will be used to infer the MIME type.
 
 | Param | Note |
 | ----- | ----- |
@@ -1019,7 +1019,7 @@ Response
 
 GET object/:pid/rights
 
-Use this method to get object's access restrictions. You have to be authorized to do this, so this method expects authentication.
+Use this method to get the object's access restrictions. You have to be authorized to do this, so this method expects authentication.
 
 Example
 ```bash
@@ -1048,7 +1048,7 @@ Response
 
 POST object/:pid/rights
 
-This method saves object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be send as a form param or as a file param.
+This method saves object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be sent as a form param or as a file param.
 
 Example
 ```bash
@@ -1094,7 +1094,7 @@ Response
 
 POST object/:pid/annotations
 
-This method can save object's annotations. The format choses is taken from [iipmooviewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotations.json should look like.
+This method can save object's annotations. The format chosen is taken from [iipmooviewer](https://github.com/ruven/iipmooviewer#annotations). See [datastream examples](../wiki/Datastream-examples) to see how the annotations.json should look like.
 
 Example
 ```bash
@@ -1141,7 +1141,7 @@ Response
 
 POST object/:pid/mods
 
-This method saves object's metadata if you are using the mods as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
+This method saves the object's metadata if you are using the mods as a metadata structure. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like.
 
 Example
 ```bash
@@ -1165,7 +1165,7 @@ Response
 POST object/:pid/id/add
 
 Use to add an identifier to the RELS-EXT datastream (as a relationship with the predicate 'http://purl.org/dc/terms/identifier'). This way it's available in triplestore, Dublin Core and index automatically. It's not going to be added to metadata (uwmetadata, mods).
-Ids added this way are usually added by Phaidra (like handle), while the ids in metadata are added and controlled by the user.
+IDs added this way are usually added by Phaidra (like Handles), while the IDs in metadata are added and controlled by the user.
 
 | Param | Value |
 | ----- | ----- |
@@ -1215,7 +1215,7 @@ Response
 
 POST object/:pid/relationship/add
 
-Use to add relationship to the RELS-EXT datastream. This way it's available in triplestore, Dublin Core and index automatically.
+Use to add a relationship to the RELS-EXT datastream. This way it's available in triplestore, Dublin Core and index automatically.
 Adding some system relationships (like hasModel) might be restricted.
 See [Relations](../wiki/Relations) for a list of supported relationships.
 
@@ -1241,7 +1241,7 @@ Response
 
 POST object/:pid/relationship/remove
 
-Use to remove relationship from the RELS-EXT datastream.
+Use to remove a relationship from the RELS-EXT datastream.
 Removing some system relationships (like hasModel) might be restricted.
 See [Relations](../wiki/Relations) for a list of supported relationships.
 
@@ -1267,7 +1267,7 @@ Response
 
 POST object/:pid/dc
 
-Triggers the update of object's Dublin Core datastreams (DC, DC_P, DC_OAI).
+Triggers the update of the object's Dublin Core datastreams (DC, DC_P, DC_OAI).
 
 Example
 ```bash
@@ -1290,7 +1290,7 @@ Response
 
 POST object/:pid/index
 
-Triggers the update of object's index (Solr).
+Triggers the update of the object's index (Solr).
 
 Example
 ```bash
@@ -1335,7 +1335,7 @@ Response
 
 POST uwmetadata/json2xml
 
-Transforms the uwmetadata structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the uwmetadata structure from JSON to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1346,7 +1346,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/json2
 
 POST uwmetadata/xml2json
 
-Transforms the uwmetadata structure from XML to json (basic mode is the default). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the uwmetadata structure from XML to JSON (basic mode is the default). See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1378,7 +1378,7 @@ curl -X POST --data-binary '< uwmetadata xml here >' "https://services.phaidra-s
 
 POST uwmetadata/json2xml_validate
 
-Transforms the uwmetadata structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the uwmetadata structure from JSON to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1435,7 +1435,7 @@ Response
 
 POST mods/json2xml
 
-Transforms the mods structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the mods structure from JSON to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1446,7 +1446,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml" -
 
 POST mods/xml2json
 
-Transforms the mods structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the mods structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML have to be sent in the request body as raw data.
 
@@ -1476,7 +1476,7 @@ curl -X POST --data-binary '< mods xml here >' "https://services.phaidra-sandbox
 
 POST mods/json2xml_validate
 
-Transforms the mods structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the mods structure from JSON to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1487,7 +1487,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml_va
 
 POST rights/json2xml
 
-Transforms the rights structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the rights structure from JSON to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1498,7 +1498,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/rights/json2xml"
 
 POST rights/xml2json
 
-Transforms the rights structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the rights structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1524,7 +1524,7 @@ curl -X POST --data-binary '< rights xml here >' "https://services.phaidra-sandb
 
 POST rights/json2xml_validate
 
-Transforms the rights structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the rights structure from JSON to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1535,7 +1535,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/rights/json2xml_
 
 POST geo/json2xml
 
-Transforms the geo structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the geo structure from JSON to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1546,7 +1546,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml" -F
 
 POST geo/xml2json
 
-Transforms the geo structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the geo structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1572,7 +1572,7 @@ curl -X POST --data-binary '< geo xml here >' "https://services.phaidra-sandbox.
 
 POST geo/json2xml_validate
 
-Transforms the geo structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the geo structure from JSON to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1583,7 +1583,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/geo/json2xml_val
 
 POST annotations/json2xml
 
-Transforms the annotations structure from json to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the annotations structure from JSON to XML. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1594,7 +1594,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/annotations/json
 
 POST annotations/xml2json
 
-Transforms the annotations structure from XML to json. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the json looks like.
+Transforms the annotations structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1620,7 +1620,7 @@ curl -X POST --data-binary '< annotations xml here >' "https://services.phaidra-
 
 POST annotations/json2xml_validate
 
-Transforms the annotations structure from json to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
+Transforms the annotations structure from JSON to XML and validates it. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like and how the XML looks like.
 
 Example
 ```bash
@@ -1658,7 +1658,7 @@ Response
 
 GET licenses
 
-Returns licences which can be used to assign a license to a object. In uwmetadata, the value of the 'lid' field is used, in mods the license uri.
+Returns licences that can be used to assign a license to an object. In uwmetadata, the value of the 'lid' field is used, in mods the license uri.
 
 Example
 ```bash
@@ -1694,11 +1694,11 @@ Response
 
 GET directory/get_org_units
 
-Get list of the org units. These are used eg to find objects explicitly associated with them or to restrict rights for a particular org unit.
+Get the list of the org units. These are used eg to find objects explicitly associated with them or to restrict rights for a particular org unit.
 
 | Param | Value |
 | ----- | ----- |
-| parent_id | Id of the parent unit. If not set, returns the top level units. |
+| parent_id | Id of the parent unit. If not set, returns the top-level units. |
 | values_namespace | If provided, the values returned (in the 'uri' field) will be prefixed with the value of this parameter  |
 
 Example
@@ -1724,7 +1724,7 @@ Response
 
 GET directory/get_parent_org_unit_id
 
-Get the id of the parent of an org unit, eg id of a faculty for a particular institute, where institute will be specified by 'child_id' parameter.
+Get the id of the parent of an org unit, e.g. id of a faculty for a particular institute, where institute will be specified by 'child_id' parameter.
 
 | Param | Value |
 | ----- | ----- |
@@ -1858,7 +1858,7 @@ Response
 }
 ```
 
-### Get name of a user
+### Get the name of a user
 
 GET directory/user/:username/name
 
@@ -1876,11 +1876,11 @@ Response
 }
 ```
 
-### Get email of a user
+### Get the email of a user
 
 GET directory/user/:username/email
 
-Get user's email
+Get the user's email
 
 Example
 ```bash
@@ -1898,7 +1898,7 @@ Response
 
 GET directory/user/search
 
-Searches the userdatabase. Only first 50 results are returned.
+Searches the userdatabase. Only the first 50 results are returned.
 
 | Param | Value |
 | ----- | ----- |
@@ -1928,16 +1928,16 @@ Response
 
 GET search/owner/:username
 
-Search for objects owned by the user specified in url. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
+Search for objects owned by the user specified in URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
 
 Param name | Note
 ------------ | -------------
-q | query (will be added to the owner=username query, so if not provided, all user's object are returned)
+q | query (will be added to the owner=username query, so if not provided, all user's objects are returned)
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 sort | sort field
 reverse | reverse sort
-fields | fields from index which should be returned
+fields | fields from the index which should be returned
 
 Example
 ```bash
@@ -2019,7 +2019,7 @@ from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 sort | sort field
 reverse | reverse sort
-fields | fields from index which should be returned
+fields | fields from the index which should be returned
 
 Example
 ```bash
@@ -2213,7 +2213,7 @@ Response
 
 GET terms/label
 
-Get labels for a particular term using it's uri as a parameter. It could be a term of a classification or a vocabulary (any type, even licenses and organisational units).
+Get labels for a particular term using its URI as a parameter. It could be a term of a classification or a vocabulary (any type, even licenses and organisational units).
 
 Param name | Note
 ------------ | -------------
@@ -2660,7 +2660,7 @@ Response
 
 POST collection/create
 
-Use to create collection object in one method call. In the metadata parameter you have to provide both: bibliographical metadata and members.
+Use to create collection object in one method call. In the metadata parameter, you have to provide both: bibliographical metadata and members.
 
 | Param | Value |
 | ----- | ----- |
@@ -2684,7 +2684,7 @@ Response
 
 POST collection/:pid/members/add
 
-Used to add members to collection.
+Used to add members to a collection.
 
 | Param | Value |
 | ----- | ----- |
@@ -2707,7 +2707,7 @@ Response
 
 POST collection/:pid/members/remove
 
-Used to remove members to collection.
+Used to remove members from a collection.
 
 | Param | Value |
 | ----- | ----- |
@@ -2730,7 +2730,7 @@ Response
 
 POST collection/:pid/members/order
 
-Used to change order of collection members.
+Used to change the order of collection members.
 
 | Param | Value |
 | ----- | ----- |
@@ -2804,7 +2804,7 @@ Response
 
 POST index
 
-Triggers the update of index in the configured mongo database for every object in the provided list.
+Triggers the update of the index in the configured mongo database for every object in the provided list.
 
 | Param | Value |
 | ----- | ----- |
@@ -2909,7 +2909,7 @@ If imageserver is configured, creates a job in imageserver's database to process
 Param name | Possible values | Note
 ------------ | ------------- | -------------
 ds | 'USERTHUMB' | By default, OCTETS is processed. This is a possibility to define another datastream.
-skipexisting | 1 | If a job for this pid (and this datastream, if ds parameter is set) already exists, new job won't be created and existing job will be returned
+skipexisting | 1 | If a job for this pid (and this datastream, if ds parameter is set) already exists, a new job won't be created and an existing job will be returned
 
 Example
 ```bash
@@ -2934,8 +2934,8 @@ If imageserver is configured, creates a job in imageserver's database to process
 
 | Param | Value | Note
 | ----- | ----- | -----
-| pids | json structure with and array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
-| skipexisting | 1 | If a job for a pid already exists, creating job for this pid will be skipped
+| pids | JSON structure with an array of pids (eg `{ "pids": ["o:19","o:18"] }`) |
+| skipexisting | 1 | If a job for a pid already exists, creating a job for this pid will be skipped
 
 Example
 ```bash
@@ -2997,7 +2997,7 @@ Response
 
 GET imageserver
 
-Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then access the imageserver proxying all the parameters and proxies back the response.
+Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then accesses the imageserver proxying all the parameters and proxies back the response.
 
 Example
 ```bash
@@ -3129,7 +3129,7 @@ POST group/:gid/members/add
 
 | Param | Value |
 | ----- | ----- |
-| members | json array containing usernames to add |
+| members | JSON array containing usernames to add |
 
 Example
 ```bash
@@ -3150,7 +3150,7 @@ POST group/:gid/members/remove
 
 | Param | Value |
 | ----- | ----- |
-| members | json array containing usernames to remove |
+| members | JSON array containing usernames to remove |
 
 Example
 ```bash
