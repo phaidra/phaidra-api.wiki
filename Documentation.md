@@ -928,7 +928,7 @@ The particular metadata datastream has to be a child of the 'metadata' node, eg:
 {
   "metadata": {
     "uwmetadata": ["..."],
-    "rghts": ["..."]
+    "rights": ["..."]
   }
 }
 ```
@@ -1132,7 +1132,8 @@ Response
       "msg": "UWMETADATA for o:19 saved successfully",
       "type": "success"
     }
-  ]
+  ],
+  "status": 200
 }
 ```
 
