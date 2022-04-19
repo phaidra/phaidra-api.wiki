@@ -1132,8 +1132,7 @@ Response
       "msg": "UWMETADATA for o:19 saved successfully",
       "type": "success"
     }
-  ],
-  "status": 200
+  ]
 }
 ```
 
