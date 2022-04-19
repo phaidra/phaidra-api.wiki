@@ -37,20 +37,6 @@ JSON-LD example:
 {
   "metadata": {
     "json-ld": {
-      "dcterms:type": [
-        {
-          "@type": "skos:Concept",
-          "skos:exactMatch": [
-            "https://pid.phaidra.org/vocabulary/44TN-P1S0"
-          ],
-          "skos:prefLabel": [
-            {
-              "@language": "eng",
-              "@value": "image"
-            }
-          ]
-        }
-      ],
       "edm:hasType": [
         {
           "@type": "skos:Concept",
