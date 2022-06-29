@@ -36,6 +36,10 @@ Use to point to an object containing an alternative version of an object (eg to 
 
 Used to make this object's preview a preview for another object (eg says this container member should be used as the thumbnail for the whole container).
 
+#### http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasTrack
+
+Eg to associate an object containing WebVTT with a video object.
+
 ***
 
 There are some system relationships which should not be edited, eg 'info:fedora/fedora-system:def/model#hasModel' or 'http://www.openarchives.org/OAI/2.0/itemID' or 'http://purl.org/dc/terms/identifier'.
