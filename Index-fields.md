@@ -1,12 +1,12 @@
-Following fields are available in Phaidra's Solr index
+The following fields are available in Phaidra's Solr index
 
 Notes:
-* pid only contains local part. When showing pid, always add the URL of the instance (eg show https://phaidra.univie.ac.at/o:1 instead of only o:1)
+* pid only contains the local part. When showing pid, always add the URL of the instance (e.g. show https://phaidra.univie.ac.at/o:1 instead of only o:1)
 * owner contains the username of the owner, not its name
 * resourcetype does not have to correspond to cmodel. Resourcetype should be the more adequate choice to describe an object's type
-* bib_roles_, dc_creator, dc_contributor and uwm_roles_json all contain the same information or it's part. bib_roles should be the best choice to search/show data. Use uwm_roles_json if you need to show affiliations (institutional repository).
+* bib_roles_, dc_creator, dc_contributor and uwm_roles_json all contain the same information or its part. bib_roles should be the best choice to search/show data. Use uwm_roles_json if you need to show affiliations (institutional repository).
 * latlon is provided by the user, except for objects where user provided bounding box, in that case, the latlon was automatically generated to point to the middle of the bounding box
-* datastreams. You can use this to filter objects having particular metadata datastreams etc. If an object has POLICY datastream, it means the access to it is restricted in some way and access will require authentication (do not use RIGHTS datastream as the filter - objects with RIGHTS datastream can still have unrestricted access).
+* datastreams. You can use this to filter objects having particular metadata datastreams etc. If an object has POLICY datastream, it means access to it is restricted in some way and access will require authentication (do not use RIGHTS datastream as the filter - objects with RIGHTS datastream can still have unrestricted access).
 
 Field name | Description
 ------------ | -------------
@@ -37,7 +37,7 @@ dc_format | format (could be size or MIME type)
 dc_publisher | roles mapped to Dublin Core as publishers
 dc_relation | relations
 dc_type | type of object (consider using resourcetype instead)
-haspart | contains collection members identifiers for collection objects
+haspart | contains collection members' identifiers for collection objects
 ispartof | contains an array of collections the object is part of
 created | date the object was created
 tcreated | created date saved in a field type better suited for range queries
@@ -50,7 +50,7 @@ latlon | latitude and longitude associated with the object
 alt_formats | identifiers of objects representing alternate formats of the object (eg LaTex version of the PDF object)
 alt_versions | identifiers of objects representing alternate versions of the object (eg Published version of the preprint)
 bbox | bounding box associated with the object in the WKT/CQL ENVELOPE syntax.  (eg ENVELOPE(-10, 20, 15, 10) which is minX, maxX, maxY, minY)
-bib_ir | "yes" for objects which are part of institutional repository (uscholar.univie.ac.at)
+bib_ir | "yes" for objects which are part of the institutional repository (uscholar.univie.ac.at)
 bib_edition | edition (used mainly for journal articles, eg 2)
 bib_journal | journal name
 bib_published | published date
