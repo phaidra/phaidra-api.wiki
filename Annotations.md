@@ -13,7 +13,7 @@ The JSON format:
 
 ```
 
-Internally, annotations are saved as XML
+Internally, annotations are saved as XML:
 
 ```xml
 <ph:annotations xmlns:ph="http://phaidra.org/XML/V1.0/annotation">
