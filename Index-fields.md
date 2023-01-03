@@ -1,4 +1,4 @@
-The following fields are available in Phaidra's Solr index
+The following fields are available in Phaidra's Solr index.
 
 Notes:
 * pid only contains the local part. When showing pid, always add the URL of the instance (e.g. show https://phaidra.univie.ac.at/o:1 instead of only o:1)
