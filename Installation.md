@@ -140,7 +140,7 @@ vi /etc/phaidra/PhaidraAPI.json
 ln -s /etc/phaidra/PhaidraAPI.json PhaidraAPI.json
 ```
 
-Init mongodb
+Init MongoDB
 ```bash
 use myapimongodb
 db.addUser( { user: "phaidraapiuser", pwd: "pass", roles: ["readWrite"] });
