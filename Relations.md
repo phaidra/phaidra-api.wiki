@@ -1,4 +1,4 @@
-Currently, following relationships are supported in Phaidra:
+Currently, the following relationships are supported in Phaidra:
 
 #### info:fedora/fedora-system:def/relations-external#hasCollectionMember
 
@@ -38,7 +38,7 @@ Used to make this object's preview a preview for another object (eg says this co
 
 #### http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#hasTrack
 
-Eg to associate an object containing WebVTT with a video object.
+E.g. to associate an object containing WebVTT with a video object.
 
 ***
 
