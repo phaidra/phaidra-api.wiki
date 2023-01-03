@@ -1,4 +1,4 @@
-> Example for phaidra-sandbox.univie.ac.at, and for an picture object. Replace: 
+> Example for phaidra-sandbox.univie.ac.at, and for a picture object. Replace: 
 > * the URL of your instance. 
 > * credentials
 > * picture/create to eg document/create. Possibilities are: 
@@ -150,7 +150,7 @@ For a description of the metadata format, see [Metadata fields](https://github.c
 
 #### Order of members
 
-applicable on container and collection
+Applicable on container and collection
 
 ```json
 "membersorder": [ 
@@ -206,7 +206,7 @@ Access can also be restricted to faculties, institutes and groups.
 
 #### Owner
 
-The object's ownership will be transferred to `ownerid` after the object was created. This allows using another account for upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact you Phaidra support if you need this feature).
+The object's ownership will be transferred to `ownerid` after the object was created. This allows using another account for upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact your Phaidra support if you need this feature).
 
 ```json
 "ownerid": "projectusername"
