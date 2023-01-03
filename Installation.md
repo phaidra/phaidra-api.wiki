@@ -24,9 +24,9 @@ perlbrew switch perl-5.16.0
 sudo chown user:group -R /opt/perl5/ 
 ```
 
-### Install cpanminus
+### Install CPANminus
 
-Optional, but makes installing perl modules easy.
+Optional, but makes installing Perl modules easy.
 
 ```bash
 curl -L cpanmin.us | perl - App::cpanminus
@@ -38,7 +38,7 @@ curl -L cpanmin.us | perl - App::cpanminus
 curl get.mojolicio.us | sh
 ```
 
-### Install perl and mojolicious modules
+### Install Perl and Mojolicious modules
 
 ```bash
 cpanm Mango # (if you want the latest version, see downgrade/manual install instructions below)
@@ -90,7 +90,7 @@ cpanm DBD::mysql
 sudo yum remove mysql-devel
 ```
 
-Downgrade the Mango version if needed (Mango supports always only the latest Mongo db version)
+Downgrade the Mango version if needed (Mango supports always only the latest MongoDB version)
 ```bash
 wget -N http://cpan.metacpan.org/authors/id/S/SR/SRI/Mango-0.24.tar.gz
 gzip -d Mango-0.24.tar.gz
@@ -115,7 +115,7 @@ UPDATE metadata SET sequence = 7 WHERE xmlname = 'metadataqualitycheck' AND mid_
 ALTER TABLE taxon ADD INDEX (upstream_identifier);
 ```
 
-### Clone api
+### Clone API
 
 Install and configure git
 ```bash
