@@ -32,7 +32,7 @@ Optional, but makes installing Perl modules easy.
 curl -L cpanmin.us | perl - App::cpanminus
 ```
 
-### Install mojolicious
+### Install Mojolicious
 
 ```bash
 curl get.mojolicio.us | sh
