@@ -4,7 +4,7 @@ is a web API to the Phaidra repository. It can be used for CRUD operations on di
 
 The API supports CORS, so it could be called from a client's javascript without the need for a proxy.
 
-Most of the methods take and return JSON formatted data. The response is usually a JSON document with the following structure:
+Most of the methods take and return JSON-formatted data. The response is usually a JSON document with the following structure:
 
 ```json
 {
@@ -15,7 +15,7 @@ Most of the methods take and return JSON formatted data. The response is usually
         }
     ],
     "status": 200,
-    "method_specific_data": "some datastructure",
+    "method_specific_data": "some data structure",
 }
 ```
 
@@ -29,7 +29,7 @@ Continue reading:
 
 ## Installation
 
-Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by Phaidra team.
+Because the installation requires integration with the authentication resources at the particular institution, it is usually provided by the Phaidra team.
 
 If the API isn't running at your Phaidra instance, please contact us via our support email support.phaidra@univie.ac.at.
 
@@ -56,7 +56,7 @@ If you want to use the token, you have to call the login ([signin](#signin)) met
 
 You'll get a cookie called XSRF-TOKEN set with the token value.
 You then have to send this token back in an X-XSRF-TOKEN header for each authenticated call.
-See 'Cross Site Request Forgery (XSRF) Protection' at [AngularJS](https://docs.angularjs.org/api/ng/service/$http) page.
+See 'Cross-site Request Forgery (XSRF) Protection' at [AngularJS](https://docs.angularjs.org/api/ng/service/$http) page.
 
 ## Methods overview
 
@@ -188,7 +188,7 @@ Authentication only:
 
 ### Search
 
-These methods (except for 'search/triples') use gSearch, Fedora's search engine. If your instance is using Solr query your Solr endpoint instead.
+These methods (except for 'search/triples') use GSearch, Fedora's search engine. If your instance is using Solr query your Solr endpoint instead.
 
 No Authentication:
 * [Search for user's objects](#search-for-users-objects) (get) search/owner/:username
@@ -282,7 +282,7 @@ Response
 
 GET keepalive
 
-This method can be used to extend the 'expires' date for the session (session is identified by the token). Typically, if you'd implement a frontend, you'd want the API session to last as long as a session on your frontend. The API automatically extends the session on any operation, but your frontend does not necessarily contact the API when the user interacts with it. The keepalive can be used to keep the API session alive upon any user interaction so that the API session is kept alive if the user interacts with the frontend.
+This method can be used to extend the 'expires' date for the session (the session is identified by the token). Typically, if you'd implement a frontend, you'd want the API session to last as long as a session on your frontend. The API automatically extends the session on any operation, but your frontend does not necessarily contact the API when the user interacts with it. The keepalive can be used to keep the API session alive upon any user interaction so that the API session is kept alive if the user interacts with the frontend.
 
 Example
 ```bash
@@ -320,7 +320,7 @@ Response (if there was no session, 'No session found' message would be returned)
 
 GET authz/check/:pid/:op
 
-This method can be used to check if an object is readable/writable. The ':op' parameter can be 'ro' or 'rw'. The authentication is optional, as you might want to know if an object is readable for an unauthenticated user. An object is never writable for an unauthenticated user, so checking 'rw' only makes sense with authentication. Typically, an object is only writable for its owner.
+This method can be used to check if an object is readable/writable. The ':op' parameter can be 'ro' or 'rw'. Authentication is optional, as you might want to know if an object is readable for an unauthenticated user. An object is never writable for an unauthenticated user, so checking 'rw' only makes sense with authentication. Typically, an object is only writable for its owner.
 
 Example 1
 ```bash
@@ -352,7 +352,7 @@ Response 2
 
 GET object/:pid/metadata
 
-Use this method to get object's primary metadata datastreams. These are UWMETADATA or MODS or JSON-LD, RIGHTS and GEO.
+Use this method to get the object's primary metadata datastreams. These are UWMETADATA or MODS or JSON-LD, RIGHTS and GEO.
 
 Example
 ```bash
@@ -390,7 +390,7 @@ If the mode is 'basic' (default), only the filled-in nodes are returned.
 
 If the mode is 'resolved', the same JSON as in 'basic' mode will be returned, but all IDs will be resolved to labels.
 
-If format param and mode param are both used, only format param will be considered.
+If the format param and mode param are both used, only the format param will be considered.
 
 Example
 ```bash
@@ -410,7 +410,7 @@ Response
 
 GET object/:pid/mods
 
-Use this method to get object's mods datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's mods datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -423,7 +423,7 @@ If the mode is 'full', the whole tree with filled-in values will be returned.
 
 If the mode is 'basic' (default), only the filled-in nodes are returned.
 
-If format param and mode param are both used, only format param will be considered.
+If the format param and mode param are both used, only the format param will be considered.
 
 Example
 ```bash
@@ -443,7 +443,7 @@ Response
 
 GET object/:pid/geo
 
-Use this method to get object's geo datastream. The datastream is saved as OGC-KML XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's geo datastream. The datastream is saved as OGC-KML XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
@@ -463,7 +463,7 @@ Response
 
 GET object/:pid/annotations
 
-Use this method to get object's annotations datastream. The datastream is saved as XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's annotations datastream. The datastream is saved as XML but currently only returned in an json representation. See [datastream examples](../wiki/Datastream-examples).
 
 Example
 ```bash
@@ -510,7 +510,7 @@ Response
 
 GET object/:pid/techinfo
 
-Use this method to get object's techinfo datastream. This basically contains EXIF data. It is only available in XML format so you have to call it with `format=xml` parameter. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's techinfo datastream. This basically contains EXIF data. It is only available in XML format so you have to call it with the `format=xml` parameter. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -528,7 +528,7 @@ See [datastream examples](../wiki/Datastream-examples)
 
 GET object/:pid/dc
 
-Use this method to get object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
+Use this method to get the object's Dublin Core datastream. See [datastream examples](../wiki/Datastream-examples).
 
 Param name | Possible values
 ------------ | -------------
@@ -582,7 +582,7 @@ Response
 
 GET object/:pid/index
 
-Use this method to get a summary of the object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster, since this method is only partially cached).
+Use this method to get a summary of the object's metadata. This method is used to fill the index (Solr) so if you want this structure and have a Solr endpoint configured, it would be better to use Solr to get it (it would probably be faster since this method is only partially cached).
 
 Example
 ```bash
@@ -717,7 +717,7 @@ relation | Specifies the relation which should be returned, see [Relations](../w
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 right | searches for the relation in opposite direction (eg for hasCollectionMember: 0 will return a list of objects which are members of this object/collection, 1 will return a list of objects/collections where the object is a member)
-fields | fields from the index which should be returned. Only works for `fields=dc.description`. The title field is returned by default. Preferred title and description fields are the English ones.
+fields | fields from the index which should be returned. Only works for `fields=dc.description`. The title field is returned by default. The preferred title and description fields are the English ones.
 
 Example
 ```bash
@@ -792,7 +792,7 @@ The response contains data.
 
 GET object/:pid/fulltext
 
-Use this method to get the object's fulltext datastream. This basically contains plain text data. It is only available in plain text format so you have to call it with `format=txt` parameter.
+Use this method to get the object's fulltext datastream. This basically contains plain text data. It is only available in plain text format so you have to call it with the `format=txt` parameter.
 
 Param name | Possible values
 ------------ | -------------
@@ -811,7 +811,7 @@ The response contains data.
 
 GET object/:pid/diss/:bdef/:method
 
-Use this method to get object's datastreams by Fedora disseminators for given bdef service definition and associated method name. Authentication is mandatory if the object is locked.
+Use this method to get the object's datastreams by Fedora disseminators for the given bdef service definition and associated method name. Authentication is mandatory if the object is locked.
 
 Example
 ```bash
@@ -921,7 +921,7 @@ POST object/:pid/metadata
 
 Use this method to save any of the primary metadata datastreams (currently uwmetadata, mods, geo and rights) one at a time or all at once.
 
-The metadata (json) can be sent as a form parameter (named 'metadata') or as a file parameter (also named 'metadata').
+The metadata (JSON) can be sent as a form parameter (named 'metadata') or as a file parameter (also named 'metadata').
 
 The particular metadata datastream has to be a child of the 'metadata' node, eg:
 ```bash
@@ -983,7 +983,7 @@ Response
 
 POST object/:pid/datastream/:dsid
 
-With this method, you can add or modify any datastream as long as the Fedora policies allow it. The method checks if the datastream exists and then decides to add (if does not exist) or modify it (if it exists already).
+With this method, you can add or modify any datastream as long as the Fedora policies allow it. The method checks if the datastream exists and then decides to add (if it does not exist) or modify it (if it exists already).
 Consider using the dedicated methods for the datastreams for which there is an API method available (like object/:pid/rights, etc).
 
 As parameters, the method takes the parameters for the [underlying Fedora method](https://wiki.duraspace.org/display/FEDORA34/REST+API#RESTAPI-modifyDatastream).
@@ -1048,7 +1048,7 @@ Response
 
 POST object/:pid/rights
 
-This method saves object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be sent as a form param or as a file param.
+This method saves the object's access restrictions. See [datastream examples](../wiki/Datastream-examples) to see how the metadata.json should look like. Metadata can be sent as a form param or as a file param.
 
 Example
 ```bash
@@ -1411,7 +1411,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/uwmetadata/decom
 
 GET mods/tree
 
-Returns the mods structure with all nodes, dictionaries, etc. The tree can be seen [here](https://github.com/phaidra/phaidra-api/blob/master/public/mods/mods.json).
+Returns the MODS structure with all nodes, dictionaries, etc. The tree can be seen [here](https://github.com/phaidra/phaidra-api/blob/master/public/mods/mods.json).
 
 
 Example
@@ -1446,7 +1446,7 @@ curl -X POST "https://services.phaidra-sandbox.univie.ac.at/api/mods/json2xml" -
 
 POST mods/xml2json
 
-Transforms the mods structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
+Transforms the MODS structure from XML to JSON. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like and how the JSON looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1463,7 +1463,7 @@ curl -X POST --data-binary '< mods xml here >' "https://services.phaidra-sandbox
 
 POST mods/validate
 
-Validates the mods structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
+Validates the MODS structure in XML. See [datastream examples](../wiki/Datastream-examples) to see how the XML looks like.
 
 The XML has to be sent in the request body as raw data.
 
@@ -1897,7 +1897,7 @@ Response
 
 GET directory/user/search
 
-Searches the userdatabase. Only the first 50 results are returned.
+Searches the user database. Only the first 50 results are returned.
 
 | Param | Value |
 | ----- | ----- |
@@ -1927,7 +1927,7 @@ Response
 
 GET search/owner/:username
 
-Search for objects owned by the user specified in URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
+Search for objects owned by the user specified in the URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
 
 Param name | Note
 ------------ | -------------
@@ -1970,7 +1970,7 @@ Response
 
 GET search/collection/owner/:username
 
-Search for collections owned by the user specified in url. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND fgs.contentModel:"cmodel:Collection" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
+Search for collections owned by the user specified in the URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND fgs.contentModel:"cmodel:Collection" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
 
 Param name | Note
 ------------ | -------------
@@ -2244,7 +2244,7 @@ Response
 
 GET terms/children
 
-Get children for a particular classification term using it's uri as a parameter.
+Get children for a particular classification term using its URI as a parameter.
 
 Param name | Note
 ------------ | -------------
@@ -2323,7 +2323,7 @@ Response
 
 GET terms/parent
 
-Get parent for a particular classification term using it's uri as a parameter.
+Get parent for a particular classification term using its URI as a parameter.
 
 Param name | Note
 ------------ | -------------
@@ -2621,7 +2621,7 @@ Response
 
 GET collection/:pid/members
 
-Returns members of collection, ordered if the COLLECTIONORDER datastream is available. Consider using the [get related objects](#get-related-objects) method instead to get the members with a title.
+Returns members of collection ordered if the COLLECTIONORDER datastream is available. Consider using the [get related objects](#get-related-objects) method instead to get the members with a title.
 
 Example
 ```bash
@@ -2663,7 +2663,7 @@ Use to create collection object in one method call. In the metadata parameter, y
 
 | Param | Value |
 | ----- | ----- |
-| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure. Additionaly, the structure should contain 'members' (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
+| metadata | See [example](../wiki/Uwmetadata-minimum-for-upload) for the metadata.json structure. Additionally, the structure should contain 'members' (see [collection members example](../wiki/Collection-members-json-structure)). You can define positions but it's optional. |
 
 Request example:
 ```bash
@@ -2903,12 +2903,12 @@ Response
 
 POST imageserver/:pid/process
 
-If imageserver is configured, creates a job in imageserver's database to process a particular pid.
+If image server is configured, creates a job in the image server's database to process a particular pid.
 
 Param name | Possible values | Note
 ------------ | ------------- | -------------
 ds | 'USERTHUMB' | By default, OCTETS is processed. This is a possibility to define another datastream.
-skipexisting | 1 | If a job for this pid (and this datastream, if ds parameter is set) already exists, a new job won't be created and an existing job will be returned
+skipexisting | 1 | If a job for this pid (and this datastream, if the ds parameter is set) already exists, a new job won't be created and an existing job will be returned
 
 Example
 ```bash
@@ -2929,7 +2929,7 @@ Response
 
 POST imageserver/process
 
-If imageserver is configured, creates a job in imageserver's database to process all the pids from the provided list.
+If image server is configured, creates a job in the image server's database to process all the pids from the provided list.
 
 | Param | Value | Note
 | ----- | ----- | -----
@@ -2959,7 +2959,7 @@ Response
 
 GET imageserver/:pid/status
 
-If imageserver is configured, returns the record from the imageserver job database for the pid specified.
+If image server is configured, returns the record from the image server job database for the pid specified.
 
 Example
 ```bash
@@ -2996,14 +2996,14 @@ Response
 
 GET imageserver
 
-Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the imageserver are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which imageserver knows the image. It then accesses the imageserver proxying all the parameters and proxies back the response.
+Proxy for the [imageserver API](http://hexaplant.github.io/pixeldragon/3-access-images.html). This is necessary for the frontend. The images at the image server are hashed so that it's possible to restrict access to them. This method checks if the user (if credentials are provided) is authorized to access the image and if it is, it uses the configured secret to create the hash under which image server knows the image. It then accesses the image server proxying all the parameters and proxies back the response.
 
 Example
 ```bash
 curl -X GET "https://services.phaidra.univie.ac.at/api/imageserver?IIIF=o:440180.tif/full/256,256/0/default.jpg"
 ```
 
-Response contains the data needed by the IIP compatible viewers.
+The response contains the data needed by the IIP-compatible viewers.
 
 ### Get user's groups
 
