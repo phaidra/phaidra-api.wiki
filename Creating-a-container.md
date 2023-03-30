@@ -53,7 +53,6 @@ Container metadata example: cont_metadata.json
       }
     }
   }
-}
 ```
 Container metadata should be interpreted as parent metadata record for the members, ie. all container metadata apply for members too unless re-defined on member level.
 
