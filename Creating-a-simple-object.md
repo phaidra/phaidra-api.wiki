@@ -1,7 +1,7 @@
 > Example for phaidra-sandbox.univie.ac.at, and for a picture object. Replace: 
 > * the URL of your instance. 
 > * credentials
-> * picture/create to eg document/create. Possibilities are: 
+> * picture/create to eg document/create. Possibilities are: picture, audio, video, document, unknown, collection, container, page
 
 
 POST https://services.phaidra-sandbox.univie.ac.at/api/picture/create
