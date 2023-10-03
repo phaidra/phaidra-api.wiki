@@ -11,6 +11,8 @@ curl -X POST -u username:password -F metadata=@metadata.json https://services.ph
 
 The whole metadata record must be posted. You can get it first simply by calling GET instead of POST on api/object/o:123/metadata.
 
+You can also send metadata as form param "metadata" (instead of sending it as a file).
+
 JSON-LD example:
 ```json
 {
@@ -137,3 +139,4 @@ JSON-LD example:
   }
 }
 ```
+There are other datastreams which can be sent as main metadata (UWMETADATA, MODS) or additional metadata (GEO, ANNOTATIONS, ...), examples of which you can find [here](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples).
