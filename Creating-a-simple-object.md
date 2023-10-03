@@ -146,11 +146,13 @@ JSON-LD example:
 ```
 For a description of the metadata format, see [Metadata fields](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
 
-### Additionally, metadata hash can contain:
+There are other datastreams which can be sent as main metadata (UWMETADATA, MODS) or additional metadata (GEO, ANNOTATIONS, ...), examples of which you can find [here](https://github.com/phaidra/phaidra-api/wiki/Datastream-examples).
+
+Additionally, metadata hash can contain:
 
 #### Order of members
 
-Applicable on container and collection
+Applicable for container and collection
 
 ```json
 "membersorder": [ 
@@ -165,7 +167,7 @@ Applicable on container and collection
 ]
 ```
 
-#### access rights definition
+#### Access rights definition
 
 This example restricts access to a particular username.
 ```json
@@ -206,7 +208,7 @@ Access can also be restricted to faculties, institutes and groups.
 
 #### Owner
 
-The object's ownership will be transferred to `ownerid` after the object was created. This allows using another account for upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact your Phaidra support if you need this feature).
+The object's ownership will be transferred to `ownerid` after the object was created. This allows for using another account for the upload itself. The accounts which are allowed to transfer ownership need to be configured in PhaidraAPI.json (contact your Phaidra support if your instance is hosted and you need this feature).
 
 ```json
 "ownerid": "projectusername"
