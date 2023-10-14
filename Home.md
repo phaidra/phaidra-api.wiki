@@ -10,9 +10,9 @@ Welcome to the phaidra-api wiki!
 
 ### [Metadata fields](https://github.com/phaidra/phaidra-ld/wiki/Metadata-fields)
 
-Please do not hesitate to contact us regarding metadata, phaidra-api or phaidra's infrastructure usage (solr index, imageserver...) or any project specific needs you might have at support.phaidra@univie.ac.at
+Please do not hesitate to contact us regarding metadata, phaidra-api or Phaidra's infrastructure usage (Solr index, Image Server...) or any project-specific needs you might have at support.phaidra@univie.ac.at.
 
-## For Phaidra admins
+## For Phaidra administrators
 
 ### [Installation](https://github.com/phaidra/phaidra-api/wiki/Installation)
 
