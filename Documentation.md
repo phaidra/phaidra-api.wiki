@@ -717,7 +717,7 @@ relation | Specifies the relation which should be returned, see [Relations](../w
 from | nr of entries to skip (paging)
 limit | nr of entries to return (paging)
 right | searches for the relation in opposite direction (eg for hasCollectionMember: 0 will return a list of objects which are members of this object/collection, 1 will return a list of objects/collections where the object is a member)
-fields | fields from the index which should be returned. Only works for `fields=dc.description`. The title field is returned by default. The preferred title and description fields are the English ones.
+fields | fields from the index which should be returned. Only works for `fields=dc.description`. The title field is returned by default. The preferred title and description fields are the Italian ones.
 
 Example
 ```bash
@@ -734,19 +734,19 @@ Response
       "cmodel": "cmodel:Asset",
       "pid": "o:62026",
       "title": "test 2",
-      "titles": [{"lang":"eng","text":"test 2"}]
+      "titles": [{"lang":"ita","text":"test 2"}]
     },
     {
       "cmodel": "cmodel:PDFDocument",
       "pid": "o:16083",
       "title": "test",
-      "titles": [{"lang":"eng","text":"test"}]
+      "titles": [{"lang":"ita","text":"test"}]
     },
     {
       "cmodel": "cmodel:PDFDocument",
       "pid": "o:16066",
       "title": "resource test",
-      "titles": [{"lang":"eng","text":"resource test"}]
+      "titles": [{"lang":"ita","text":"risorsa test"}]
     }
   ],
   "status": 200
