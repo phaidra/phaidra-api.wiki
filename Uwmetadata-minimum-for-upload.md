@@ -1,7 +1,7 @@
-Title, description, language, license and at least one role fields are mandatory and must be provided.  
+Title, description, language, license and at least one role field are mandatory and must be provided.  
 Such field values could be left empty, but it's strongly recommended to fill them in with relevant values (e.g. license value should always be provided).
 
-Some other mandatory fields will be added if not provided, here are the default values:
+Some other mandatory fields will be added if not provided. Here are the default values:
 
 | Field | Default |
 | ------------ | ------- |
@@ -11,7 +11,7 @@ Some other mandatory fields will be added if not provided, here are the default 
 | cost | No |
 | copyright | Yes |
 
-For each node, it must contain at least following properties:
+For each node, it must contain at least the following properties:
 * xmlns
 * xmlname
 * ui_value (if any)
@@ -106,7 +106,7 @@ For each node, it must contain at least following properties:
 }
 ```
 
-Other fields are strongly recommended, depending on the type of the object, eg for pictures or documents you should define size and format, but it's not strictly mandatory:
+Other fields are strongly recommended, depending on the type of the object, e.g. for pictures or documents you should define size and format, but it's not strictly mandatory:
 
 ```json
    { "lifecycle node":"" },
