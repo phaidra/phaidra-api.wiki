@@ -188,12 +188,9 @@ Authentication only:
 
 ### Search
 
-These methods (except for 'search/triples') use GSearch, Fedora's search engine. If your instance is using Solr query your Solr endpoint instead.
+If your instance is using Solr, query your Solr endpoint instead.
 
 No Authentication:
-* [Search for user's objects](#search-for-users-objects) (get) search/owner/:username
-* [Search for user's collections](#search-for-users-collections) (get) search/collections/owner/:username
-* [Simple search](#simple-search) (get) search
 * [Search for triples](#search-for-triples) (get) search/triples
 
 ### Terms
@@ -1918,132 +1915,6 @@ Response
       "uid": "hudakr4",
       "value": "Hudak, Rastislav",
       "type": "uuid"
-    }
-  ]
-}
-```
-
-### Search for user's objects
-
-GET search/owner/:username
-
-Search for objects owned by the user specified in the URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
-
-Param name | Note
------------- | -------------
-q | query (will be added to the owner=username query, so if not provided, all user's objects are returned)
-from | nr of entries to skip (paging)
-limit | nr of entries to return (paging)
-sort | sort field
-reverse | reverse sort
-fields | fields from the index which should be returned
-
-Example
-```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/owner/hudakr4"
-```
-
-Response
-```json
-{
-  "hits": "1",
-  "alerts": [],
-  "objects": [
-    {
-      "PID": "o:16059",
-      "fgs.lastModifiedDate": "2013-12-19T13:42:45.890Z",
-      "fgs.createdDate": "2013-06-05T07:52:30.124Z",
-      "fgs.contentModel": "cmodel:PDFDocument",
-      "dc.creator": [
-        "test, T. (test)"
-      ],
-      "uw.general.title": "test",
-      "uw.lifecycle.contribute.entity.institution": "test A140",
-      "uw.lifecycle.contribute.entity.firstname": "test Rastislav",
-      "uw.digitalbook.releaseyear": "2013-06-06"
-    }
-  ]
-}
-```
-
-### Search for user's collections
-
-GET search/collection/owner/:username
-
-Search for collections owned by the user specified in the URL. This is merely a shortcut of the normal search method, automatically adding ```fgs.ownerId:"<username>" AND fgs.contentModel:"cmodel:Collection" AND NOT fgs.contentModel:"cmodel:Page"``` as a search query.
-
-Param name | Note
------------- | -------------
-from | nr of entries to skip (paging)
-limit | nr of entries to return (paging)
-
-Example
-```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/owner/hudakr4"
-```
-
-Response
-```json
-{
-  "hits": "1",
-  "alerts": [],
-  "objects": [
-    {
-      "PID": "o:16059",
-      "fgs.lastModifiedDate": "2013-12-19T13:42:45.890Z",
-      "fgs.createdDate": "2013-06-05T07:52:30.124Z",
-      "fgs.contentModel": "cmodel:PDFDocument",
-      "dc.creator": [
-        "test, T. (test)"
-      ],
-      "uw.general.title": "test",
-      "uw.lifecycle.contribute.entity.institution": "test A140",
-      "uw.lifecycle.contribute.entity.firstname": "test Rastislav",
-      "uw.digitalbook.releaseyear": "2013-06-06"
-    }
-  ]
-}
-```
-
-### Simple search
-
-GET search
-
-Search for objects providing the user input as the query.
-
-Param name | Note
------------- | -------------
-q | here only text is expected, no Lucene syntax, the query for the underlying Lucene index will be created by the API
-from | nr of entries to skip (paging)
-limit | nr of entries to return (paging)
-sort | sort field
-reverse | reverse sort
-fields | fields from the index which should be returned
-
-Example
-```bash
-curl -X GET "https://services.phaidra-sandbox.univie.ac.at/api/search/" -F "q=test"
-```
-
-Response
-```json
-{
-  "hits": "1",
-  "alerts": [],
-  "objects": [
-    {
-      "uw.general.description.de": "test",
-      "PID": "o:1",
-      "fgs.lastModifiedDate": "2013-12-19T13:26:56.512Z",
-      "uw.general.title.de": "Test",
-      "uw.general.description": "test",
-      "fgs.createdDate": "2013-03-28T12:44:48.757Z",
-      "fgs.contentModel": "cmodel:Asset",
-      "dc.creator": [
-        "Hudak, R. (Rastislav)"
-      ],
-      "uw.general.title": "\n                 Test \n             ",
-      "uw.lifecycle.contribute.entity.firstname": "Rasta"
     }
   ]
 }
